@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="en" data-theme="ticket" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>🎬 Watch Menu</title>
+<style>
+/* ================= shared tokens ================= */
+:root {
+  --radius: 16px;
+  --gap: 14px;
+  --shadow: 0 1px 2px rgba(60, 30, 50, .06), 0 8px 22px rgba(60, 30, 50, .09);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --font-ui: ui-rounded, "SF Pro Rounded", "Nunito", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; padding: 0; }
+body {
+  font: 15px/1.5 var(--font-ui);
+  color: var(--ink);
+  background-color: var(--bg);
+  background-image: var(--bg-texture);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  transition: background-color .3s, color .3s;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 22px 18px 40px; }
+
+/* ================= theme: 🍑 Peach Parlor (books) ================= */
+[data-theme="catalog"] {
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --bg: #fff3ea;
+  --bg-texture: radial-gradient(#ffd9c7 1.2px, transparent 1.3px), radial-gradient(900px 500px at 0% 0%, #ffe6da 0, transparent 60%), radial-gradient(800px 500px at 100% 100%, #e4f6ee 0, transparent 60%);
+  --panel: rgba(255, 250, 246, .88);
+  --card: #ffffff;
+  --ink: #4a2b3a;
+  --ink-soft: #8d6a79;
+  --line: #f6d8ca;
+  --accent: #ff7f6e;
+  --accent-ink: #ffffff;
+  --accent-soft: #ffe2d8;
+  --mint: #8fd3bd;
+  --mint-soft: #dcf4eb;
+  --chip: #fff1ea;
+  --chip-on: #4a2b3a;
+  --chip-on-ink: #fff3ea;
+  --focus: #ff9f8f;
+  --plate-a: #ffb8a3;
+  --plate-b: #ffd7c4;
+}
+[data-theme="catalog"] body { background-size: 22px 22px, auto, auto; }
+[data-theme="catalog"][data-mode="dark"] {
+  --bg: #24171e;
+  --bg-texture: radial-gradient(rgba(255, 180, 160, .08) 1.2px, transparent 1.3px), radial-gradient(900px 500px at 0% 0%, #3a2230 0, transparent 60%), radial-gradient(800px 500px at 100% 100%, #1d2e2a 0, transparent 60%);
+  --panel: rgba(52, 34, 44, .88);
+  --card: #33232c;
+  --ink: #ffe9df;
+  --ink-soft: #c8a6b3;
+  --line: #4c3340;
+  --accent: #ff9d8c;
+  --accent-ink: #2a1820;
+  --accent-soft: #4d2e34;
+  --mint: #7fcfb5;
+  --mint-soft: #22403a;
+  --chip: #3d2a34;
+  --chip-on: #ffe9df;
+  --chip-on-ink: #2a1820;
+  --plate-a: #6b3a45;
+  --plate-b: #4a2b3a;
+}
+
+/* ================= theme: 🎮 Cartridge Shelf (games) ================= */
+[data-theme="cartridge"] {
+  --font-display: var(--font-ui);
+  --bg: #f1ecfb;
+  --bg-texture: radial-gradient(1200px 500px at 10% -10%, #e4dcff 0, transparent 60%), radial-gradient(900px 500px at 110% 10%, #ffe3dc 0, transparent 55%), radial-gradient(800px 600px at 50% 120%, #d9f5ee 0, transparent 60%);
+  --panel: rgba(255, 255, 255, .75);
+  --card: #ffffff;
+  --ink: #2b2340;
+  --ink-soft: #6c6488;
+  --line: #e2dbf3;
+  --accent: #6d4aff;
+  --accent-ink: #ffffff;
+  --accent-soft: #ebe5ff;
+  --mint: #3fbf9f;
+  --mint-soft: #d9f5ee;
+  --chip: #f6f3ff;
+  --chip-on: #6d4aff;
+  --chip-on-ink: #ffffff;
+  --focus: #ff8a73;
+  --plate-a: #2b2340;
+  --plate-b: #5b45a0;
+}
+[data-theme="cartridge"][data-mode="dark"] {
+  --bg: #15122a;
+  --bg-texture: radial-gradient(1000px 500px at 10% -10%, #2c2160 0, transparent 60%), radial-gradient(800px 500px at 110% 10%, #3b2030 0, transparent 55%);
+  --panel: rgba(36, 31, 64, .8);
+  --card: #231e3f;
+  --ink: #efeaff;
+  --ink-soft: #a9a1cc;
+  --line: #3a3363;
+  --accent: #a48cff;
+  --accent-ink: #15122a;
+  --accent-soft: #342b66;
+  --mint: #6fe0c2;
+  --mint-soft: #1f3b3a;
+  --chip: #2b2550;
+  --chip-on: #a48cff;
+  --chip-on-ink: #15122a;
+  --plate-a: #0f0c22;
+  --plate-b: #3b2d78;
+}
+
+/* ================= theme: 🎟️ Cinema Ticket (watch) ================= */
+[data-theme="ticket"] {
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --bg: #fff8ee;
+  --bg-texture: radial-gradient(#f6dfc4 1.2px, transparent 1.3px), radial-gradient(900px 500px at 0% 0%, #ffe6ef 0, transparent 60%), radial-gradient(850px 520px at 100% 100%, #e4f5f0 0, transparent 60%);
+  --panel: rgba(255, 252, 246, .9);
+  --card: #ffffff;
+  --ink: #3b2233;
+  --ink-soft: #856377;
+  --line: #f2d8dc;
+  --accent: #e05a7a;
+  --accent-ink: #ffffff;
+  --accent-soft: #ffe3ec;
+  --mint: #6bc4b3;
+  --mint-soft: #dcf5ef;
+  --chip: #fff3eb;
+  --chip-on: #3b2233;
+  --chip-on-ink: #fff8ee;
+  --focus: #f492aa;
+  --plate-a: #f7a8b8;
+  --plate-b: #ffe1a8;
+}
+[data-theme="ticket"] body { background-size: 22px 22px, auto, auto; }
+[data-theme="ticket"][data-mode="dark"] {
+  --bg: #1c1422;
+  --bg-texture: radial-gradient(rgba(255, 210, 160, .07) 1.2px, transparent 1.3px), radial-gradient(900px 500px at 0% 0%, #372033 0, transparent 60%), radial-gradient(850px 500px at 100% 100%, #1b2d2b 0, transparent 60%);
+  --panel: rgba(46, 33, 54, .88);
+  --card: #2a1e32;
+  --ink: #ffefe4;
+  --ink-soft: #c7a9ba;
+  --line: #493452;
+  --accent: #ff8fa8;
+  --accent-ink: #241522;
+  --accent-soft: #4a2838;
+  --mint: #7ad4c1;
+  --mint-soft: #203c39;
+  --chip: #362740;
+  --chip-on: #ffefe4;
+  --chip-on-ink: #241522;
+  --plate-a: #6a334a;
+  --plate-b: #4b2d47;
+}
+
+/* ================= header plates ================= */
+.plate { position: relative; padding: 26px 26px 30px; margin-bottom: 22px; overflow: visible; }
+.plate h1 { margin: 0; font-family: var(--font-display); font-size: clamp(1.7rem, 4.4vw, 2.4rem); line-height: 1.15; letter-spacing: .01em; }
+.plate .sub { margin: 6px 0 0; max-width: 62ch; }
+.plate .stats { margin: 12px 0 0; font-size: .82rem; display: inline-flex; flex-wrap: wrap; gap: 0 6px; align-items: center; padding: 4px 12px; border-radius: 14px; }
+.plate .stats span { white-space: nowrap; }
+.stickers { position: absolute; right: 70px; top: 14px; display: flex; gap: 2px; pointer-events: none; }
+.stickers span { font-size: 2rem; filter: drop-shadow(0 0 0 #fff) drop-shadow(1.5px 1.5px 0 #fff) drop-shadow(-1.5px -1.5px 0 #fff) drop-shadow(0 3px 4px rgba(0,0,0,.18)); }
+.stickers span:nth-child(1) { transform: rotate(-12deg) translateY(4px); }
+.stickers span:nth-child(2) { transform: rotate(8deg) translateY(-2px); }
+.stickers span:nth-child(3) { transform: rotate(-4deg) translateY(10px); }
+.mode-btn {
+  position: absolute; right: 16px; top: 16px; width: 44px; height: 44px; border-radius: 50%;
+  border: 2px solid rgba(255,255,255,.9); background: rgba(255,255,255,.82); font-size: 1.25rem; box-shadow: 0 2px 8px rgba(0,0,0,.12);
+  display: grid; place-items: center; backdrop-filter: blur(6px); transition: transform .2s var(--ease);
+}
+.mode-btn:hover { transform: rotate(-15deg) scale(1.06); }
+@media (max-width: 620px) { .stickers { display: none; } }
+
+/* Peach Parlor: bakery awning + scalloped edge */
+[data-theme="catalog"] .plate {
+  color: var(--ink);
+  background: linear-gradient(160deg, var(--plate-b), var(--plate-a));
+  border-radius: 22px 22px 0 0;
+  padding-top: 44px;
+  margin-bottom: 34px;
+}
+[data-theme="catalog"] .plate::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 22px; border-radius: 22px 22px 0 0;
+  background: repeating-linear-gradient(90deg, var(--accent) 0 28px, #fff6f0 28px 56px);
+  opacity: .9;
+}
+[data-theme="catalog"][data-mode="dark"] .plate::before { background: repeating-linear-gradient(90deg, #a8545a 0 28px, #4a2b3a 28px 56px); }
+[data-theme="catalog"] .plate::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -16px; height: 16px;
+  background: radial-gradient(circle at 14px 0, var(--plate-a) 14px, transparent 14.5px) 0 0 / 28px 16px repeat-x;
+}
+[data-theme="catalog"] .plate .sub { color: color-mix(in srgb, var(--ink) 80%, transparent); }
+[data-theme="catalog"] .plate .stats { background: rgba(255,255,255,.55); color: var(--ink); }
+[data-theme="catalog"][data-mode="dark"] .plate .stats { background: rgba(0,0,0,.25); }
+[data-theme="catalog"] .plate h1 { text-shadow: 0 2px 0 rgba(255,255,255,.55); }
+[data-theme="catalog"][data-mode="dark"] .plate h1 { text-shadow: none; }
+[data-theme="catalog"] .mode-btn { top: 34px; }
+[data-theme="catalog"] .stickers { top: 36px; }
+
+/* Cartridge Shelf: dusk plate + pixel hearts + press start */
+[data-theme="cartridge"] .plate {
+  color: #fff;
+  background: linear-gradient(135deg, var(--plate-a), var(--plate-b));
+  border-radius: 26px 26px 26px 26px;
+  box-shadow: 0 12px 30px rgba(60, 40, 120, .28);
+}
+[data-theme="cartridge"] .plate::before {
+  content: ""; position: absolute; left: 50%; top: -1px; width: 120px; height: 12px; margin-left: -60px;
+  background: var(--bg); border-radius: 0 0 12px 12px;
+}
+[data-theme="cartridge"] .plate::after {
+  content: "♥ ♥ ♥ ♡ ♡"; position: absolute; left: 26px; bottom: 10px; font-size: .8rem; letter-spacing: 2px; color: #ff9db6; opacity: .9;
+}
+[data-theme="cartridge"] .plate .sub { color: #ddd5fb; }
+[data-theme="cartridge"] .plate .stats { background: rgba(255,255,255,.12); color: #ece7ff; }
+.press { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 6px; font-size: .72rem; font-weight: 800; letter-spacing: .14em;
+  background: #ffd66b; color: #2b2340; vertical-align: middle; animation: blink 1.6s steps(2, start) infinite; }
+@keyframes blink { 50% { opacity: .35; } }
+
+/* Cinema Ticket: pastel marquee bulbs + ticket stub notches */
+[data-theme="ticket"] .plate {
+  color: var(--ink);
+  background: linear-gradient(145deg, var(--plate-b), var(--plate-a));
+  border-radius: 22px;
+  padding-top: 40px;
+  border: 2px dashed rgba(255, 255, 255, .75);
+  box-shadow: 0 10px 26px rgba(90, 40, 65, .14);
+}
+[data-theme="ticket"] .plate::before {
+  content: ""; position: absolute; left: 16px; right: 16px; top: 11px; height: 12px;
+  background: radial-gradient(circle, #fffdf5 4.5px, rgba(255, 240, 190, .45) 6px, transparent 6.5px) 0 50% / 26px 12px repeat-x;
+}
+[data-theme="ticket"][data-mode="dark"] .plate::before {
+  background: radial-gradient(circle, #ffe49c 4.5px, rgba(255, 210, 120, .35) 6px, transparent 6.5px) 0 50% / 26px 12px repeat-x;
+}
+[data-theme="ticket"] .plate .sub { color: color-mix(in srgb, var(--ink) 82%, transparent); }
+[data-theme="ticket"] .plate .stats { background: rgba(255, 255, 255, .58); color: var(--ink); }
+[data-theme="ticket"][data-mode="dark"] .plate .stats { background: rgba(0, 0, 0, .28); }
+[data-theme="ticket"] .mode-btn { top: 30px; }
+[data-theme="ticket"] .stickers { top: 32px; }
+
+/* ================= toolbar ================= */
+.toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+.search { flex: 1 1 240px; position: relative; }
+.search input {
+  width: 100%; padding: 12px 14px 12px 40px; font: inherit; color: var(--ink);
+  background: var(--panel); border: 1.5px solid var(--line); border-radius: 999px;
+}
+.search input::placeholder { color: var(--ink-soft); }
+.search::before { content: "🔎"; position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: .95rem; opacity: .7; }
+.btn-big {
+  padding: 12px 20px; border: 0; border-radius: 999px; background: var(--accent); color: var(--accent-ink);
+  font-weight: 750; box-shadow: var(--shadow); transition: transform .15s var(--ease);
+}
+.btn-big:hover { transform: translateY(-2px) rotate(-1deg); }
+.btn-quiet { padding: 8px 13px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); font-size: .88rem; }
+
+.presets { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+.presets .lbl { font-size: .82rem; font-weight: 700; color: var(--ink); opacity: .8; margin-right: 2px; }
+.preset { padding: 7px 14px; border: 1.5px dashed var(--accent); background: transparent; border-radius: 999px; font-size: .9rem; }
+.preset:hover { background: var(--accent-soft); }
+
+/* ================= facets ================= */
+.facets { columns: 290px; column-gap: 10px; margin-bottom: 14px; }
+details.facet { display: block; break-inside: avoid; margin: 0 0 10px; background: var(--panel); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 0 14px; backdrop-filter: blur(6px); }
+details.facet[open] { padding-bottom: 12px; }
+details.facet summary { list-style: none; display: flex; align-items: center; gap: 8px; padding: 11px 0; font-weight: 700; cursor: pointer; }
+details.facet summary::-webkit-details-marker { display: none; }
+details.facet summary::after { content: "▾"; margin-left: auto; color: var(--ink-soft); transition: transform .2s var(--ease); }
+details.facet:not([open]) summary::after { transform: rotate(-90deg); }
+.badge { font-size: .74rem; font-weight: 800; padding: 1px 8px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); }
+.mode { font-size: .76rem; color: var(--ink-soft); margin: -2px 0 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; font-size: .88rem;
+  background: var(--chip); border: 1.5px solid var(--line); border-radius: 999px; color: var(--ink);
+  transition: background .15s, transform .1s;
+}
+.chip:hover { transform: translateY(-1px); }
+.chip .n { font-size: .74rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.chip[aria-pressed="true"] { background: var(--chip-on); color: var(--chip-on-ink); border-color: var(--chip-on); }
+.chip[aria-pressed="true"] .n { color: inherit; opacity: .75; }
+.chip.zero { opacity: .38; }
+.chip.ex[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); text-decoration: line-through; }
+.toggle { display: flex; gap: 8px; align-items: center; margin-top: 10px; font-size: .86rem; color: var(--ink-soft); }
+
+/* ================= active bar ================= */
+.active { display: none; gap: 6px; flex-wrap: wrap; align-items: center; padding: 10px 12px; margin-bottom: 14px;
+  background: var(--accent-soft); border-radius: var(--radius); position: sticky; top: 8px; z-index: 5; box-shadow: var(--shadow); }
+.active.on { display: flex; }
+.active .chip { background: var(--card); }
+.active .chip::after { content: "✕"; font-size: .72rem; opacity: .6; }
+.active .count { font-weight: 800; margin-right: 6px; }
+.active .clear { margin-left: auto; }
+
+/* ================= results + cards ================= */
+.results-head { display: flex; align-items: center; gap: 10px; margin: 6px 0 12px; }
+.results-head h2 { margin: 0; font-family: var(--font-display); font-size: 1.2rem; }
+.results-head .spacer { flex: 1; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: var(--gap); align-items: start; }
+.card, .spot { scroll-margin-top: 90px; }
+.card {
+  position: relative; background: var(--card); border: 1.5px solid var(--line); padding: 14px 16px 18px;
+  box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 8px; text-align: left; overflow: hidden;
+  animation: rise .35s var(--ease) both;
+}
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .card, .press { animation: none; } * { transition: none !important; } }
+.card-title { margin: 0; font-weight: 750; font-size: 1.05rem; line-height: 1.3; }
+.card-sub { margin: -4px 0 0; font-size: .84rem; color: var(--ink-soft); }
+.card-blurb { margin: 0; font-size: .9rem; }
+.mini { display: flex; flex-wrap: wrap; gap: 5px; }
+.mini span { font-size: .76rem; padding: 2px 9px; border-radius: 999px; background: var(--chip); border: 1px solid var(--line); }
+.tags { margin: 0; font-size: .8rem; color: var(--ink-soft); }
+.more-btn { align-self: flex-start; margin-top: 2px; padding: 6px 12px; border-radius: 999px; border: 1.5px solid var(--line); background: transparent; font-size: .82rem; }
+.deets { display: none; border-top: 1.5px dashed var(--line); padding-top: 10px; }
+.card.open .deets { display: block; }
+.deets h4 { margin: 0 0 6px; font-size: .86rem; }
+.deets dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; margin: 0; font-size: .84rem; }
+.deets dt { color: var(--ink-soft); white-space: nowrap; }
+.deets dd { margin: 0; }
+.links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.links a { font-size: .8rem; font-weight: 700; text-decoration: none; color: var(--ink); padding: 5px 11px; border-radius: 999px; background: var(--mint-soft); border: 1px solid color-mix(in srgb, var(--mint) 50%, transparent); }
+.links a:hover { background: var(--mint); color: #1f2a26; }
+.warn { margin-top: 10px; font-size: .82rem; }
+.warn button { border: 0; background: none; padding: 0; color: var(--accent); font-weight: 750; }
+.warn p { margin: 4px 0 0; display: none; }
+.warn.show p { display: block; }
+
+/* art: placeholder shared */
+.ph { display: grid; place-items: center; text-align: center; font-weight: 800; color: #2d1f2a; padding: 6px;
+  background: linear-gradient(140deg, color-mix(in srgb, var(--mood, var(--accent)) 70%, #ffffff), color-mix(in srgb, var(--mood, var(--accent)) 30%, #ffffff)); }
+
+/* books & watch: tall 2:3 cover/poster beside title */
+[data-theme="catalog"] .card, [data-theme="ticket"] .card { border-radius: 18px; border-top: 5px solid var(--mood, var(--accent)); }
+[data-theme="ticket"] .card { border-bottom: 2px dashed var(--line); }
+[data-theme="catalog"] .card-top, [data-theme="ticket"] .card-top { display: grid; grid-template-columns: 78px 1fr; gap: 12px; align-items: start; }
+[data-theme="catalog"] .cover, [data-theme="ticket"] .cover { width: 78px; aspect-ratio: 2 / 3; border-radius: 4px 8px 8px 4px; overflow: hidden; background: var(--chip);
+  box-shadow: inset 4px 0 0 rgba(0,0,0,.12), 2px 3px 8px rgba(60,30,50,.22); }
+[data-theme="ticket"] .cover { border-radius: 8px; box-shadow: 0 3px 10px rgba(60,30,50,.2); }
+[data-theme="catalog"] .cover img, [data-theme="ticket"] .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+[data-theme="catalog"] .cover .ph, [data-theme="ticket"] .cover .ph { width: 100%; height: 100%; font-family: var(--font-display); font-size: .72rem; line-height: 1.15; }
+[data-theme="catalog"] .card-title, [data-theme="ticket"] .card-title { font-family: var(--font-display); font-size: 1.1rem; }
+[data-theme="catalog"] .card-top .card-sub, [data-theme="ticket"] .card-top .card-sub { margin-top: 4px; }
+.wl-badge { display: inline-block; margin-top: 5px; padding: 2px 8px; border-radius: 999px; font-size: .74rem; font-weight: 750;
+  background: var(--accent-soft); color: var(--ink); border: 1px dashed var(--accent); }
+
+/* games: cartridge with a label image */
+[data-theme="cartridge"] .card { border-radius: 20px 20px 12px 12px; padding-top: 0; }
+[data-theme="cartridge"] .banner { margin: 0 -16px 4px; aspect-ratio: 460 / 215; overflow: hidden; background: var(--chip); border-bottom: 4px solid var(--mood, #b9a8ff); }
+[data-theme="cartridge"] .banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+[data-theme="cartridge"] .banner .ph { width: 100%; height: 100%; font-size: 1.05rem; padding: 14px; }
+[data-theme="cartridge"] .card::after {
+  content: ""; position: absolute; left: 22%; right: 22%; bottom: 0; height: 6px;
+  background: repeating-linear-gradient(90deg, var(--line) 0 4px, transparent 4px 9px); border-radius: 3px 3px 0 0;
+}
+
+.empty { text-align: center; padding: 38px 20px; background: var(--panel); border: 1.5px dashed var(--line); border-radius: var(--radius); }
+.empty .big { font-size: 2.4rem; }
+.empty p { margin: 6px 0 0; color: var(--ink-soft); }
+
+.spot { margin-bottom: 18px; padding: 14px; border-radius: calc(var(--radius) + 6px); background: var(--accent-soft); }
+.spot-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-weight: 800; }
+.spot-head .spacer { flex: 1; }
+
+.showmore { display: block; margin: 18px auto 0; }
+footer { margin-top: 30px; font-size: .78rem; color: var(--ink-soft); text-align: center; }
+@media (max-width: 700px) { .active { position: static; box-shadow: none; } }
+@media (max-width: 560px) { .wrap { padding: 14px 12px 30px; } .facets { columns: 1; } .plate { padding-right: 70px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="plate">
+    <div class="stickers" id="stickers" aria-hidden="true"></div>
+    <button class="mode-btn" id="modeBtn" type="button" aria-label="Switch to dark mode">🌙</button>
+    <h1 id="title"></h1>
+    <p class="sub" id="subtitle"></p>
+    <p class="stats" id="stats"></p>
+  </header>
+
+  <div class="toolbar">
+    <label class="search"><input id="q" type="search" placeholder="Search…" autocomplete="off" aria-label="Search"></label>
+    <button class="btn-big" id="surprise" type="button">🎲 Surprise Me</button>
+  </div>
+
+  <div class="presets" id="presets"><span class="lbl">Quick moods:</span></div>
+
+  <div class="active" id="active" aria-live="polite"></div>
+
+  <section class="facets" id="facets" aria-label="Filters"></section>
+
+  <section id="spot" hidden>
+    <div class="spot">
+      <div class="spot-head">🎲 How about this one?<span class="spacer"></span>
+        <button type="button" class="btn-quiet" id="again">Another!</button>
+        <button type="button" class="btn-quiet" id="nope" aria-label="Close pick">✕</button>
+      </div>
+      <div id="spotCard" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="results-head" id="resultsHead" hidden>
+      <h2 id="resultsTitle"></h2><span class="spacer"></span>
+      <button class="btn-quiet" id="sort" type="button"></button>
+    </div>
+    <div id="empty" class="empty"></div>
+    <div class="grid" id="grid"></div>
+    <button class="btn-quiet showmore" id="showmore" type="button" hidden>Show more</button>
+  </section>
+
+  <footer id="foot"></footer>
+</div>
+
+<script>
+const CONFIG = {"kind":"watch","theme":"ticket","title":"Watch Menu","emoji":"🎬","stickers":["🎟️","🍿","✨"],"subtitle":"Tear a stub, check the marquee, and curl up with something good.","itemNoun":["title","titles"],"facets":[{"key":"Format","label":"🎬 Format","mode":"any","options":["🎬 Movie","📺 Series","🌸 Anime"],"note":""},{"key":"Where","label":"📺 Where","mode":"any","options":["🍎 Apple TV","▶️ YouTube","🍊 Crunchyroll","📡 Streaming","🛒 Wishlist"],"note":""},{"key":"Status","label":"🔖 Status","mode":"any","options":["🆕 Unwatched","👀 Watching","✅ Watched","💛 Comfort Rewatch","☁️ Dropped"],"note":""},{"key":"Experience","label":"🎭 Experience","mode":"all","options":["😂 Comedy","🫠 Absurd / Surreal Comedy","👻 Horror","🔪 Thriller & Suspense","🕵️ Mystery & Crime","🚀 Sci-Fi","🧙 Fantasy","⚔️ Action & Adventure","🎭 Drama","💞 Romance","🍵 Slice of Life","🏫 School Life","🎤 Music & Idols","🧸 Animated / Family","📚 Documentary & Learning","🌀 Mind-Bending / Arthouse","🎞️ Cult Classic"],"note":""},{"key":"Mood","label":"🌤️ Mood","mode":"all","options":["☀️ Cozy & Wholesome","😌 Chill","😂 Funny","🤪 Chaotic & Weird","🥹 Emotional","😰 Tense","🌑 Dark & Disturbing"],"note":""},{"key":"Emotional Weight","label":"💗 Emotional Weight","mode":"any","options":["🌸 Gentle","🌦️ Some Heavy Moments","⛈️ Heavy Themes"],"note":"How emotionally heavy the themes are. Same scale as the Reading Menu, for sensitive or emotional-hangover days."},{"key":"Attention","label":"👀 Attention","mode":"any","options":["🛋️ Background-Friendly","🙂 Half-Watch","🎯 Full Focus"],"note":"Captions are always on (APD). This asks: can she glance away and still follow? Plot-dense, subtitle-heavy, or very visual = Full Focus."},{"key":"Sitting Length","label":"⏱️ Sitting Length","mode":"any","options":["🍬 Up to 30 min","📺 30–60 min","🎬 Under 2 hrs","🌙 2 hrs+"],"note":""},{"key":"Commitment","label":"🗓️ Commitment","mode":"any","options":["🎬 One Sitting","🍿 Short Run","📚 A Few Seasons","♾️ Long Haul"],"note":""},{"key":"Sub / Dub","label":"💬 Sub / Dub","mode":"any","options":["💬 Sub","🎙️ Dub"],"note":"Anime only."},{"key":"Heads-Ups","label":"⚠️ Heads-Ups","mode":"exclude","options":["Animal Harm","Sexual Violence","Self-Harm / Suicide","Child Harm","Graphic Gore","Abuse","Medical Trauma","Ableism","Racism","Death & Grief","Jump Scares","Flashing Lights","Fan Service / Sexual Content"],"note":"Tap to hide titles with these. Best-effort tags, so treat them as “probably.”"}],"chipFacets":["Format","Attention","Sitting Length"],"tagFacets":["Experience","Mood"],"cardFacets":["Where","Status","Emotional Weight","Attention","Commitment","Sub / Dub"],"cardTitle":"🎟️ Ticket Stub","searchHint":"Search by title or franchise…","openFacets":["Format","Experience"],"presets":[{"label":"🛟 Low-Spoon Watch","sel":{"Attention":["🛋️ Background-Friendly"],"Emotional Weight":["🌸 Gentle"],"Sitting Length":["🍬 Up to 30 min"]}},{"label":"💛 Comfort Rewatch","sel":{"Status":["💛 Comfort Rewatch"]}},{"label":"🍿 Movie Night Treat","sel":{"Format":["🎬 Movie"],"Attention":["🎯 Full Focus"]}},{"label":"🌸 Cozy Anime","sel":{"Format":["🌸 Anime"],"Mood":["☀️ Cozy & Wholesome"]}},{"label":"🆕 Something New","sel":{"Status":["🆕 Unwatched"]}}],"items":[{"t":"12 Angry Men","s":"1957 · 97 min","wl":true,"d":[["🎭 Genre","Drama"]],"w":"Racism · Abuse","tm":"389","im":"tt0050083","img":"https://image.tmdb.org/t/p/w342/zhG3vKWyDRaZYoaww1UVAi29T9h.jpg","f":[[0],[4],[0],[8,4],[5],[1],[2],[2],[0],[],[8,5]]},{"t":"12 Monkeys","s":"1996 · 129 min","d":[["🎭 Genre","Science Fiction · Thriller · Mystery"]],"w":"Medical Trauma · Animal Harm · Death & Grief","tm":"63","im":"tt0114746","img":"https://image.tmdb.org/t/p/w342/gt3iyguaCIw8DpQZI1LIN5TohM2.jpg","f":[[0],[1],[0],[5,3,15],[5,6],[2],[2],[3],[0],[],[6,0,9]]},{"t":"A Clockwork Orange","s":"1971 · 137 min","d":[["🎭 Genre","Science Fiction · Crime"]],"w":"Sexual Violence · Graphic Gore · Self-Harm / Suicide · Abuse · Medical Trauma · Fan Service / Sexual Content","tm":"185","im":"tt0066921","img":"https://image.tmdb.org/t/p/w342/4sHeTAp65WrSSuc05nRBKddhBxO.jpg","f":[[0],[0,1],[0],[5,8,15],[6],[2],[2],[3],[0],[],[1,4,2,5,6,12]]},{"t":"A Nightmare on Elm Street (1984)","s":"1984 · 91 min","fr":"A Nightmare on Elm Street","d":[["🎭 Genre","Horror"],["🎞️ Franchise","A Nightmare on Elm Street"]],"w":"Graphic Gore · Jump Scares · Death & Grief","tm":"377","im":"tt0087800","img":"https://image.tmdb.org/t/p/w342/b9rMHAAKISRmIonaQd9Cccx0S4X.jpg","f":[[0],[0,1],[0],[2,16],[5,6],[1],[1],[2],[0],[],[4,10,9]]},{"t":"A Nightmare on Elm Street (2010)","s":"2010 · 95 min","d":[["🎭 Genre","Horror · Mystery · Thriller"]],"w":"Child Harm · Sexual Violence · Graphic Gore · Jump Scares · Self-Harm / Suicide · Death & Grief","tm":"23437","im":"tt1179056","img":"https://image.tmdb.org/t/p/w342/nsmW28GcNabCUZfP5YtUEe8Li0f.jpg","f":[[0],[0],[0],[2],[5,6],[2],[1],[2],[0],[],[3,1,4,10,2,9]]},{"t":"A Nightmare on Elm Street 2: Freddy's Revenge","s":"1985 · 87 min","fr":"A Nightmare on Elm Street","d":[["🎭 Genre","Horror"],["🎞️ Franchise","A Nightmare on Elm Street"]],"w":"Graphic Gore · Jump Scares · Animal Harm · Death & Grief","tm":"10014","im":"tt0089686","img":"https://image.tmdb.org/t/p/w342/53kxYw0G3o55yJ23K7s7KMaOyAM.jpg","f":[[0],[0],[0],[2,16],[5,6],[1],[1],[2],[0],[],[4,10,0,9]]},{"t":"A Nightmare on Elm Street 3: Dream Warriors","s":"1987 · 96 min","fr":"A Nightmare on Elm Street","d":[["🎭 Genre","Horror · Thriller · Fantasy"],["🎞️ Franchise","A Nightmare on Elm Street"]],"w":"Self-Harm / Suicide · Medical Trauma · Graphic Gore · Jump Scares · Death & Grief","tm":"10072","im":"tt0093629","img":"https://image.tmdb.org/t/p/w342/qbtZewU6EGvxi8yFVzwZ31NijLX.jpg","f":[[0],[0,1],[0],[2,6,16],[5,6],[2],[1],[2],[0],[],[2,6,4,10,9]]},{"t":"A Nightmare on Elm Street 4: The Dream Master","s":"1988 · 93 min","fr":"A Nightmare on Elm Street","d":[["🎭 Genre","Horror · Thriller"],["🎞️ Franchise","A Nightmare on Elm Street"]],"w":"Graphic Gore · Jump Scares · Death & Grief","tm":"10131","im":"tt0095742","img":"https://image.tmdb.org/t/p/w342/boStYG7jKdoIZTduiOOsUVknD13.jpg","f":[[0],[0,1],[0],[2,6,16],[5],[1],[1],[2],[0],[],[4,10,9]]},{"t":"A Nightmare on Elm Street 5: The Dream Child","s":"1989 · 89 min","fr":"A Nightmare on Elm Street","d":[["🎭 Genre","Horror · Thriller"],["🎞️ Franchise","A Nightmare on Elm Street"]],"w":"Graphic Gore · Medical Trauma · Child Harm · Jump Scares · Death & Grief","tm":"10160","im":"tt0097981","img":"https://image.tmdb.org/t/p/w342/kizvpgXQfrAgN8FhOd87LbKk6kO.jpg","f":[[0],[0],[0],[2,6,16],[5,6],[2],[1],[2],[0],[],[4,6,3,10,9]]},{"t":"A Separation","s":"2011 · 123 min","wl":true,"d":[["🎭 Genre","Drama"]],"w":"Medical Trauma · Abuse","tm":"60243","im":"tt1832382","img":"https://image.tmdb.org/t/p/w342/xQadpnoLokxzN3hRpCPbBGpxsiz.jpg","f":[[0],[4],[0],[8,4],[5,4],[2],[2],[3],[0],[],[6,5]]},{"t":"Adaptation","s":"2002 · 115 min","d":[["🎭 Genre","Comedy · Crime · Drama"]],"w":"Death & Grief · Fan Service / Sexual Content","tm":"2757","im":"tt0268126","img":"https://image.tmdb.org/t/p/w342/ffEmHQAiD0m5dEQ6rlsuA9vlllW.jpg","f":[[0],[0],[0],[0,8,15],[2,3],[1],[2],[2],[0],[],[9,12]]},{"t":"Aguirre, The Wrath of God","s":"1972 · 95 min","d":[["🎭 Genre","History · Adventure · Drama"]],"w":"Animal Harm · Death & Grief · Racism","tm":"2000","im":"tt0068182","img":"https://image.tmdb.org/t/p/w342/zU1FLiGJw3m3iFrakwA0SzFvIPV.jpg","f":[[0],[0],[0],[8,7,15],[5,6],[2],[2],[2],[0],[],[0,9,8]]},{"t":"Airplane!","s":"1980 · 88 min","fr":"Airplane","wl":true,"d":[["🎭 Genre","Comedy"],["🎞️ Franchise","Airplane"]],"w":"Self-Harm / Suicide · Racism","tm":"813","im":"tt0080339","img":"https://image.tmdb.org/t/p/w342/7Q3efxd3AF1vQjlSxnlerSA7RzN.jpg","f":[[0],[4],[0],[0,1,16],[2,3],[0],[0],[2],[0],[],[2,8]]},{"t":"Alien vs Predator","s":"2004 · 101 min","fr":"AVP","d":[["🎭 Genre","Adventure · Science Fiction · Action · Horror"],["🎞️ Franchise","AVP"]],"w":"Graphic Gore · Jump Scares · Death & Grief","tm":"395","im":"tt0370263","img":"https://image.tmdb.org/t/p/w342/2DKoPom57PVtJWcJlq7bS7JpahU.jpg","f":[[0],[0],[0],[5,2,7],[5],[1],[1],[2],[0],[],[4,10,9]]},{"t":"Aliens (Special Edition)","s":"1986 · 137 min","fr":"Alien","d":[["🎭 Genre","Action · Thriller · Science Fiction"],["🎞️ Franchise","Alien"]],"w":"Graphic Gore · Jump Scares · Child Harm · Death & Grief","tm":"679","im":"tt0090605","img":"https://image.tmdb.org/t/p/w342/r1x5JGpyqZU8PYhbs4UcrO1Xb6x.jpg","f":[[0],[1],[0],[5,7,2],[5],[1],[1],[3],[0],[],[4,10,3,9]]},{"t":"Altered States","s":"1980 · 103 min","d":[["🎭 Genre","Horror · Science Fiction · Thriller"]],"w":"Graphic Gore · Flashing Lights · Medical Trauma","tm":"11542","im":"tt0080360","img":"https://image.tmdb.org/t/p/w342/fsoaPN5SWYgZ4B7GG9nRNj33so.jpg","f":[[0],[1],[0],[5,2,15],[3,6],[1],[2],[2],[0],[],[4,11,6]]},{"t":"Amadeus (Director's Cut)","s":"1984 · 160 min","d":[["🎭 Genre","Drama · History · Music"]],"w":"Self-Harm / Suicide · Death & Grief · Medical Trauma · Fan Service / Sexual Content","tm":"279","im":"tt0086879","img":"https://image.tmdb.org/t/p/w342/gQRfiyfGvr1az0quaYyMram3Aqt.jpg","f":[[0],[0],[0],[8,12],[4,6],[1],[2],[3],[0],[],[2,9,6,12]]},{"t":"American Psycho","s":"2000 · 102 min","fr":"American Psycho","d":[["🎭 Genre","Thriller · Drama · Crime"],["🎞️ Franchise","American Psycho"]],"w":"Graphic Gore · Animal Harm · Sexual Violence · Fan Service / Sexual Content","tm":"1359","im":"tt0144084","img":"https://image.tmdb.org/t/p/w342/9uGHEgsiUXjCNq8wdq4r49YL8A1.jpg","f":[[0],[0,1],[0],[2,0,16],[6,3],[2],[2],[2],[0],[],[4,0,1,12]]},{"t":"Annabelle","s":"2014 · 99 min","fr":"Annabelle","d":[["🎭 Genre","Horror"],["🎞️ Franchise","Annabelle"]],"w":"Jump Scares · Self-Harm / Suicide · Child Harm · Death & Grief","tm":"250546","im":"tt3322940","img":"https://image.tmdb.org/t/p/w342/uXygZAPNsnCkzpZAa0UpRjgK5Mg.jpg","f":[[0],[1],[0],[2],[5,6],[1],[1],[2],[0],[],[10,2,3,9]]},{"t":"Annihilation","s":"2018 · 115 min","wl":true,"d":[["🎭 Genre","Science Fiction · Horror"]],"w":"Graphic Gore · Self-Harm / Suicide · Medical Trauma · Jump Scares · Flashing Lights","tm":"300668","im":"tt2798920","img":"https://image.tmdb.org/t/p/w342/4YRplSk6BhH6PRuE9gfyw9byUJ6.jpg","f":[[0],[4],[0],[5,2,15],[5,6],[2],[2],[2],[0],[],[4,2,6,10,11]]},{"t":"Apocalypse Now!","s":"1979 · 147 min","wl":true,"d":[["🎭 Genre","Drama · War"]],"w":"Graphic Gore · Animal Harm · Death & Grief · Racism","tm":"28","im":"tt0078788","img":"https://image.tmdb.org/t/p/w342/gQB8Y5RCMkv2zwzFHbUJX3kAhvA.jpg","f":[[0],[4],[0],[8,15],[6],[2],[2],[3],[0],[],[4,0,9,8]]},{"t":"Aqua Teen Forever: Plantasm","s":"2022 · 76 min","fr":"Aqua Teen Hunger Force","d":[["🎭 Genre","Animation · Comedy · Science Fiction"],["🎞️ Franchise","Aqua Teen Hunger Force"]],"w":"Graphic Gore · Flashing Lights","tm":"828900","im":"tt14636190","img":"https://image.tmdb.org/t/p/w342/dzMfgDxEOfFdw6WIaoC94CayYWL.jpg","f":[[0],[0],[0],[1,5,16],[2,3],[0],[0],[2],[0],[],[4,11]]},{"t":"Aqua Teen Hunger Force","s":"2000 · 12 seasons · 144 eps · 12 min","d":[["🎭 Genre","Animation · Comedy"]],"w":"Graphic Gore · Flashing Lights","tm":"251","im":"tt0297494","img":"https://image.tmdb.org/t/p/w342/jCWOkfMLsT2sGHadCkmR65MWtJu.jpg","f":[[1],[0],[0],[1,0,16],[2,3],[0],[0],[0],[3],[],[4,11]]},{"t":"Aqua Teen Hunger Force Colon Movie","s":"2007 · 86 min","fr":"Aqua Teen Hunger Force","d":[["🎭 Genre","Comedy · Action · Animation · Adventure · Fantasy · Science Fiction"],["🎞️ Franchise","Aqua Teen Hunger Force"]],"w":"Graphic Gore · Flashing Lights","tm":"13158","im":"tt0455326","img":"https://image.tmdb.org/t/p/w342/aBXyeBxnncSWC1LjCXQ9NrU5F8C.jpg","f":[[0],[0],[0],[1,5,16],[2,3],[0],[0],[2],[0],[],[4,11]]},{"t":"Army of Darkness","s":"1993 · 89 min","fr":"Evil Dead","d":[["🎭 Genre","Fantasy · Horror · Comedy"],["🎞️ Franchise","Evil Dead"]],"w":"Graphic Gore · Jump Scares","tm":"766","im":"tt0106308","img":"https://image.tmdb.org/t/p/w342/xsgTuAtR2zSH8Umg3jWZcZjlDpe.jpg","f":[[0],[1],[0],[2,0,16],[2,3],[0],[1],[2],[0],[],[4,10]]},{"t":"Arrested Development","s":"2003 · 5 seasons · 84 eps · 48 min","d":[["🎭 Genre","Comedy"]],"w":"Ableism","tm":"4589","im":"tt0367279","img":"https://image.tmdb.org/t/p/w342/p4r4RD7RsNcJVoz0H6z3dBoTBtW.jpg","f":[[1],[0],[0],[0],[2,3],[0],[1],[1],[3],[],[7]]},{"t":"Austin Powers: International Man of Mystery","s":"1997 · 89 min","fr":"Austin Powers","d":[["🎭 Genre","Comedy · Crime"],["🎞️ Franchise","Austin Powers"]],"w":"Fan Service / Sexual Content","tm":"816","im":"tt0118655","img":"https://image.tmdb.org/t/p/w342/5uD4dxNX8JKFjWKYMHyOsqhi5pN.jpg","f":[[0],[1],[0],[0,7],[2,3],[0],[0],[2],[0],[],[12]]},{"t":"Back to the Future","s":"1985 · 116 min","fr":"Back to the Future","wl":true,"d":[["🎭 Genre","Adventure · Comedy · Science Fiction"],["🎞️ Franchise","Back to the Future"]],"w":"Sexual Violence","tm":"105","im":"tt0088763","img":"https://image.tmdb.org/t/p/w342/vN5B5WgYscRGcQpVhHl6p9DDTP0.jpg","f":[[0],[4],[0],[5,0,7],[2,0],[0],[1],[2],[0],[],[1]]},{"t":"Bad Lieutenant: Port of Call New Orleans","s":"2009 · 122 min","wl":true,"d":[["🎭 Genre","Drama · Crime"]],"w":"Abuse · Sexual Violence · Animal Harm","tm":"11699","im":"tt1095217","img":"https://image.tmdb.org/t/p/w342/zRULXsd0rb1lVfnSyQkYPi2nLcB.jpg","f":[[0],[4],[0],[4,8,16],[3,6],[2],[2],[3],[0],[],[5,1,0]]},{"t":"Bad Santa","s":"2003 · 92 min","fr":"Bad Santa","d":[["🎭 Genre","Drama · Comedy · Crime"],["🎞️ Franchise","Bad Santa"]],"w":"Self-Harm / Suicide · Abuse · Fan Service / Sexual Content","tm":"10147","im":"tt0307987","img":"https://image.tmdb.org/t/p/w342/rfClLIyeHqpMofmrPY8DaLe4z9x.jpg","f":[[0],[0],[0],[0],[2],[1],[1],[2],[0],[],[2,5,12]]},{"t":"Batman (1989)","s":"1989 · 126 min","fr":"Batman","d":[["🎭 Genre","Fantasy · Action · Crime"],["🎞️ Franchise","Batman"]],"w":"Death & Grief","tm":"268","im":"tt0096895","img":"https://image.tmdb.org/t/p/w342/cij4dd21v2Rk2YtUQbV5kW69WB2.jpg","f":[[0],[1],[0],[7,4],[5,6],[1],[1],[3],[0],[],[9]]},{"t":"Batman Returns","s":"1992 · 126 min","fr":"Batman","d":[["🎭 Genre","Action · Fantasy"],["🎞️ Franchise","Batman"]],"w":"Child Harm · Death & Grief · Animal Harm","tm":"364","im":"tt0103776","img":"https://image.tmdb.org/t/p/w342/jKBjeXM7iBBV9UkUcOXx3m7FSHY.jpg","f":[[0],[1],[0],[7,6],[6,3],[1],[1],[3],[0],[],[3,9,0]]},{"t":"Beetlejuice","s":"1988 · 92 min","fr":"Beetlejuice","d":[["🎭 Genre","Fantasy · Comedy"],["🎞️ Franchise","Beetlejuice"]],"w":"Self-Harm / Suicide · Death & Grief","tm":"4011","im":"tt0094721","img":"https://image.tmdb.org/t/p/w342/nnl6OWkyPpuMm595hmAxNW3rZFn.jpg","f":[[0],[0,1],[0],[0,6,16],[2,3],[0],[1],[2],[0],[],[2,9]]},{"t":"Beetlejuice Beetlejuice (2024)","s":"2024 · 105 min","fr":"Beetlejuice","wl":true,"d":[["🎭 Genre","Comedy · Fantasy · Horror"],["🎞️ Franchise","Beetlejuice"]],"w":"Death & Grief · Graphic Gore","tm":"917496","im":"tt2049403","img":"https://image.tmdb.org/t/p/w342/kKgQzkUCnQmeTPkyIwHly2t6ZFI.jpg","f":[[0],[4],[0],[0,6],[2,3],[0],[1],[2],[0],[],[9,4]]},{"t":"Being John Malkovich","s":"1999 · 113 min","d":[["🎭 Genre","Surrealist, Fantasy, Comedy, Drama"]],"w":"Fan Service / Sexual Content","tm":"492","im":"tt0120601","img":"https://image.tmdb.org/t/p/w342/31FGQu3OnwdmS4COquENe0vMZc0.jpg","f":[[0],[1],[0],[1,15,8],[3,2],[1],[2],[2],[0],[],[12]]},{"t":"Bernie","s":"2012 · 99 min","d":[["🎭 Genre","Comedy · Crime · Drama"]],"w":"Abuse · Death & Grief","tm":"92591","im":"tt1704573","img":"https://image.tmdb.org/t/p/w342/rW5CetooG545jpkPNpD4FjFAXfe.jpg","f":[[0],[0],[0],[0,4,8],[2,1],[1],[1],[2],[0],[],[5,9]]},{"t":"Best in Show","s":"2000 · 90 min","d":[["🎭 Genre","Comedy"]],"w":"None known","tm":"13785","im":"tt0218839","img":"https://image.tmdb.org/t/p/w342/qkYBCMN26SxkQww4gLxUXQm5vr4.jpg","f":[[0],[0],[0],[0],[2,0],[0],[0],[2],[0]]},{"t":"Birdman or (The Unexpected Virtue of Ignorance)","s":"2014 · 120 min","wl":true,"d":[["🎭 Genre","Drama · Comedy"]],"w":"Self-Harm / Suicide · Fan Service / Sexual Content","tm":"194662","im":"tt2562232","img":"https://image.tmdb.org/t/p/w342/rHUg2AuIuLSIYMYFgavVwqt1jtc.jpg","f":[[0],[4],[0],[8,0,15],[5,3],[2],[2],[3],[0],[],[2,12]]},{"t":"Blade Runner: Final Cut","s":"1982 · 118 min","fr":"Blade Runner","d":[["🎭 Genre","Science Fiction · Drama · Thriller"],["🎞️ Franchise","Blade Runner"]],"w":"Graphic Gore · Death & Grief","tm":"78","im":"tt0083658","img":"https://image.tmdb.org/t/p/w342/63N9uy8nd9j7Eog2axPQ8lbr3Wj.jpg","f":[[0],[1],[0],[5,4,15],[6,5],[2],[2],[2],[0],[],[4,9]]},{"t":"Blazing Saddles","s":"1974 · 93 min","wl":true,"d":[["🎭 Genre","Western · Comedy"]],"w":"Racism · Animal Harm","tm":"11072","im":"tt0071230","img":"https://image.tmdb.org/t/p/w342/vNw1gOEDdYTDeNMuuq8OmiEHrfH.jpg","f":[[0],[4],[0],[0,1,16],[2,3],[0],[1],[2],[0],[],[8,0]]},{"t":"Blood Simple","s":"1985 · 97 min","d":[["🎭 Genre","Crime · Drama · Thriller"]],"w":"Graphic Gore · Death & Grief · Abuse","tm":"11368","im":"tt0086979","img":"https://image.tmdb.org/t/p/w342/n8D1gVXUgmW4kkDzUzzoezAmUUa.jpg","f":[[0],[0],[0],[4,3],[5,6],[2],[2],[2],[0],[],[4,9,5]]},{"t":"BOCCHI THE ROCK!","s":"2022 · 2 seasons · 12 eps · 24 min","d":[["🎭 Genre","Animation · Comedy"]],"w":"None known","tm":"119100","im":"tt17158756","img":"https://image.tmdb.org/t/p/w342/Af4tZ3eKjKWXG4vfiQ8R1NJomAP.jpg","f":[[2],[2],[0],[0,12,11],[0,2],[0],[1],[0],[1],[0,1]]},{"t":"Bone Tomahawk","s":"2015 · 133 min","d":[["🎭 Genre","Drama · Horror · Western"]],"w":"Graphic Gore · Death & Grief · Racism","tm":"294963","im":"tt2494362","img":"https://image.tmdb.org/t/p/w342/4MmTHpn2Y8emqvBgvOjufImUmKZ.jpg","f":[[0],[0],[0],[2,7,3],[5,6],[2],[2],[3],[0],[],[4,9,8]]},{"t":"Borat","s":"2006 · 84 min","fr":"Borat Moviefilms","d":[["🎭 Genre","Comedy"],["🎞️ Franchise","Borat Moviefilms"]],"w":"Racism · Ableism · Fan Service / Sexual Content · Animal Harm","tm":"496","im":"tt0443453","img":"https://image.tmdb.org/t/p/w342/7g9kBHMN2KTr5KUf8aen187Mdn.jpg","f":[[0],[0],[0],[0,1],[2,3],[1],[1],[2],[0],[],[8,7,12,0]]},{"t":"Bram Stoker's Dracula","s":"1992 · 128 min","d":[["🎭 Genre","Romance · Horror"]],"w":"Graphic Gore · Sexual Violence · Self-Harm / Suicide · Fan Service / Sexual Content · Death & Grief","tm":"6114","im":"tt0103874","img":"https://image.tmdb.org/t/p/w342/wpRrdm6g8zWtJnzVqME5QwSKkn7.jpg","f":[[0],[0],[0],[2,9,6],[6,4],[2],[2],[3],[0],[],[4,1,2,12,9]]},{"t":"Brazil","s":"1985 · 143 min","d":[["🎭 Genre","Comedy · Science Fiction"]],"w":"Medical Trauma · Abuse · Death & Grief","tm":"68","im":"tt0088846","img":"https://image.tmdb.org/t/p/w342/2w09J0KUnVtJvqPYu8N63XjAyCR.jpg","f":[[0],[0],[0],[5,1,15],[3,6],[2],[2],[3],[0],[],[6,5,9]]},{"t":"Breaking Bad","s":"2008 · 5 seasons · 62 eps · 56 min","d":[["🎭 Genre","Drama · Crime"]],"w":"Graphic Gore · Child Harm · Medical Trauma · Death & Grief · Self-Harm / Suicide · Abuse","tm":"1396","im":"tt0903747","img":"https://image.tmdb.org/t/p/w342/anFx9aTOOYqgS3v7x3R84Kz67ly.jpg","f":[[1],[0],[0],[8,4,3],[5,6],[2],[2],[1],[2],[],[4,3,6,9,2,5]]},{"t":"Bride of Re-Animator","s":"1990 · 96 min","fr":"Re-Animator","d":[["🎭 Genre","Horror · Comedy · Science Fiction"],["🎞️ Franchise","Re-Animator"]],"w":"Graphic Gore · Medical Trauma · Animal Harm · Fan Service / Sexual Content","tm":"18111","im":"tt0099180","img":"https://image.tmdb.org/t/p/w342/7t9PmI65umna8yq0BPU9YoKn62I.jpg","f":[[0],[1],[0],[2,0,16],[3,6],[1],[1],[2],[0],[],[4,6,0,12]]},{"t":"Bruno","s":"2009 · 83 min","d":[["🎭 Genre","Comedy"]],"w":"Fan Service / Sexual Content · Racism","tm":"18480","im":"tt0889583","img":"https://image.tmdb.org/t/p/w342/wcUc7TYtsb72dHVb51sYaGIvQsr.jpg","f":[[0],[0],[0],[0,1],[2,3],[1],[1],[2],[0],[],[12,8]]},{"t":"Burden of Dreams","s":"1982 · 97 min","d":[["🎭 Genre","Documentary"]],"w":"Death & Grief · Animal Harm","tm":"42124","im":"tt0083702","img":"https://image.tmdb.org/t/p/w342/qJuD9yZ7Mn9QCVqKO9WarNNYo4R.jpg","f":[[0],[0],[0],[14],[5,3],[1],[2],[2],[0],[],[9,0]]},{"t":"Candyman","s":"2021 · 91 min","fr":"Candyman","wl":true,"d":[["🎭 Genre","Horror · Thriller"],["🎞️ Franchise","Candyman"]],"w":"Graphic Gore · Racism · Jump Scares · Child Harm · Death & Grief","tm":"565028","im":"tt9347730","img":"https://image.tmdb.org/t/p/w342/dqoshZPLNsXlC1qtz5n34raUyrE.jpg","f":[[0],[4],[0],[2,3],[5,6],[2],[2],[2],[0],[],[4,8,10,3,9]]},{"t":"Carrie","s":"1976 · 98 min","fr":"Carrie","wl":true,"d":[["🎭 Genre","Horror · Thriller"],["🎞️ Franchise","Carrie"]],"w":"Abuse · Graphic Gore · Animal Harm · Jump Scares · Death & Grief","tm":"7340","im":"tt0074285","img":"https://image.tmdb.org/t/p/w342/8tT1rqlsTguyfUBMrbHR9cv1rxM.jpg","f":[[0],[4],[0],[2,8],[5,6],[2],[2],[2],[0],[],[5,4,0,10,9]]},{"t":"Casablanca","s":"1943 · 102 min","wl":true,"d":[["🎭 Genre","Drama · Romance"]],"w":"Death & Grief","tm":"289","im":"tt0034583","img":"https://image.tmdb.org/t/p/w342/lGCEKlJo2CnWydQj7aamY7s1S7Q.jpg","f":[[0],[4],[0],[8,9],[4,5],[1],[2],[2],[0],[],[9]]},{"t":"Cave of Forgotten Dreams","s":"2010 · 90 min","d":[["🎭 Genre","Documentary"]],"w":"None known","tm":"59490","im":"tt1664894","img":"https://image.tmdb.org/t/p/w342/7qBfQ2x3FnbB7uRaHQOBjfWFBpc.jpg","f":[[0],[0],[0],[14],[1],[0],[1],[2],[0]]},{"t":"Chainsaw Man","s":"2022 · 1 season · 12 eps · 24 min","d":[["🎭 Genre","Animation · Action & Adventure · Sci-Fi & Fantasy"]],"w":"Graphic Gore · Fan Service / Sexual Content · Death & Grief · Abuse","tm":"114410","im":"tt13616990","img":"https://image.tmdb.org/t/p/w342/npdB6eFzizki0WaZ1OvKcJrWe97.jpg","f":[[2],[2],[0],[7,2,6],[3,6],[2],[2],[0],[1],[0,1],[4,12,9,5]]},{"t":"Check it Out!","s":"2010 · 4 seasons · 24 eps · 12 min","d":[["🎭 Genre","Comedy"]],"w":"Flashing Lights","tm":"32612","im":"tt1657563","img":"https://image.tmdb.org/t/p/w342/hZWH0F0j0gTR6H0omPyd7PsbbuJ.jpg","f":[[1],[1],[0],[1,0],[2,3],[0],[0],[0],[2],[],[11]]},{"t":"Cheech and Chong's Next Movie","s":"1980 · 99 min","fr":"Cheech & Chong","d":[["🎭 Genre","Action · Adventure · Comedy"],["🎞️ Franchise","Cheech & Chong"]],"w":"Fan Service / Sexual Content","tm":"13612","im":"tt0080520","img":"https://image.tmdb.org/t/p/w342/hetHB9L84jOLxajKZLKgaNBRDJ9.jpg","f":[[0],[1],[0],[0,16],[2,1],[0],[0],[2],[0],[],[12]]},{"t":"Child's Play (1988)","s":"1988 · 87 min","fr":"Child's Play","d":[["🎭 Genre","Horror"],["🎞️ Franchise","Child's Play"]],"w":"Jump Scares · Child Harm · Graphic Gore · Death & Grief","tm":"10585","im":"tt0094862","img":"https://image.tmdb.org/t/p/w342/wvpgvcWNkF2HLuTEMIM7K83MvZ.jpg","f":[[0],[0,1],[0],[2,16],[5],[1],[1],[2],[0],[],[10,3,4,9]]},{"t":"Citizen Kane","s":"1941 · 119 min","wl":true,"d":[["🎭 Genre","Mystery · Drama"]],"w":"Death & Grief · Abuse","tm":"15","im":"tt0033467","img":"https://image.tmdb.org/t/p/w342/sav0jxhqiH0bPr2vZFU0Kjt2nZL.jpg","f":[[0],[4],[0],[8,4],[4],[1],[2],[2],[0],[],[9,5]]},{"t":"City of God","s":"2002 · 129 min","wl":true,"d":[["🎭 Genre","Drama · Crime"]],"w":"Graphic Gore · Child Harm · Sexual Violence · Death & Grief","tm":"598","im":"tt0317248","img":"https://image.tmdb.org/t/p/w342/k7eYdWvhYQyRQoU2TB2A2Xu2TfD.jpg","f":[[0],[4],[0],[8,4],[5,6],[2],[2],[3],[0],[],[4,3,1,9]]},{"t":"Closed for Storm","s":"2020 · 77 min","d":[["🎭 Genre","Documentary"]],"w":"None known","tm":"709192","im":"tt11372428","img":"https://image.tmdb.org/t/p/w342/1OKe4jKKld64LRlYuisNBkjJ5vG.jpg","f":[[0],[0],[0],[14],[1],[0],[0],[2],[0]]},{"t":"Coraline","s":"2009 · 100 min","d":[["🎭 Genre","Animation · Family · Fantasy · Horror"]],"w":"Child Harm · Jump Scares","tm":"14836","im":"tt0327597","img":"https://image.tmdb.org/t/p/w342/4jeFXQYytChdZYE9JYO7Un87IlW.jpg","f":[[0],[0],[0],[13,6,2],[5,0],[1],[1],[2],[0],[],[3,10]]},{"t":"Cowboy Bebop","s":"1998 · 1 season · 26 eps · 25 min","d":[["🎭 Genre","Animation · Action & Adventure · Sci-Fi & Fantasy · Western"]],"w":"Death & Grief · Medical Trauma · Fan Service / Sexual Content","tm":"30991","im":"tt0213338","img":"https://image.tmdb.org/t/p/w342/xDiXDfZwC6XYC6fxHI1jl3A3Ill.jpg","f":[[2],[2],[0],[5,7,8],[1,4],[1],[1],[0],[2],[0,1],[9,6,12]]},{"t":"Crumb","s":"1995 · 121 min","d":[["🎭 Genre","Documentary"]],"w":"Self-Harm / Suicide · Fan Service / Sexual Content · Racism · Abuse","tm":"26564","im":"tt0109508","img":"https://image.tmdb.org/t/p/w342/9ocTHdBCJdwJ65Tubg3lYlfMxEY.jpg","f":[[0],[0],[0],[14],[6,3],[2],[2],[3],[0],[],[2,12,8,5]]},{"t":"DAN DA DAN","s":"2024 · 1 season · 24 eps · 24 min","d":[["🎭 Genre","Animation · Action & Adventure · Comedy · Sci-Fi & Fantasy"]],"w":"Sexual Violence · Fan Service / Sexual Content · Flashing Lights · Self-Harm / Suicide · Death & Grief","tm":"240411","im":"tt30217403","img":"https://image.tmdb.org/t/p/w342/6qfZAOEUFIrbUH3JvePclx1nXzz.jpg","f":[[2],[2],[0],[7,0,5],[3,2],[1],[2],[0],[2],[0,1],[1,12,11,2,9]]},{"t":"Dawn of the Dead","s":"2004 · 101 min","wl":true,"d":[["🎭 Genre","Horror · Action"]],"w":"Graphic Gore · Jump Scares · Child Harm · Animal Harm · Death & Grief","tm":"924","im":"tt0363547","img":"https://image.tmdb.org/t/p/w342/ttquyxStEEctzghtA2f4PUGprDr.jpg","f":[[0],[4],[0],[2,7],[5,6],[2],[1],[2],[0],[],[4,10,3,0,9]]},{"t":"Dead Ringers","s":"1988 · 115 min","d":[["🎭 Genre","Thriller · Horror"]],"w":"Medical Trauma · Self-Harm / Suicide · Graphic Gore · Fan Service / Sexual Content","tm":"9540","im":"tt0094964","img":"https://image.tmdb.org/t/p/w342/ofXwDfM8uYAaftD7cBPcIWdCpMn.jpg","f":[[0],[1],[0],[2,3,8],[6],[2],[2],[2],[0],[],[6,2,4,12]]},{"t":"Defending Your Life","s":"1991 · 111 min","wl":true,"d":[["🎭 Genre","Romance · Fantasy · Comedy · Drama"]],"w":"Death & Grief","tm":"12186","im":"tt0101698","img":"https://image.tmdb.org/t/p/w342/flXJ4AnKYq8DH1f1TmQ4QrqSwsB.jpg","f":[[0],[4],[0],[0,9,6],[0,2],[0],[1],[2],[0],[],[9]]},{"t":"Deliverance (1972)","s":"1972 · 109 min","d":[["🎭 Genre","Drama · Adventure · Thriller"]],"w":"Sexual Violence · Graphic Gore · Ableism · Death & Grief","tm":"10669","im":"tt0068473","img":"https://image.tmdb.org/t/p/w342/2TrAzNJlHyNYYSkQf6asg3rs2Xr.jpg","f":[[0],[1],[0],[3,7,8],[5,6],[2],[2],[2],[0],[],[1,4,7,9]]},{"t":"Donnie Darko","s":"2001 · 114 min","fr":"Darko","wl":true,"d":[["🎭 Genre","Fantasy · Drama · Mystery"],["🎞️ Franchise","Darko"]],"w":"Self-Harm / Suicide · Death & Grief · Child Harm","tm":"141","im":"tt0246578","img":"https://image.tmdb.org/t/p/w342/j2AtZFsflxiluaNtajMTI0Avm8C.jpg","f":[[0],[4],[0],[5,8,16],[6,4],[2],[2],[2],[0],[],[2,9,3]]},{"t":"Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb","s":"1964 · 95 min","d":[["🎭 Genre","Comedy · War"]],"w":"Self-Harm / Suicide · Death & Grief","tm":"935","im":"tt0057012","img":"https://image.tmdb.org/t/p/w342/gHm96BRW4GoI339rF1vYoYTB6Qe.jpg","f":[[0],[0],[0],[0,1],[2,3],[1],[2],[2],[0],[],[2,9]]},{"t":"Dune (1985)","s":"1985 · 136 min","d":[["🎭 Genre","Action · Science Fiction · Adventure"]],"w":"Graphic Gore · Animal Harm · Death & Grief","tm":"841","im":"tt0087182","img":"https://image.tmdb.org/t/p/w342/4kJmUCE7mkVJjXa7A0g2rY4IGTm.jpg","f":[[0],[1],[0],[5,7,16],[3,5],[1],[2],[3],[0],[],[4,0,9]]},{"t":"Dune (Remake)","s":"2021 · 155 min","fr":"Dune","wl":true,"d":[["🎭 Genre","Science Fiction · Adventure"],["🎞️ Franchise","Dune"]],"w":"Death & Grief · Graphic Gore","tm":"438631","im":"tt1160419","img":"https://image.tmdb.org/t/p/w342/v1tRXZ4JtD2Iv6fjkPvT4GiwslV.jpg","f":[[0],[4],[0],[5,7,8],[5],[1],[2],[3],[0],[],[9,4]]},{"t":"Ed Wood","s":"1994 · 127 min","d":[["🎭 Genre","Comedy · Drama · History"]],"w":"Ableism","tm":"522","im":"tt0109707","img":"https://image.tmdb.org/t/p/w342/n8SrO3WbyuY2b6KazogqbQF348C.jpg","f":[[0],[0],[0],[0,8,16],[0,2],[0],[1],[3],[0],[],[7]]},{"t":"Edward Scissorhands","s":"1990 · 105 min","d":[["🎭 Genre","Fantasy · Drama · Romance"]],"w":"Ableism · Abuse · Death & Grief","tm":"162","im":"tt0099487","img":"https://image.tmdb.org/t/p/w342/e0FqKFvGPdQNWG8tF9cZBtev9Em.jpg","f":[[0],[1],[0],[6,9,8],[4,0],[1],[1],[2],[0],[],[7,5,9]]},{"t":"Encounters At the End of the World","s":"2008 · 99 min","d":[["🎭 Genre","Documentary"]],"w":"Animal Harm","tm":"12172","im":"tt1093824","img":"https://image.tmdb.org/t/p/w342/gZVQoVCCFhqWoeskAcMtPHjTbro.jpg","f":[[0],[0],[0],[14],[1,4],[0],[1],[2],[0],[],[0]]},{"t":"Eraserhead","s":"1977 · 89 min","d":[["🎭 Genre","Horror · Science Fiction"]],"w":"Child Harm · Graphic Gore · Medical Trauma · Flashing Lights","tm":"985","im":"tt0074486","img":"https://image.tmdb.org/t/p/w342/mxveW3mGVc0DzLdOmtkZsgd7c3B.jpg","f":[[0],[0],[0],[2,15,16],[6,3],[2],[2],[2],[0],[],[3,4,6,11]]},{"t":"Escape from New York","s":"1981 · 99 min","fr":"Escape From ...","wl":true,"d":[["🎭 Genre","Action · Thriller · Science Fiction"],["🎞️ Franchise","Escape From ..."]],"w":"Death & Grief","tm":"1103","im":"tt0082340","img":"https://image.tmdb.org/t/p/w342/vH9llaphjAssRGi0k7e75tD40Ce.jpg","f":[[0],[4],[0],[5,7,16],[5],[1],[1],[2],[0],[],[9]]},{"t":"Eternal Sunshine of the Spotless Mind","s":"2004 · 108 min","wl":true,"d":[["🎭 Genre","Science Fiction · Drama · Romance"]],"w":"Medical Trauma","tm":"38","im":"tt0338013","img":"https://image.tmdb.org/t/p/w342/5MwkWH9tYHv3mV9OdYTMR5qreIz.jpg","f":[[0],[4],[0],[9,5,8],[4],[2],[2],[2],[0],[],[6]]},{"t":"Everything Everywhere All At Once","s":"2022 · 140 min","d":[["🎭 Genre","Action · Adventure · Science Fiction"]],"w":"Self-Harm / Suicide · Flashing Lights · Abuse","tm":"545611","im":"tt6710474","img":"https://image.tmdb.org/t/p/w342/u68AjlvlutfEIcpmbYpKcdi09ut.jpg","f":[[0],[0],[0],[5,7,0],[3,4],[1],[2],[3],[0],[],[2,11,5]]},{"t":"Evil Dead 2","s":"1987 · 84 min","fr":"Evil Dead","d":[["🎭 Genre","Horror · Comedy · Fantasy"],["🎞️ Franchise","Evil Dead"]],"w":"Graphic Gore · Jump Scares · Flashing Lights","tm":"765","im":"tt0092991","img":"https://image.tmdb.org/t/p/w342/4zqCKJVHUolGs6C5AZwAZqLWixW.jpg","f":[[0],[1],[0],[2,0,16],[3,2],[1],[1],[2],[0],[],[4,10,11]]},{"t":"eXistenZ","s":"1999 · 97 min","d":[["🎭 Genre","Science Fiction, Horror"]],"w":"Graphic Gore · Medical Trauma · Animal Harm","tm":"1946","im":"tt0120907","img":"https://image.tmdb.org/t/p/w342/kETKF0JhdTPn1knci8CAdYL0d79.jpg","f":[[0],[1],[0],[5,2,3],[5,3],[1],[2],[2],[0],[],[4,6,0]]},{"t":"Fargo","s":"1996 · 98 min","wl":true,"d":[["🎭 Genre","Crime · Drama · Thriller"]],"w":"Graphic Gore · Death & Grief · Abuse","tm":"275","im":"tt0116282","img":"https://image.tmdb.org/t/p/w342/rt7cpEr1uP6RTZykBFhBTcRaKvG.jpg","f":[[0],[4],[0],[4,3,0],[5,6],[1],[2],[2],[0],[],[4,9,5]]},{"t":"Fata Morgana","s":"1972 · 76 min","d":[["🎭 Genre","Documentary"]],"w":"Animal Harm","tm":"55624","im":"tt0067085","img":"https://image.tmdb.org/t/p/w342/peGA1QPb0I255XtvoOcz5WG1jfy.jpg","f":[[0],[0],[0],[14,15],[1],[1],[2],[2],[0],[],[0]]},{"t":"Fear and Loathing in Las Vegas","s":"1998 · 118 min","d":[["🎭 Genre","Adventure · Drama · Comedy"]],"w":"Flashing Lights · Abuse","tm":"1878","im":"tt0120669","img":"https://image.tmdb.org/t/p/w342/tisNLcMkxryU2zxhi0PiyDFqhm0.jpg","f":[[0],[1],[0],[1,15,16],[3],[1],[1],[2],[0],[],[11,5]]},{"t":"Ferris Bueller's Day Off","s":"1986 · 103 min","wl":true,"d":[["🎭 Genre","Comedy"]],"w":"None known","tm":"9377","im":"tt0091042","img":"https://image.tmdb.org/t/p/w342/9LTQNCvoLsKXP0LtaKAaYVtRaQL.jpg","f":[[0],[4],[0],[0,11],[2,0],[0],[0],[2],[0]]},{"t":"Fitzcarraldo","s":"1982 · 157 min","d":[["🎭 Genre","Drama · Adventure"]],"w":"Death & Grief · Racism","tm":"9343","im":"tt0083946","img":"https://image.tmdb.org/t/p/w342/oBCnYEKcg1rMhr5JjDnrRpilvDd.jpg","f":[[0],[0],[0],[8,7,15],[5],[1],[2],[3],[0],[],[9,8]]},{"t":"Flash Gordon","s":"1980 · 111 min","d":[["🎭 Genre","Science Fiction · Adventure · Action · Family"]],"w":"Flashing Lights","tm":"3604","im":"tt0080745","img":"https://image.tmdb.org/t/p/w342/eTdEaRjtVnFbd5KVhxLRfbYW46e.jpg","f":[[0],[1],[0],[5,7,16],[2,3],[0],[0],[2],[0],[],[11]]},{"t":"Frankenstein's Army","s":"2013 · 84 min","d":[["🎭 Genre","Action · Horror"]],"w":"Graphic Gore · Medical Trauma · Jump Scares · Death & Grief","tm":"153738","im":"tt1925435","img":"https://image.tmdb.org/t/p/w342/2DEpV6zooUZpRt9cBVJ07Qu7iwk.jpg","f":[[0],[1],[0],[2,7,5],[6,5],[2],[1],[2],[0],[],[4,6,10,9]]},{"t":"Freddy Got Fingered","s":"2001 · 87 min","d":[["🎭 Genre","Comedy"]],"w":"Animal Harm · Abuse · Ableism · Child Harm · Graphic Gore","tm":"13166","im":"tt0240515","img":"https://image.tmdb.org/t/p/w342/gVmSZgxiT7ynyRLsEgg8Xs8ZVWX.jpg","f":[[0],[0],[0],[1,16],[3],[1],[1],[2],[0],[],[0,5,7,3,4]]},{"t":"Freddy vs Jason","s":"2003 · 97 min","fr":"Friday the 13th","d":[["🎭 Genre","Horror"],["🎞️ Franchise","Friday the 13th"]],"w":"Graphic Gore · Jump Scares · Sexual Violence · Self-Harm / Suicide · Fan Service / Sexual Content · Death & Grief","tm":"6466","im":"tt0329101","img":"https://image.tmdb.org/t/p/w342/ffoBCQ7y63Tvo48HsJqr1XOiqiV.jpg","f":[[0],[0,1],[0],[2,7,16],[5,3],[1],[1],[2],[0],[],[4,10,1,2,12,9]]},{"t":"Freddy's Dead: The Final Nightmare","s":"1991 · 89 min","fr":"A Nightmare on Elm Street","d":[["🎭 Genre","Horror · Fantasy"],["🎞️ Franchise","A Nightmare on Elm Street"]],"w":"Graphic Gore · Jump Scares · Abuse · Child Harm · Death & Grief","tm":"11284","im":"tt0101917","img":"https://image.tmdb.org/t/p/w342/e4qh58n2WaG4Gyh9VhjOUeN9Mhv.jpg","f":[[0],[0],[0],[2,6,16],[3,6],[1],[1],[2],[0],[],[4,10,5,3,9]]},{"t":"Friday (1995)","s":"1995 · 91 min","fr":"Friday","d":[["🎭 Genre","Comedy · Action"],["🎞️ Franchise","Friday"]],"w":"Death & Grief","tm":"10634","im":"tt0113118","img":"https://image.tmdb.org/t/p/w342/2lReF53F8trkC68piGSfk0JVwWU.jpg","f":[[0],[1],[0],[0,10,16],[2,1],[0],[1],[2],[0],[],[9]]},{"t":"Friday the 13th","s":"1980 · 95 min","fr":"Friday the 13th","d":[["🎭 Genre","Horror"],["🎞️ Franchise","Friday the 13th"]],"w":"Graphic Gore · Jump Scares · Animal Harm · Fan Service / Sexual Content · Death & Grief","tm":"4488","im":"tt0080761","img":"https://image.tmdb.org/t/p/w342/uGGpnWHOmWTARVN9wbC1nPxNgps.jpg","f":[[0],[1],[0],[2,16],[5],[1],[1],[2],[0],[],[4,10,0,12,9]]},{"t":"Friday the 13th - Part II","s":"1981 · 86 min","fr":"Friday the 13th","d":[["🎭 Genre","Horror"],["🎞️ Franchise","Friday the 13th"]],"w":"Graphic Gore · Jump Scares · Animal Harm · Ableism · Fan Service / Sexual Content · Death & Grief","tm":"9725","im":"tt0082418","img":"https://image.tmdb.org/t/p/w342/92rGctBMTv4uaSlIBVnhz01kRWL.jpg","f":[[0],[1],[0],[2,16],[5],[1],[1],[2],[0],[],[4,10,0,7,12,9]]},{"t":"Friday the 13th - Part III","s":"1982 · 95 min","fr":"Friday the 13th","d":[["🎭 Genre","Horror"],["🎞️ Franchise","Friday the 13th"]],"w":"Graphic Gore · Jump Scares · Fan Service / Sexual Content · Death & Grief","tm":"9728","im":"tt0083972","img":"https://image.tmdb.org/t/p/w342/9kukTSlgFgXnQGdpcHvHcpTDiUc.jpg","f":[[0],[1],[0],[2,16],[5],[1],[1],[2],[0],[],[4,10,12,9]]},{"t":"Friday the 13th - Part IV: The Final Chapter","s":"1984 · 91 min","fr":"Friday the 13th","d":[["🎭 Genre","Horror"],["🎞️ Franchise","Friday the 13th"]],"w":"Graphic Gore · Jump Scares · Animal Harm · Fan Service / Sexual Content · Death & Grief","tm":"9730","im":"tt0087298","img":"https://image.tmdb.org/t/p/w342/1J7zudfR3VLPwAf9lK5YPfSu0n6.jpg","f":[[0],[1],[0],[2,16],[5],[1],[1],[2],[0],[],[4,10,0,12,9]]},{"t":"Fright Night (1985)","s":"1985 · 107 min","fr":"Fright Night","d":[["🎭 Genre","Comedy · Horror"],["🎞️ Franchise","Fright Night"]],"w":"Graphic Gore · Jump Scares · Fan Service / Sexual Content · Death & Grief","tm":"11797","im":"tt0089175","img":"https://image.tmdb.org/t/p/w342/euIh75MwNDrYkTEVSkw7VXWGXoE.jpg","f":[[0],[1],[0],[2,0,16],[5,2],[1],[1],[2],[0],[],[4,10,12,9]]},{"t":"From Dusk Till Dawn","s":"1996 · 108 min","fr":"From Dusk Till Dawn","d":[["🎭 Genre","Action · Horror · Crime"],["🎞️ Franchise","From Dusk Till Dawn"]],"w":"Graphic Gore · Jump Scares · Sexual Violence · Fan Service / Sexual Content · Death & Grief","tm":"755","im":"tt0116367","img":"https://image.tmdb.org/t/p/w342/sV3kIAmvJ9tPz4Lq5fuf9LLMxte.jpg","f":[[0],[0],[0],[2,7,16],[3,5],[1],[1],[2],[0],[],[4,10,1,12,9]]},{"t":"Fruits Basket (Remake)","s":"2019 · 3 seasons · 63 eps · 24 min","d":[["🎭 Genre","Animation · Drama · Sci-Fi & Fantasy"]],"w":"Abuse · Child Harm · Self-Harm / Suicide · Death & Grief","tm":"85991","im":"tt9304350","img":"https://image.tmdb.org/t/p/w342/9TGNcvMm91QXmnnCCYYqnYK0bK7.jpg","f":[[2],[2],[0],[8,9,6],[4,0],[2],[1],[0],[2],[0,1],[5,3,2,9]]},{"t":"Full Metal Jacket","s":"1987 · 117 min","d":[["🎭 Genre","Drama · War"]],"w":"Self-Harm / Suicide · Abuse · Graphic Gore · Racism · Death & Grief","tm":"600","im":"tt0093058","img":"https://image.tmdb.org/t/p/w342/kMKyx1k8hWWscYFnPbnxxN4Eqo4.jpg","f":[[0],[0],[0],[8],[6],[2],[2],[2],[0],[],[2,5,4,8,9]]},{"t":"Fullmetal Alchemist: Brotherhood","s":"2009 · 1 season · 64 eps · 25 min","d":[["🎭 Genre","Animation · Action & Adventure · Sci-Fi & Fantasy · Drama"]],"w":"Graphic Gore · Child Harm · Animal Harm · Death & Grief · Abuse","tm":"31911","im":"tt1355642","img":"https://image.tmdb.org/t/p/w342/5ZFUEOULaVml7pQuXxhpR2SmVUw.jpg","f":[[2],[2],[0],[7,6,8],[5,4],[2],[2],[0],[2],[0,1],[4,3,0,9,5]]},{"t":"Furiosa","s":"2024 · 149 min","fr":"Mad Max","wl":true,"d":[["🎭 Genre","Action · Science Fiction · Adventure"],["🎞️ Franchise","Mad Max"]],"w":"Graphic Gore · Child Harm · Death & Grief","tm":"786892","im":"tt12037194","img":"https://image.tmdb.org/t/p/w342/iADOJ8Zymht2JPMoy3R7xceZprc.jpg","f":[[0],[4],[0],[7,5],[5,6],[2],[2],[3],[0],[],[4,3,9]]},{"t":"Gangs of New York","s":"2002 · 168 min","wl":true,"d":[["🎭 Genre","Drama · History · Crime"]],"w":"Graphic Gore · Racism · Death & Grief","tm":"3131","im":"tt0217505","img":"https://image.tmdb.org/t/p/w342/lemqKtcCuAano5aqrzxYiKC8kkn.jpg","f":[[0],[4],[0],[8,4],[5,6],[2],[2],[3],[0],[],[4,8,9]]},{"t":"Get Out","s":"2017 · 104 min","wl":true,"d":[["🎭 Genre","Mystery · Thriller · Horror"]],"w":"Racism · Graphic Gore · Medical Trauma · Animal Harm · Jump Scares · Death & Grief","tm":"419430","im":"tt5052448","img":"https://image.tmdb.org/t/p/w342/tFXcEccSQMf3lfhfXKSU9iRBpa3.jpg","f":[[0],[4],[0],[2,3,4],[5,6],[2],[2],[2],[0],[],[8,4,6,0,10,9]]},{"t":"Glass Onion: A Knives Out Mystery","s":"2022 · 140 min","fr":"Knives Out","wl":true,"d":[["🎭 Genre","Comedy · Crime · Mystery"],["🎞️ Franchise","Knives Out"]],"w":"Death & Grief","tm":"661374","im":"tt11564570","img":"https://image.tmdb.org/t/p/w342/vDGr1YdrlfbU9wxTOdpf3zChmv9.jpg","f":[[0],[4],[0],[4,0],[2,5],[0],[2],[3],[0],[],[9]]},{"t":"Glengarry Glen Ross","s":"1992 · 100 min","d":[["🎭 Genre","Crime · Drama · Mystery"]],"w":"Abuse · Racism","tm":"9504","im":"tt0104348","img":"https://image.tmdb.org/t/p/w342/zcaEDx8KlVfh4vKfMNLhiSi5Oz4.jpg","f":[[0],[0],[0],[8],[5],[1],[2],[2],[0],[],[5,8]]},{"t":"Going Clear: Scientology and the Prison of Belief","s":"2015 · 120 min","d":[["🎭 Genre","Documentary"]],"w":"Abuse · Self-Harm / Suicide · Child Harm","tm":"318224","im":"tt4257858","img":"https://image.tmdb.org/t/p/w342/zWHQYR9srde9nZjU6Dot8qTjoni.jpg","f":[[0],[1],[0],[14],[5,6],[2],[2],[3],[0],[],[5,2,3]]},{"t":"Gone With the Wind","s":"1939 · 238 min","wl":true,"d":[["🎭 Genre","Drama · War · Romance"]],"w":"Racism · Sexual Violence · Child Harm · Death & Grief","tm":"770","im":"tt0031381","img":"https://image.tmdb.org/t/p/w342/lNz2Ow0wGCAvzckW7EOjE03KcYv.jpg","f":[[0],[4],[0],[8,9],[4],[2],[2],[3],[0],[],[8,1,3,9]]},{"t":"Goodfellas","s":"1990 · 145 min","d":[["🎭 Genre","Drama · Crime"]],"w":"Graphic Gore · Abuse · Death & Grief","tm":"769","im":"tt0099685","img":"https://image.tmdb.org/t/p/w342/9OkCLM73MIU2CrKZbqiT8Ln1wY2.jpg","f":[[0],[0],[0],[4,8],[5,6],[2],[2],[3],[0],[],[4,5,9]]},{"t":"Gremlins","s":"1984 · 106 min","fr":"The Gremlins","d":[["🎭 Genre","Fantasy · Horror · Comedy"],["🎞️ Franchise","The Gremlins"]],"w":"Animal Harm · Jump Scares · Self-Harm / Suicide · Death & Grief","tm":"927","im":"tt0087363","img":"https://image.tmdb.org/t/p/w342/6m0F7fsXjQvUbCZrPWcJNrjvIui.jpg","f":[[0],[1],[0],[2,0,6],[2,3],[0],[1],[2],[0],[],[0,10,2,9]]},{"t":"Grey Gardens","s":"1976 · 95 min","fr":"Grey Gardens","d":[["🎭 Genre","Documentary"],["🎞️ Franchise","Grey Gardens"]],"w":"Animal Harm · Abuse","tm":"17346","im":"tt0073076","img":"https://image.tmdb.org/t/p/w342/jb6o66HE1duy0L7MJzEZXvrrsux.jpg","f":[[0],[0],[0],[14,16],[4,3],[1],[1],[2],[0],[],[0,5]]},{"t":"Grizzly Man","s":"2005 · 103 min","d":[["🎭 Genre","Documentary"]],"w":"Death & Grief · Animal Harm","tm":"501","im":"tt0427312","img":"https://image.tmdb.org/t/p/w342/zuZWpcuye25rpsiZ4XzsAvmLDHG.jpg","f":[[0],[0],[0],[14],[4,6],[2],[2],[2],[0],[],[9,0]]},{"t":"Harold & Kumar Go to White Castle","s":"2004 · 88 min","fr":"Harold & Kumar","d":[["🎭 Genre","Comedy · Adventure"],["🎞️ Franchise","Harold & Kumar"]],"w":"Racism · Fan Service / Sexual Content · Animal Harm","tm":"11282","im":"tt0366551","img":"https://image.tmdb.org/t/p/w342/5vO7R4xYlDipTp8gzfRbWegO8eb.jpg","f":[[0],[1],[0],[0],[2,3],[0],[0],[2],[0],[],[8,12,0]]},{"t":"Harold and Maude","s":"1971 · 92 min","wl":true,"d":[["🎭 Genre","Comedy · Drama · Romance"]],"w":"Self-Harm / Suicide · Death & Grief","tm":"343","im":"tt0067185","img":"https://image.tmdb.org/t/p/w342/t7qEuGwDjcYu8ajaKZ68DeDnOxw.jpg","f":[[0],[4],[0],[0,9,16],[4,0],[1],[1],[2],[0],[],[2,9]]},{"t":"Heathers","s":"1989 · 103 min","wl":true,"d":[["🎭 Genre","Comedy · Crime"]],"w":"Self-Harm / Suicide · Abuse · Sexual Violence · Death & Grief","tm":"2640","im":"tt0097493","img":"https://image.tmdb.org/t/p/w342/dGbVfM4WlM7uvIbyRehfPZUIgp2.jpg","f":[[0],[4],[0],[0,11,16],[2,6],[2],[1],[2],[0],[],[2,5,1,9]]},{"t":"Hellbound: Hellraiser II","s":"1988 · 97 min","fr":"Hellraiser","d":[["🎭 Genre","Horror · Thriller"],["🎞️ Franchise","Hellraiser"]],"w":"Graphic Gore · Self-Harm / Suicide · Medical Trauma · Sexual Violence · Abuse · Death & Grief","tm":"9064","im":"tt0095294","img":"https://image.tmdb.org/t/p/w342/auPOq1wgZuYSaADejOskBKG6fuV.jpg","f":[[0],[1],[0],[2,6,16],[6],[2],[2],[2],[0],[],[4,2,6,1,5,9]]},{"t":"Hellraiser","s":"1987 · 93 min","fr":"Hellraiser","d":[["🎭 Genre","Horror · Thriller"],["🎞️ Franchise","Hellraiser"]],"w":"Graphic Gore · Sexual Violence · Animal Harm · Fan Service / Sexual Content · Death & Grief","tm":"9003","im":"tt0093177","img":"https://image.tmdb.org/t/p/w342/3Z0oPHyLnk3Vx6ZMC1MiVwIrKhO.jpg","f":[[0],[1],[0],[2,6,16],[6],[2],[2],[2],[0],[],[4,1,0,12,9]]},{"t":"Her","s":"2013 · 126 min","wl":true,"d":[["🎭 Genre","Romance · Science Fiction · Drama"]],"w":"Fan Service / Sexual Content","tm":"152601","im":"tt1798709","img":"https://image.tmdb.org/t/p/w342/eCOtqtfvn7mxGl6nfmq4b1exJRc.jpg","f":[[0],[4],[0],[9,5,8],[4,1],[1],[2],[3],[0],[],[12]]},{"t":"Hereditary","s":"2018 · 128 min","wl":true,"d":[["🎭 Genre","Horror · Mystery · Thriller"]],"w":"Child Harm · Death & Grief · Graphic Gore · Self-Harm / Suicide · Animal Harm · Abuse · Jump Scares","tm":"493922","im":"tt7784604","img":"https://image.tmdb.org/t/p/w342/4GFPuL14eXi66V96xBWY73Y9PfR.jpg","f":[[0],[4],[0],[2,8],[6,5],[2],[2],[3],[0],[],[3,9,4,2,0,5,10]]},{"t":"Highlander","s":"1986 · 116 min","fr":"Highlander","d":[["🎭 Genre","Adventure · Action · Fantasy"],["🎞️ Franchise","Highlander"]],"w":"Sexual Violence · Graphic Gore · Flashing Lights · Death & Grief","tm":"8009","im":"tt0091203","img":"https://image.tmdb.org/t/p/w342/8Z8dptJEypuLoOQro1WugD855YE.jpg","f":[[0],[0],[0],[6,7,16],[5],[1],[1],[2],[0],[],[1,4,11,9]]},{"t":"Hobo with a Shotgun","s":"2011 · 86 min","d":[["🎭 Genre","Crime · Action · Thriller"]],"w":"Graphic Gore · Child Harm · Sexual Violence · Abuse · Death & Grief","tm":"49010","im":"tt1640459","img":"https://image.tmdb.org/t/p/w342/xxMaO7VoN2BnZit79PedVHnTjcO.jpg","f":[[0],[1],[0],[7,2,16],[3,6],[2],[1],[2],[0],[],[4,3,1,5,9]]},{"t":"House On Haunted Hill (1999)","s":"1999 · 93 min","fr":"House on Haunted Hill","d":[["🎭 Genre","Horror"],["🎞️ Franchise","House on Haunted Hill"]],"w":"Graphic Gore · Jump Scares · Medical Trauma · Self-Harm / Suicide · Flashing Lights · Death & Grief","tm":"11377","im":"tt0185371","img":"https://image.tmdb.org/t/p/w342/weiGTsZqBglKxkIn5xj1nEjxn81.jpg","f":[[0],[0],[0],[2],[5,6],[1],[1],[2],[0],[],[4,10,6,2,11,9]]},{"t":"How to Make Millions Before Grandma Dies","s":"2024 · 126 min","wl":true,"d":[["🎭 Genre","Drama"]],"w":"Death & Grief · Medical Trauma","tm":"1103621","im":"tt31392609","img":"https://image.tmdb.org/t/p/w342/9Xa0Grd2jq2lM2gqcoTB4F9TjMd.jpg","f":[[0],[4],[0],[8,10],[4,0],[1],[2],[3],[0],[],[9,6]]},{"t":"I'm in Love with the Villainess","s":"2023 · 1 season · 12 eps · 24 min","d":[["🎭 Genre","Animation · Comedy · Sci-Fi & Fantasy"]],"w":"Abuse · Fan Service / Sexual Content","tm":"216269","im":"tt29171914","img":"https://image.tmdb.org/t/p/w342/29jtBbv4eSk0QHdVMLwl8P4p6NX.jpg","f":[[2],[2],[0],[9,0,11],[0,2],[1],[1],[0],[1],[0,1],[5,12]]},{"t":"I, Robot","s":"2004 · 115 min","d":[["🎭 Genre","Action · Science Fiction"]],"w":"Self-Harm / Suicide · Death & Grief","tm":"2048","im":"tt0343818","img":"https://image.tmdb.org/t/p/w342/efwv6F2lGaghjPpBRSINHtoEiZB.jpg","f":[[0],[0],[0],[5,7,4],[5],[1],[1],[2],[0],[],[2,9]]},{"t":"Incident at Loch Ness","s":"2004 · 94 min","d":[["🎭 Genre","Comedy · Adventure · Horror"]],"w":"Death & Grief","tm":"48463","im":"tt0374639","img":"https://image.tmdb.org/t/p/w342/hsBmbcL4KiZerEwFJO4BHlvnbA8.jpg","f":[[0],[0],[0],[0,14],[2,5],[0],[1],[2],[0],[],[9]]},{"t":"Inferno Cop","s":"2012 · 1 season · 13 eps · 3 min","d":[["🎭 Genre","Animation · Comedy · Action & Adventure · Crime"]],"w":"Graphic Gore · Flashing Lights","tm":"46798","im":"tt3498252","img":"https://image.tmdb.org/t/p/w342/qhxvFL1CZX1jqWMFC32CCtY2xIn.jpg","f":[[2],[2],[0],[1,7],[2,3],[0],[2],[0],[1],[0],[4,11]]},{"t":"Into the Abyss","s":"2011 · 107 min","d":[["🎭 Genre","Documentary · Crime"]],"w":"Death & Grief","tm":"77365","im":"tt1972663","img":"https://image.tmdb.org/t/p/w342/omYLK5w7N5YeWi4gFcNTylgvL8j.jpg","f":[[0],[0],[0],[14],[6,4],[2],[2],[2],[0],[],[9]]},{"t":"Invader Zim","s":"2001 · 2 seasons · 46 eps · 11 min","d":[["🎭 Genre","Animation · Comedy · Sci-Fi & Fantasy · Family"]],"w":"Medical Trauma · Flashing Lights","tm":"3793","im":"tt0235923","img":"https://image.tmdb.org/t/p/w342/7ARG0kS9LD4Xp8eYJoHpbXcRiZp.jpg","f":[[1],[0],[0],[5,1,13],[3,2],[0],[0],[0],[2],[],[6,11]]},{"t":"It Follows","s":"2015 · 101 min","fr":"It Follows","d":[["🎭 Genre","Horror · Mystery"],["🎞️ Franchise","It Follows"]],"w":"Sexual Violence · Jump Scares · Graphic Gore · Fan Service / Sexual Content · Death & Grief","tm":"270303","im":"tt3235888","img":"https://image.tmdb.org/t/p/w342/iwnQ1JH1wdWrGYkgWySptJ5284A.jpg","f":[[0],[1],[0],[2,3],[5,6],[2],[2],[2],[0],[],[1,10,4,12,9]]},{"t":"It's Always Sunny in Philadelphia","s":"2005 · 18 seasons · 187 eps · 22 min","d":[["🎭 Genre","Comedy"]],"w":"Abuse · Ableism · Racism","tm":"2710","im":"tt0472954","img":"https://image.tmdb.org/t/p/w342/o0tMMK33JqmtpcWw0H41cEr9xQB.jpg","f":[[1],[0],[0],[0,1],[2,3],[1],[0],[0],[3],[],[5,7,8]]},{"t":"Jackass: The Movie","s":"2002 · 85 min","fr":"Jackass","d":[["🎭 Genre","Action · Comedy · Documentary"],["🎞️ Franchise","Jackass"]],"w":"Graphic Gore · Animal Harm","tm":"9012","im":"tt0322802","img":"https://image.tmdb.org/t/p/w342/9Rb659hvGfmef1xm0mMvDHEBqmf.jpg","f":[[0],[0],[0],[0,1],[2,3],[0],[0],[2],[0],[],[4,0]]},{"t":"Jacob's Ladder","s":"1990 · 113 min","d":[["🎭 Genre","Drama · Mystery · Horror"]],"w":"Child Harm · Death & Grief · Medical Trauma · Graphic Gore · Flashing Lights · Jump Scares","tm":"2291","im":"tt0099871","img":"https://image.tmdb.org/t/p/w342/ufLcHIi1aXjjH8MediAMvnwDsVI.jpg","f":[[0],[0],[0],[2,15,8],[6,5],[2],[2],[2],[0],[],[3,9,6,4,11,10]]},{"t":"John Wick","s":"2014 · 101 min","fr":"John Wick","d":[["🎭 Genre","Action · Thriller"],["🎞️ Franchise","John Wick"]],"w":"Animal Harm · Graphic Gore · Death & Grief","tm":"245891","im":"tt2911666","img":"https://image.tmdb.org/t/p/w342/wXqWR7dHncNRbxoEGybEy7QTe9h.jpg","f":[[0],[1],[0],[7,3],[5],[1],[1],[2],[0],[],[0,4,9]]},{"t":"JoJo's Bizarre Adventure","s":"2012 · 6 seasons · 202 eps · 24 min","d":[["🎭 Genre","Animation · Action & Adventure · Sci-Fi & Fantasy"]],"w":"Graphic Gore · Animal Harm · Death & Grief · Flashing Lights","tm":"45790","im":"tt2359704","img":"https://image.tmdb.org/t/p/w342/ogAWwbh3frWtiTyyXrZaVFtqCgp.jpg","f":[[2],[2],[0],[7,6,16],[3,5],[1],[1],[0],[3],[0,1],[4,0,9,11]]},{"t":"Jurassic Park","s":"1993 · 127 min","fr":"Jurassic Park","wl":true,"d":[["🎭 Genre","Adventure · Science Fiction"],["🎞️ Franchise","Jurassic Park"]],"w":"Animal Harm · Jump Scares · Death & Grief","tm":"329","im":"tt0107290","img":"https://image.tmdb.org/t/p/w342/oU7Oq2kFAAlGqbU4VoAE36g4hoI.jpg","f":[[0],[4],[0],[5,7,3],[5],[0],[1],[3],[0],[],[0,10,9]]},{"t":"K-Pop Demon Hunters","s":"2025 · 96 min","fr":"KPop Demon Hunters","wl":true,"d":[["🎭 Genre","Fantasy · Music · Comedy · Animation"],["🎞️ Franchise","KPop Demon Hunters"]],"w":"Flashing Lights","tm":"803796","im":"tt14205554","img":"https://image.tmdb.org/t/p/w342/zT7Lhw3BhJbMkRqm9Zlx2YGMsY0.jpg","f":[[0],[4],[0],[13,12,7],[2,3],[0],[1],[2],[0],[],[11]]},{"t":"Kill la Kill","s":"2013 · 1 season · 24 eps · 24 min","d":[["🎭 Genre","Action & Adventure · Animation · Comedy · Sci-Fi & Fantasy"]],"w":"Fan Service / Sexual Content · Sexual Violence · Abuse · Flashing Lights · Graphic Gore","tm":"60728","im":"tt3114390","img":"https://image.tmdb.org/t/p/w342/4F1WtP3dFIwLPOfa3u29VEVnNkf.jpg","f":[[2],[2],[0],[7,0,11],[3,2],[1],[2],[0],[2],[0,1],[12,1,5,11,4]]},{"t":"Knives Out","s":"2019 · 131 min","fr":"Knives Out","wl":true,"d":[["🎭 Genre","Comedy · Crime · Mystery"],["🎞️ Franchise","Knives Out"]],"w":"Self-Harm / Suicide · Medical Trauma · Death & Grief","tm":"546554","im":"tt8946378","img":"https://image.tmdb.org/t/p/w342/pThyQovXQrw2m0s9x82twj48Jq4.jpg","f":[[0],[4],[0],[4,0],[2,5],[1],[2],[3],[0],[],[2,6,9]]},{"t":"KonoSuba: God's Blessing on This Wonderful World!","s":"2016 · 4 seasons · 31 eps · 24 min","d":[["🎭 Genre","Action & Adventure · Animation · Comedy · Sci-Fi & Fantasy"]],"w":"Fan Service / Sexual Content","tm":"65844","im":"tt5370118","img":"https://image.tmdb.org/t/p/w342/oRaOeQlwktbGSd2T31FYAcgHZlh.jpg","f":[[2],[2],[0],[0,6,7],[2,3],[0],[0],[0],[2],[0,1],[12]]},{"t":"Krull","s":"1983 · 121 min","d":[["🎭 Genre","Action · Adventure · Fantasy · Science Fiction"]],"w":"Death & Grief","tm":"849","im":"tt0085811","img":"https://image.tmdb.org/t/p/w342/izDbySIrTmID0Nh6UqcWrUvOMjU.jpg","f":[[0],[1],[0],[6,5,7],[5],[0],[1],[3],[0],[],[9]]},{"t":"Kubo and the Two Strings","s":"2016 · 102 min","wl":true,"d":[["🎭 Genre","Animation · Adventure · Family"]],"w":"Child Harm · Death & Grief","tm":"313297","im":"tt4302938","img":"https://image.tmdb.org/t/p/w342/la6QA9tk4Foq8OBH2Dyh5dTcw6H.jpg","f":[[0],[4],[0],[13,6,7],[4,5],[1],[1],[2],[0],[],[3,9]]},{"t":"Labyrinth","s":"1986 · 101 min","d":[["🎭 Genre","Adventure · Family · Fantasy"]],"w":"Child Harm","tm":"13597","im":"tt0091369","img":"https://image.tmdb.org/t/p/w342/pejayhTVBEL4w8YKSfrhOjjWVlH.jpg","f":[[0],[0],[0],[6,12,13],[0,3],[0],[1],[2],[0],[],[3]]},{"t":"Laid-Back Camp","s":"2018 · 4 seasons · 37 eps · 24 min","d":[["🎭 Genre","Animation · Comedy"]],"w":"None known","tm":"76075","im":"tt7742120","img":"https://image.tmdb.org/t/p/w342/1c5xBDBQQwa1bvX5fibAeymReGg.jpg","f":[[2],[2],[0],[10],[0,1],[0],[2],[0],[2],[0]]},{"t":"Lake Mungo","s":"2009 · 87 min","d":[["🎭 Genre","Horror · Thriller"]],"w":"Death & Grief · Child Harm · Sexual Violence · Jump Scares","tm":"27374","im":"tt0816556","img":"https://image.tmdb.org/t/p/w342/5IaGu8r0t6bBaydkR6z9l9tJsCg.jpg","f":[[0],[0],[0],[2,8,4],[6,4],[2],[2],[2],[0],[],[9,3,1,10]]},{"t":"Legend","s":"2015 · 132 min","d":[["🎭 Genre","Crime · Thriller"]],"w":"Self-Harm / Suicide · Abuse · Graphic Gore · Death & Grief","tm":"276907","im":"tt3569230","img":"https://image.tmdb.org/t/p/w342/4shf5Alq4KWCKqrAAQe0JGJHYp5.jpg","f":[[0],[0],[0],[4,8],[5,6],[2],[2],[3],[0],[],[2,5,4,9]]},{"t":"Lessons of Darkness","s":"1992 · 54 min","d":[["🎭 Genre","War · Documentary · TV Movie"]],"w":"Abuse · Child Harm · Death & Grief","tm":"53200","im":"tt0104706","img":"https://image.tmdb.org/t/p/w342/rSQaIbOQj6SUSOxr3BEiAmCoj1P.jpg","f":[[0],[0],[0],[14,15],[6],[2],[2],[1],[0],[],[5,3,9]]},{"t":"Little Dieter Needs to Fly","s":"1997 · 77 min","d":[["🎭 Genre","Documentary"]],"w":"Abuse · Death & Grief","tm":"57976","im":"tt0145046","img":"https://image.tmdb.org/t/p/w342/2sLpyYytu0Dbymzs3skxOCRHKkl.jpg","f":[[0],[0],[0],[14],[4,5],[2],[2],[2],[0],[],[5,9]]},{"t":"Little Miss Sunshine","s":"2006 · 102 min","d":[["🎭 Genre","Comedy · Drama"]],"w":"Self-Harm / Suicide · Death & Grief","tm":"773","im":"tt0449059","img":"https://image.tmdb.org/t/p/w342/niNdhTpPHSgw22tK0PLjQMV640v.jpg","f":[[0],[0],[0],[0,8],[2,4],[1],[1],[2],[0],[],[2,9]]},{"t":"Little Shop of Horrors","s":"1986 · 94 min","wl":true,"d":[["🎭 Genre","Horror · Comedy"]],"w":"Abuse · Medical Trauma · Death & Grief","tm":"10776","im":"tt0091419","img":"https://image.tmdb.org/t/p/w342/iKkbN17OmFosaW6asCNZTTsyvpu.jpg","f":[[0],[4],[0],[0,12,2],[2,0],[0],[1],[2],[0],[],[5,6,9]]},{"t":"Longlegs","s":"2024 · 101 min","fr":"Longlegs","wl":true,"d":[["🎭 Genre","Crime · Horror · Mystery"],["🎞️ Franchise","Longlegs"]],"w":"Graphic Gore · Self-Harm / Suicide · Child Harm · Jump Scares · Death & Grief","tm":"1226578","im":"tt23468450","img":"https://image.tmdb.org/t/p/w342/1EwNyiiNFd863H4e8nWEzutnZD7.jpg","f":[[0],[4],[0],[2,4,3],[6,5],[2],[2],[2],[0],[],[4,2,3,10,9]]},{"t":"Love Live! Nijigasaki High School Idol Club","s":"2020 · 2 seasons · 26 eps · 24 min","d":[["🎭 Genre","Animation · Comedy"]],"w":"None known","tm":"103511","im":"tt12792684","img":"https://image.tmdb.org/t/p/w342/eMQbS9A6ly7y3VkbxgRKIXuO3jc.jpg","f":[[2],[2],[0],[12,11,10],[0],[0],[0],[0],[2],[0,1]]},{"t":"Love Live! School Idol Project","s":"2013 · 2 seasons · 26 eps · 24 min","d":[["🎭 Genre","Animation · Comedy · Drama"]],"w":"None known","tm":"53721","im":"tt2595486","img":"https://image.tmdb.org/t/p/w342/xEAZIGmMuBVR3japyKHz9QgxEmr.jpg","f":[[2],[2],[0],[12,11,10],[0,4],[0],[0],[0],[2],[0,1]]},{"t":"Love Live! Sunshine!!","s":"2016 · 2 seasons · 26 eps · 24 min","d":[["🎭 Genre","Animation · Comedy · Drama"]],"w":"None known","tm":"65383","im":"tt5789296","img":"https://image.tmdb.org/t/p/w342/bur79VHvAZKFzeDGeEfpoPtTQFi.jpg","f":[[2],[2],[0],[12,11,10],[0,4],[0],[0],[0],[2],[0,1]]},{"t":"Love Live! Superstar!!","s":"2021 · 3 seasons · 36 eps · 24 min","d":[["🎭 Genre","Animation · Comedy · Drama"]],"w":"None known","tm":"106055","im":"tt13840232","img":"https://image.tmdb.org/t/p/w342/gFs2oxAjyzMu7Bx9mUJKeW3K4ym.jpg","f":[[2],[2],[0],[12,11,10],[0,4],[0],[0],[0],[2],[0,1]]},{"t":"Lucky Star","s":"2007 · 1 season · 24 eps · 24 min","d":[["🎭 Genre","Animation · Comedy"]],"w":"None known","tm":"42500","im":"tt1086236","img":"https://image.tmdb.org/t/p/w342/s51vTFtS1kB227bj9PF9FYalMCv.jpg","f":[[2],[2],[0],[10,0,11],[0,1],[0],[0],[0],[2],[0,1]]},{"t":"Mad Max: Fury Road","s":"2015 · 121 min","fr":"Mad Max","d":[["🎭 Genre","Action · Adventure · Science Fiction"],["🎞️ Franchise","Mad Max"]],"w":"Abuse · Graphic Gore · Medical Trauma · Death & Grief","tm":"76341","im":"tt1392190","img":"https://image.tmdb.org/t/p/w342/ulcAi4dKpAjHwYGS08vNyx9H6I9.jpg","f":[[0],[0,1],[0],[7,5],[5],[2],[2],[3],[0],[],[5,4,6,9]]},{"t":"Man With a Movie Camera","s":"1929 · 68 min","d":[["🎭 Genre","Documentary"]],"w":"Medical Trauma","tm":"26317","im":"tt0019760","img":"https://image.tmdb.org/t/p/w342/vJgAdgJWX54v0oXfIvhwjlZnmgn.jpg","f":[[0],[0],[0],[14,15],[3],[0],[2],[2],[0],[],[6]]},{"t":"Mandy","s":"2018 · 122 min","d":[["🎭 Genre","Fantasy · Action · Horror"]],"w":"Graphic Gore · Flashing Lights · Abuse · Death & Grief","tm":"460885","im":"tt6998518","img":"https://image.tmdb.org/t/p/w342/m0yf7J7HsKeK6E81SMRcX8vx6mH.jpg","f":[[0],[1],[0],[2,7,15],[6,3],[2],[2],[3],[0],[],[4,11,5,9]]},{"t":"Megamind","s":"2010 · 96 min","fr":"Megamind","d":[["🎭 Genre","Animation · Action · Comedy · Family · Science Fiction"],["🎞️ Franchise","Megamind"]],"w":"None known","tm":"38055","im":"tt1001526","img":"https://image.tmdb.org/t/p/w342/uZ9ytt3sPTx62XTfN56ILSuYWRe.jpg","f":[[0],[0],[0],[13,0,5],[2,0],[0],[0],[2],[0]]},{"t":"Melancholia","s":"2011 · 136 min","d":[["🎭 Genre","Drama · Science Fiction"]],"w":"Death & Grief · Animal Harm · Fan Service / Sexual Content","tm":"62215","im":"tt1527186","img":"https://image.tmdb.org/t/p/w342/fMneszMiQuTKY8JUXrGGB5vwqJf.jpg","f":[[0],[1],[0],[8,5,15],[6,4],[2],[2],[3],[0],[],[9,0,12]]},{"t":"Midsommar","s":"2019 · 147 min","d":[["🎭 Genre","Horror · Drama · Mystery"]],"w":"Self-Harm / Suicide · Graphic Gore · Death & Grief · Sexual Violence · Ableism · Fan Service / Sexual Content","tm":"530385","im":"tt8772262","img":"https://image.tmdb.org/t/p/w342/7LEI8ulZzO5gy9Ww2NVCrKmHeDZ.jpg","f":[[0],[0],[0],[2,8,15],[6],[2],[2],[3],[0],[],[2,4,9,1,7,12]]},{"t":"Minority Report","s":"2002 · 145 min","d":[["🎭 Genre","Science Fiction · Action · Thriller"]],"w":"Child Harm · Medical Trauma · Self-Harm / Suicide · Death & Grief","tm":"180","im":"tt0181689","img":"https://image.tmdb.org/t/p/w342/qtgFcnwh9dAFLocsDk2ySDVS8UF.jpg","f":[[0],[1],[0],[5,3,4],[5],[1],[2],[3],[0],[],[3,6,2,9]]},{"t":"Misery","s":"1990 · 107 min","d":[["🎭 Genre","Drama · Thriller"]],"w":"Graphic Gore · Abuse · Medical Trauma · Animal Harm · Death & Grief","tm":"1700","im":"tt0100157","img":"https://image.tmdb.org/t/p/w342/klPO5oh1LOxiPpdDXZo1ADgpKcw.jpg","f":[[0],[1],[0],[3,2],[5,6],[2],[2],[2],[0],[],[4,5,6,0,9]]},{"t":"Miss Kobayashi's Dragon Maid","s":"2017 · 2 seasons · 25 eps · 24 min","d":[["🎭 Genre","Animation · Comedy · Sci-Fi & Fantasy"]],"w":"Fan Service / Sexual Content","tm":"69291","im":"tt6185782","img":"https://image.tmdb.org/t/p/w342/aDJC9SBNqUFoGQ6uuxs0EfBsqct.jpg","f":[[2],[2],[0],[10,0,6],[0,2],[0],[0],[0],[2],[0,1],[12]]},{"t":"Miss Shachiku and the Little Baby Ghost","s":"2022 · 1 season · 12 eps · 24 min","d":[["🎭 Genre","Animation · Comedy · Sci-Fi & Fantasy"]],"w":"None known","tm":"127327","im":"tt15978968","img":"https://image.tmdb.org/t/p/w342/3RcqAojHIVHXfdhW3mqHBNlfEy7.jpg","f":[[2],[2],[0],[10,6],[0,1],[0],[2],[0],[1],[0]]},{"t":"Mob Psycho 100","s":"2016 · 3 seasons · 37 eps · 24 min","d":[["🎭 Genre","Animation · Action & Adventure · Comedy · Sci-Fi & Fantasy"]],"w":"Flashing Lights · Abuse","tm":"67075","im":"tt5897304","img":"https://image.tmdb.org/t/p/w342/vR7hwaGQ0ySRoq1WobiNRaPs4WO.jpg","f":[[2],[2],[0],[7,0,11],[2,4],[1],[1],[0],[2],[0,1],[11,5]]},{"t":"Monty Python and the Holy Grail","s":"1975 · 91 min","d":[["🎭 Genre","Adventure · Comedy · Fantasy"]],"w":"Flashing Lights","tm":"762","im":"tt0071853","img":"https://image.tmdb.org/t/p/w342/7nTkHjETdGMYK1phHwDbPsrzbYl.jpg","f":[[0],[0],[0],[0,1,16],[2,3],[0],[0],[2],[0],[],[11]]},{"t":"Monty Python's Life of Brian","s":"1979 · 94 min","d":[["🎭 Genre","Comedy"]],"w":"Fan Service / Sexual Content","tm":"583","im":"tt0079470","img":"https://image.tmdb.org/t/p/w342/lSSA64WF0M0BXnjwr2quMh6shCl.jpg","f":[[0],[0],[0],[0,1,16],[2],[0],[1],[2],[0],[],[12]]},{"t":"Moon","s":"2009 · 97 min","fr":"Moon","d":[["🎭 Genre","Science Fiction · Drama"],["🎞️ Franchise","Moon"]],"w":"Medical Trauma · Death & Grief","tm":"17431","im":"tt1182345","img":"https://image.tmdb.org/t/p/w342/35IU0Mq0zFsN1mYwDGts5mKc77n.jpg","f":[[0],[1],[0],[5,8,4],[4,5],[1],[2],[2],[0],[],[6,9]]},{"t":"Moulin Rouge!","s":"2001 · 128 min","d":[["🎭 Genre","Drama · Romance · Music"]],"w":"Flashing Lights · Sexual Violence · Medical Trauma · Death & Grief","tm":"824","im":"tt0203009","img":"https://image.tmdb.org/t/p/w342/2kjM5CUZRIU5yOANUowrbJcRL9L.jpg","f":[[0],[0],[0],[12,9,8],[4,3],[1],[2],[3],[0],[],[11,1,6,9]]},{"t":"Mr. Show","s":"1995 · 4 seasons · 30 eps · 30 min","d":[["🎭 Genre","Comedy"]],"w":"None known","tm":"610","im":"tt0112084","img":"https://image.tmdb.org/t/p/w342/rNPF7Zad87aXa7bQt4W4AYmnwL4.jpg","f":[[1],[0],[0],[1,0,16],[2,3],[0],[0],[0],[2]]},{"t":"Mulholland Drive","s":"2001 · 147 min","wl":true,"d":[["🎭 Genre","Thriller · Drama · Mystery"]],"w":"Self-Harm / Suicide · Jump Scares · Graphic Gore · Fan Service / Sexual Content · Death & Grief","tm":"1018","im":"tt0166924","img":"https://image.tmdb.org/t/p/w342/x7A59t6ySylr1L7aubOQEA480vM.jpg","f":[[0],[4],[0],[4,15,3],[6,5],[2],[2],[3],[0],[],[2,10,4,12,9]]},{"t":"My Best Fiend","s":"1999 · 99 min","d":[["🎭 Genre","Documentary"]],"w":"Abuse · Death & Grief","tm":"8672","im":"tt0200849","img":"https://image.tmdb.org/t/p/w342/osoW8CtE9zuCK7Bre0cnVsoXQjY.jpg","f":[[0],[0],[0],[14],[5,4],[1],[2],[2],[0],[],[5,9]]},{"t":"My Clueless First Friend","s":"2023 · 1 season · 13 eps · 24 min","d":[["🎭 Genre","Animation · Comedy · Drama"]],"w":"Death & Grief","tm":"214547","im":"tt23711384","img":"https://image.tmdb.org/t/p/w342/vgUQaunqSLmTtU38VmRntz8aVsN.jpg","f":[[2],[2],[0],[10,11,9],[0],[0],[0],[0],[1],[0,1],[9]]},{"t":"My Cousin Vinny","s":"1992 · 119 min","d":[["🎭 Genre","Comedy · Drama"]],"w":"Animal Harm","tm":"10377","im":"tt0104952","img":"https://image.tmdb.org/t/p/w342/iwSURa8nS2ujwrU3s1lfxxX7voH.jpg","f":[[0],[0],[0],[0],[2,0],[0],[1],[2],[0],[],[0]]},{"t":"My Deer Friend Nokotan","s":"2024 · 1 season · 12 eps · 24 min","d":[["🎭 Genre","Animation · Comedy · Sci-Fi & Fantasy"]],"w":"Fan Service / Sexual Content","tm":"248866","im":"tt32332970","img":"https://image.tmdb.org/t/p/w342/h05xL4okFZ8woi9CcNPKb0hVCeD.jpg","f":[[2],[2],[0],[1,0,11],[2,3],[0],[0],[0],[1],[0,1],[12]]},{"t":"MY love STORY!!","s":"2015 · 1 season · 24 eps · 24 min","d":[["🎭 Genre","Animation · Comedy"]],"w":"None known","tm":"62565","im":"tt4616700","img":"https://image.tmdb.org/t/p/w342/oKvrM8WVOGcSSwIKFfsAxIuk6Nx.jpg","f":[[2],[2],[0],[9,0,11],[0,2],[0],[2],[0],[2],[0]]},{"t":"Mythbusters","s":"2003 · 16 seasons · 272 eps · 52 min","d":[["🎭 Genre","Documentary"]],"w":"None known","tm":"1428","im":"tt0383126","img":"https://image.tmdb.org/t/p/w342/lvRnMu00NLGiTPijGZg9CRF3nuY.jpg","f":[[1],[0],[0],[14],[2,1],[0],[0],[1],[3]]},{"t":"Napoleon Dynamite","s":"2004 · 95 min","wl":true,"d":[["🎭 Genre","Comedy"]],"w":"Animal Harm","tm":"8193","im":"tt0374900","img":"https://image.tmdb.org/t/p/w342/6Iv6Uwa2SBLN0dSGM00rdrwN4MJ.jpg","f":[[0],[4],[0],[0,11,16],[2,1],[0],[0],[2],[0],[],[0]]},{"t":"Nathan for You","s":"2013 · 4 seasons · 31 eps · 21 min","d":[["🎭 Genre","Comedy · Documentary"]],"w":"None known","tm":"58957","im":"tt2297757","img":"https://image.tmdb.org/t/p/w342/nuyeyn2ZY5UOvklQinHsQnhs1QN.jpg","f":[[1],[0],[0],[0,1,14],[2,3],[0],[1],[0],[2]]},{"t":"Nekopara","s":"2020 · 1 season · 12 eps · 23 min","d":[["🎭 Genre","Animation · Comedy"]],"w":"Fan Service / Sexual Content","tm":"95317","im":"tt11405370","img":"https://image.tmdb.org/t/p/w342/42r41IMXpMhMtTKyJIJORf6L994.jpg","f":[[2],[2],[0],[10,0],[0],[0],[0],[0],[1],[0,1],[12]]},{"t":"Neon Genesis Evangelion","s":"1995 · 1 season · 26 eps · 25 min","d":[["🎭 Genre","Sci-Fi & Fantasy · Animation · Drama"]],"w":"Self-Harm / Suicide · Graphic Gore · Child Harm · Abuse · Fan Service / Sexual Content · Flashing Lights · Death & Grief","tm":"890","im":"tt0112159","img":"https://image.tmdb.org/t/p/w342/y2ah9t0navXyIvoHg1uIbIHO3tt.jpg","f":[[2],[2],[0],[5,8,15],[6,4],[2],[2],[0],[2],[0],[2,4,3,5,12,11,9]]},{"t":"Nichijou - My Ordinary Life","s":"2011 · 1 season · 26 eps · 25 min","d":[["🎭 Genre","Animation · Comedy"]],"w":"Flashing Lights","tm":"44684","im":"tt2098308","img":"https://image.tmdb.org/t/p/w342/tseISx2XcDj1fqqqlBq58yOKmpm.jpg","f":[[2],[2],[0],[1,0,11],[2,0],[0],[0],[0],[2],[0,1],[11]]},{"t":"No Country for Old Men","s":"2007 · 122 min","wl":true,"d":[["🎭 Genre","Crime · Thriller · Western"]],"w":"Graphic Gore · Animal Harm · Death & Grief","tm":"6977","im":"tt0477348","img":"https://image.tmdb.org/t/p/w342/6d5XOczc226jECq0LIX0siKtgHR.jpg","f":[[0],[4],[0],[3,4,8],[5,6],[2],[2],[3],[0],[],[4,0,9]]},{"t":"Nosferatu (2024)","s":"2024 · 133 min","d":[["🎭 Genre","Horror · Fantasy"]],"w":"Graphic Gore · Sexual Violence · Animal Harm · Child Harm · Medical Trauma · Jump Scares · Death & Grief","tm":"426063","im":"tt5040012","img":"https://image.tmdb.org/t/p/w342/d0B8xDdqBZlzlPEzES8lu5LlNQn.jpg","f":[[0],[0],[0],[2,8],[6],[2],[2],[3],[0],[],[4,1,0,3,6,10,9]]},{"t":"Nosferatu the Vampyre","s":"1979 · 107 min","d":[["🎭 Genre","Drama · Horror"]],"w":"Animal Harm · Medical Trauma · Death & Grief","tm":"6404","im":"tt0079641","img":"https://image.tmdb.org/t/p/w342/jHKzGYwf7P34vz8MhJBTN6cnaYD.jpg","f":[[0],[0],[0],[2,8,15],[6],[2],[2],[2],[0],[],[0,6,9]]},{"t":"Office Space","s":"1999 · 90 min","d":[["🎭 Genre","Comedy"]],"w":"Self-Harm / Suicide","tm":"1542","im":"tt0151804","img":"https://image.tmdb.org/t/p/w342/iEmTwOkUaLziMQCUZii5wPQBIAO.jpg","f":[[0],[0],[0],[0,16],[2,1],[0],[0],[2],[0],[],[2]]},{"t":"Oldboy","s":"2003 · 120 min","wl":true,"d":[["🎭 Genre","Thriller · Mystery"]],"w":"Graphic Gore · Sexual Violence · Self-Harm / Suicide · Animal Harm · Abuse · Death & Grief","tm":"670","im":"tt0364569","img":"https://image.tmdb.org/t/p/w342/pWDtjs568ZfOTMbURQBYuT4Qxka.jpg","f":[[0],[4],[0],[3,4,8],[6],[2],[2],[3],[0],[],[4,1,2,0,5,9]]},{"t":"Once Upon a Time in the West","s":"1968 · 166 min","wl":true,"d":[["🎭 Genre","Drama · Western"]],"w":"Child Harm · Sexual Violence · Death & Grief","tm":"335","im":"tt0064116","img":"https://image.tmdb.org/t/p/w342/qbYgqOczabWNn2XKwgMtVrntD6P.jpg","f":[[0],[4],[0],[8,7],[5],[2],[2],[3],[0],[],[3,1,9]]},{"t":"One Flew Over the Cuckoo’s Nest","s":"1975 · 135 min","wl":true,"d":[["🎭 Genre","Drama"]],"w":"Medical Trauma · Self-Harm / Suicide · Ableism · Abuse · Death & Grief","tm":"510","im":"tt0073486","img":"https://image.tmdb.org/t/p/w342/plsE0GBF4iZbmdnadWiomZLsy87.jpg","f":[[0],[4],[0],[8],[4,6],[2],[2],[3],[0],[],[6,2,7,5,9]]},{"t":"Ouran High School Host Club","s":"2006 · 1 season · 26 eps · 23 min","d":[["🎭 Genre","Animation · Comedy · Drama"]],"w":"Fan Service / Sexual Content","tm":"1043","im":"tt0816397","img":"https://image.tmdb.org/t/p/w342/5B8DAu0cfmzwZNny2B6NYNkDrTS.jpg","f":[[2],[2],[0],[0,9,11],[2,0],[0],[0],[0],[2],[0,1],[12]]},{"t":"Pan's Labyrinth","s":"2006 · 118 min","d":[["🎭 Genre","Fantasy · Drama · War"]],"w":"Graphic Gore · Child Harm · Abuse · Medical Trauma · Death & Grief","tm":"1417","im":"tt0457430","img":"https://image.tmdb.org/t/p/w342/khBQ6nN5FLfg9XgPXIZDkABJjqo.jpg","f":[[0],[0,1],[0],[6,8,2],[6,4],[2],[2],[2],[0],[],[4,3,5,6,9]]},{"t":"Panty & Stocking with Garterbelt","s":"2010 · 1 season · 28 eps · 12 min","d":[["🎭 Genre","Animation · Comedy · Action & Adventure · Sci-Fi & Fantasy"]],"w":"Fan Service / Sexual Content · Graphic Gore · Flashing Lights","tm":"42421","im":"tt1727444","img":"https://image.tmdb.org/t/p/w342/RPiVM7JIoAsOZEX0rW8tKQFvCR.jpg","f":[[2],[2],[0],[1,7,0],[3,2],[0],[0],[0],[2],[0,1],[12,4,11]]},{"t":"ParaNorman","s":"2012 · 93 min","d":[["🎭 Genre","Family · Animation · Adventure · Comedy"]],"w":"Child Harm · Death & Grief · Jump Scares","tm":"77174","im":"tt1623288","img":"https://image.tmdb.org/t/p/w342/9DZPtuYTKYxt6vzHvZ5FLThG4fl.jpg","f":[[0],[0],[0],[13,2,0],[0,2],[1],[1],[2],[0],[],[3,9,10]]},{"t":"Parasite","s":"2019 · 133 min","wl":true,"d":[["🎭 Genre","Comedy · Thriller · Drama"]],"w":"Graphic Gore · Death & Grief · Flashing Lights","tm":"496243","im":"tt6751668","img":"https://image.tmdb.org/t/p/w342/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg","f":[[0],[4],[0],[3,0,8],[5,6],[2],[2],[3],[0],[],[4,9,11]]},{"t":"Pee-Wee's Big Adventure","s":"1985 · 91 min","fr":"Pee-wee's","d":[["🎭 Genre","Comedy · Adventure · Family"],["🎞️ Franchise","Pee-wee's"]],"w":"Jump Scares","tm":"5683","im":"tt0089791","img":"https://image.tmdb.org/t/p/w342/414IUXc54mrhX88ZUQiRDLXn01i.jpg","f":[[0],[0],[0],[0,1,16],[2,0],[0],[0],[2],[0],[],[10]]},{"t":"Pig","s":"2021 · 92 min","d":[["🎭 Genre","Drama · Thriller · Mystery"]],"w":"Animal Harm · Death & Grief · Abuse","tm":"635731","im":"tt11003218","img":"https://image.tmdb.org/t/p/w342/1InMm4Mbjx8wCKvIy5gglo5i3HN.jpg","f":[[0],[1],[0],[8,4],[4],[2],[2],[2],[0],[],[0,9,5]]},{"t":"Please tell me! Galko-chan","s":"2016 · 1 season · 12 eps · 7 min","d":[["🎭 Genre","Comedy · Animation"]],"w":"Fan Service / Sexual Content","tm":"66504","im":"tt5345050","img":"https://image.tmdb.org/t/p/w342/g77GQPzn1dhMzxJbSTvcMIL62oG.jpg","f":[[2],[2],[0],[0,11,10],[2,0],[0],[2],[0],[1],[0],[12]]},{"t":"Poltergeist","s":"1982 · 114 min","fr":"Poltergeist","wl":true,"d":[["🎭 Genre","Horror"],["🎞️ Franchise","Poltergeist"]],"w":"Jump Scares · Child Harm · Flashing Lights · Graphic Gore · Animal Harm","tm":"609","im":"tt0084516","img":"https://image.tmdb.org/t/p/w342/4eMN3GANH5GG4kXdHkrTZEUuQ9M.jpg","f":[[0],[4],[0],[2,6],[5],[1],[1],[2],[0],[],[10,3,11,4,0]]},{"t":"Poor Things","s":"2023 · 141 min","d":[["🎭 Genre","Science Fiction · Romance · Comedy"]],"w":"Fan Service / Sexual Content · Medical Trauma · Self-Harm / Suicide · Graphic Gore · Abuse","tm":"792307","im":"tt14230458","img":"https://image.tmdb.org/t/p/w342/kCGlIMHnOm8JPXq3rXM6c5wMxcT.jpg","f":[[0],[0],[0],[1,5,15],[3,2],[2],[2],[3],[0],[],[12,6,2,4,5]]},{"t":"Pop Team Epic","s":"2018 · 2 seasons · 24 eps · 24 min","d":[["🎭 Genre","Animation · Comedy"]],"w":"Flashing Lights","tm":"76139","im":"tt7808370","img":"https://image.tmdb.org/t/p/w342/rH30uGDhLW0rnzDgPf5gXpeU2Q1.jpg","f":[[2],[2],[0],[1],[2,3],[0],[0],[0],[2],[0,1],[11]]},{"t":"Portrait of a Lady on Fire","s":"2019 · 121 min","wl":true,"d":[["🎭 Genre","Drama · Romance"]],"w":"Medical Trauma · Self-Harm / Suicide","tm":"531428","im":"tt8613070","img":"https://image.tmdb.org/t/p/w342/2LquGwEhbg3soxSCs9VNyh5VJd9.jpg","f":[[0],[4],[0],[9,8],[4],[1],[2],[3],[0],[],[6,2]]},{"t":"Predator","s":"1987 · 107 min","fr":"Predator","d":[["🎭 Genre","Science Fiction · Action · Adventure · Thriller"],["🎞️ Franchise","Predator"]],"w":"Graphic Gore · Animal Harm · Death & Grief","tm":"106","im":"tt0093773","img":"https://image.tmdb.org/t/p/w342/k3mW4qfJo6SKqe6laRyNGnbB9n5.jpg","f":[[0],[1],[0],[5,7,2],[5],[1],[1],[2],[0],[],[4,0,9]]},{"t":"Princess Jellyfish","s":"2010 · 1 season · 11 eps · 23 min","d":[["🎭 Genre","Animation · Comedy"]],"w":"Death & Grief","tm":"37580","im":"tt1746043","img":"https://image.tmdb.org/t/p/w342/1HuIJ1SLCi1XrwYyTU67hZNLBRI.jpg","f":[[2],[2],[0],[0,10,9],[0,2],[0],[1],[0],[1],[0,1],[9]]},{"t":"Pulp Fiction","s":"1994 · 154 min","d":[["🎭 Genre","Thriller · Crime · Comedy"]],"w":"Graphic Gore · Sexual Violence · Medical Trauma · Racism · Death & Grief","tm":"680","im":"tt0110912","img":"https://image.tmdb.org/t/p/w342/vQWk5YBFWF4bZaofAbv0tShwBvQ.jpg","f":[[0],[0],[0],[4,0,16],[5,2],[2],[2],[3],[0],[],[4,1,6,8,9]]},{"t":"Puss in Boots: The Last Wish","s":"2022 · 103 min","fr":"Puss in Boots","d":[["🎭 Genre","Animation · Adventure · Fantasy · Comedy · Family"],["🎞️ Franchise","Puss in Boots"]],"w":"Death & Grief · Animal Harm","tm":"315162","im":"tt3915174","img":"https://image.tmdb.org/t/p/w342/kuf6dutpsT0vSVehic3EZIqkOBt.jpg","f":[[0],[0],[0],[13,7,0],[2,4],[0],[1],[2],[0],[],[9,0]]},{"t":"Raising Arizona","s":"1987 · 94 min","d":[["🎭 Genre","Comedy · Crime"]],"w":"Child Harm · Animal Harm","tm":"378","im":"tt0093822","img":"https://image.tmdb.org/t/p/w342/niKyjOqiB4XVl0BqgKTHIlHOCeF.jpg","f":[[0],[0],[0],[0,4,16],[2,3],[0],[1],[2],[0],[],[3,0]]},{"t":"Re-Animator","s":"1985 · 86 min","fr":"Re-Animator","d":[["🎭 Genre","Science Fiction · Comedy · Horror"],["🎞️ Franchise","Re-Animator"]],"w":"Graphic Gore · Sexual Violence · Animal Harm · Medical Trauma · Fan Service / Sexual Content · Death & Grief","tm":"1694","im":"tt0089885","img":"https://image.tmdb.org/t/p/w342/7FYhY70LTumoFfQgTI8TK0UDdsF.jpg","f":[[0],[1],[0],[2,0,16],[3,6],[2],[1],[2],[0],[],[4,1,0,6,12,9]]},{"t":"Reborn as a Vending Machine, Now I Wander the Dungeon","s":"2023 · 3 seasons · 36 eps · 24 min","d":[["🎭 Genre","Animation · Comedy · Action & Adventure · Sci-Fi & Fantasy"]],"w":"Fan Service / Sexual Content","tm":"207564","im":"tt28100731","img":"https://image.tmdb.org/t/p/w342/yCptRpyI7wMZd64GCrRkOY6ivmP.jpg","f":[[2],[2],[0],[6,0,7],[0,2],[0],[0],[0],[2],[0,1],[12]]},{"t":"Recovery of an MMO Junkie","s":"2017 · 1 season · 10 eps · 25 min","d":[["🎭 Genre","Action & Adventure · Animation · Comedy · Drama"]],"w":"None known","tm":"74163","im":"tt7662364","img":"https://image.tmdb.org/t/p/w342/kl3Jv6KPiIeveZNvh8jg0UerxRt.jpg","f":[[2],[2],[0],[9,0,10],[0,2],[0],[0],[0],[1],[0,1]]},{"t":"Repo! The Genetic Opera","s":"2008 · 98 min","d":[["🎭 Genre","Music · Science Fiction · Horror"]],"w":"Graphic Gore · Medical Trauma · Self-Harm / Suicide · Abuse · Fan Service / Sexual Content · Death & Grief","tm":"14353","im":"tt0963194","img":"https://image.tmdb.org/t/p/w342/2G5LczM1clXu3byEudWk9w0KDYD.jpg","f":[[0],[0],[0],[12,2,16],[3,6],[2],[1],[2],[0],[],[4,6,2,5,12,9]]},{"t":"Robocop","s":"1987 · 102 min","fr":"RoboCop","d":[["🎭 Genre","Action · Thriller · Science Fiction"],["🎞️ Franchise","RoboCop"]],"w":"Graphic Gore · Sexual Violence · Medical Trauma · Death & Grief","tm":"5548","im":"tt0093870","img":"https://image.tmdb.org/t/p/w342/hHtOgGb3NihlyRATHlKPaFApbrd.jpg","f":[[0],[0],[0],[5,7,16],[5,6],[2],[1],[2],[0],[],[4,1,6,9]]},{"t":"Salesman","s":"1969 · 90 min","d":[["🎭 Genre","Documentary"]],"w":"None known","tm":"27375","im":"tt0064921","img":"https://image.tmdb.org/t/p/w342/gQhe7uWygmAiQ6HNA7Jeys4wdbk.jpg","f":[[0],[0],[0],[14],[4],[1],[2],[2],[0]]},{"t":"Scarface","s":"1983 · 170 min","d":[["🎭 Genre","Action · Crime · Drama"]],"w":"Graphic Gore · Abuse · Self-Harm / Suicide · Death & Grief","tm":"111","im":"tt0086250","img":"https://image.tmdb.org/t/p/w342/iQ5ztdjvteGeboxtmRdXEChJOHh.jpg","f":[[0],[0],[0],[4,8],[5,6],[2],[2],[3],[0],[],[4,5,2,9]]},{"t":"Schindler's List","s":"1993 · 195 min","d":[["🎭 Genre","Drama · History · War"]],"w":"Graphic Gore · Child Harm · Racism · Abuse · Death & Grief","tm":"424","im":"tt0108052","img":"https://image.tmdb.org/t/p/w342/sF1U4EUQS8YHUYjNl3pMGNIQyr0.jpg","f":[[0],[0],[0],[8],[6,4],[2],[2],[3],[0],[],[4,3,8,5,9]]},{"t":"School Babysitters","s":"2018 · 1 season · 12 eps · 24 min","d":[["🎭 Genre","Animation · Comedy · Kids"]],"w":"Death & Grief","tm":"76124","im":"tt7964088","img":"https://image.tmdb.org/t/p/w342/gEyLfALQ52fguNTwhJFSYEcQLRP.jpg","f":[[2],[2],[0],[10,11],[0,4],[1],[0],[0],[1],[0,1],[9]]},{"t":"School of Rock","s":"2003 · 110 min","wl":true,"d":[["🎭 Genre","Comedy · Family · Music"]],"w":"None known","tm":"1584","im":"tt0332379","img":"https://image.tmdb.org/t/p/w342/zXLXaepIBvFVLU25DH3wv4IPSbe.jpg","f":[[0],[4],[0],[0,12,11],[2,0],[0],[0],[2],[0]]},{"t":"Scream","s":"1996 · 112 min","fr":"Scream","d":[["🎭 Genre","Crime · Horror · Mystery"],["🎞️ Franchise","Scream"]],"w":"Graphic Gore · Jump Scares · Death & Grief","tm":"4232","im":"tt0117571","img":"https://image.tmdb.org/t/p/w342/lr9ZIrmuwVmZhpZuTCW8D9g0ZJe.jpg","f":[[0],[1],[0],[2,4,0],[5],[1],[1],[2],[0],[],[4,10,9]]},{"t":"Shoah","s":"1985 · 566 min","d":[["🎭 Genre","Documentary · History"]],"w":"Racism · Child Harm · Abuse · Self-Harm / Suicide · Death & Grief","tm":"42044","im":"tt0090015","img":"https://image.tmdb.org/t/p/w342/8hr8NdnMygKF2Mbu3eDDQCB5lKg.jpg","f":[[0],[0],[0],[14],[6,4],[2],[2],[3],[0],[],[8,3,5,2,9]]},{"t":"Shoplifters","s":"2018 · 120 min","wl":true,"d":[["🎭 Genre","Drama · Crime · Thriller"]],"w":"Child Harm · Abuse · Death & Grief · Fan Service / Sexual Content","tm":"505192","im":"tt8075192","img":"https://image.tmdb.org/t/p/w342/4nfRUOv3LX5zLn98WS1WqVBk9E9.jpg","f":[[0],[4],[0],[8,10],[4,0],[2],[2],[3],[0],[],[3,5,9,12]]},{"t":"Shrek","s":"2001 · 90 min","fr":"Shrek","d":[["🎭 Genre","Animation · Comedy · Fantasy · Adventure · Family"],["🎞️ Franchise","Shrek"]],"w":"Animal Harm","tm":"808","im":"tt0126029","img":"https://image.tmdb.org/t/p/w342/zscUsmzDJFZjUY8f8BQqMSWlmNQ.jpg","f":[[0],[0,1],[0],[13,0,6],[2,0],[0],[0],[2],[0],[],[0]]},{"t":"Shrek 2","s":"2004 · 92 min","fr":"Shrek","d":[["🎭 Genre","Animation · Comedy · Family · Fantasy · Romance"],["🎞️ Franchise","Shrek"]],"w":"None known","tm":"809","im":"tt0298148","img":"https://image.tmdb.org/t/p/w342/2yYP0PQjG8zVqturh1BAqu2Tixl.jpg","f":[[0],[0],[0],[13,0,6],[2,0],[0],[0],[2],[0]]},{"t":"Shutter Island","s":"2010 · 138 min","d":[["🎭 Genre","Drama · Thriller · Mystery"]],"w":"Child Harm · Death & Grief · Medical Trauma · Self-Harm / Suicide · Graphic Gore","tm":"11324","im":"tt1130884","img":"https://image.tmdb.org/t/p/w342/nrmXQ0zcZUL8jFLrakWc90IR8z9.jpg","f":[[0],[1],[0],[3,4,8],[5,6],[2],[2],[3],[0],[],[3,9,6,2,4]]},{"t":"Sinners","s":"2025 · 138 min","wl":true,"d":[["🎭 Genre","Horror · Action · Thriller"]],"w":"Graphic Gore · Racism · Jump Scares · Fan Service / Sexual Content · Death & Grief","tm":"1233413","im":"tt31193180","img":"https://image.tmdb.org/t/p/w342/fWPgbnt2LSqkQ6cdQc0SZN9CpLm.jpg","f":[[0],[4],[0],[2,7,12],[5,6],[2],[2],[3],[0],[],[4,8,10,12,9]]},{"t":"Skull-face Bookseller Honda-san","s":"2018 · 1 season · 12 eps · 12 min","d":[["🎭 Genre","Comedy · Animation"]],"w":"None known","tm":"82937","im":"tt9100954","img":"https://image.tmdb.org/t/p/w342/9aKzJUkC7r9UTlDpNjUnQh9CjPf.jpg","f":[[2],[2],[0],[0,10],[2,3],[0],[2],[0],[1],[0]]},{"t":"Smiling Friends","s":"2020 · 3 seasons · 27 eps · 11 min","d":[["🎭 Genre","Animation · Comedy · Sci-Fi & Fantasy"]],"w":"Graphic Gore · Self-Harm / Suicide · Jump Scares","tm":"126506","im":"tt12074628","img":"https://image.tmdb.org/t/p/w342/q3CSxl3G06MBc73TpHWwBYYTPxL.jpg","f":[[1],[0],[0],[1,0],[2,3],[0],[0],[0],[2],[],[4,2,10]]},{"t":"Sonic the Hedgehog","s":"2020 · 99 min","fr":"Sonic the Hedgehog","d":[["🎭 Genre","Action · Science Fiction · Comedy · Family"],["🎞️ Franchise","Sonic the Hedgehog"]],"w":"Flashing Lights","tm":"454626","im":"tt3794354","img":"https://image.tmdb.org/t/p/w342/aQvJ5WPzZgYVDrxLX4R6cLJCEaQ.jpg","f":[[0],[1],[0],[7,0,13],[2,0],[0],[0],[2],[0],[],[11]]},{"t":"SPACE PATROL LULUCO","s":"2016 · 1 season · 13 eps · 8 min","d":[["🎭 Genre","Comedy · Animation · Action & Adventure · Sci-Fi & Fantasy"]],"w":"Flashing Lights · Fan Service / Sexual Content","tm":"66107","im":"tt5446578","img":"https://image.tmdb.org/t/p/w342/53e5gXs127DquTuoPsrYzfGDllQ.jpg","f":[[2],[2],[0],[1,5,7],[3,2],[0],[1],[0],[1],[0,1],[11,12]]},{"t":"Spaceballs","s":"1987 · 96 min","fr":"Spaceballs","d":[["🎭 Genre","Comedy · Science Fiction"],["🎞️ Franchise","Spaceballs"]],"w":"None known","tm":"957","im":"tt0094012","img":"https://image.tmdb.org/t/p/w342/kNbaxEsnCyWBTfANVPHayujBsxp.jpg","f":[[0],[0],[0],[0,5,16],[2,3],[0],[0],[2],[0]]},{"t":"Spider-Man 2","s":"2004 · 127 min","fr":"Spider-Man","d":[["🎭 Genre","Action · Adventure · Science Fiction"],["🎞️ Franchise","Spider-Man"]],"w":"Medical Trauma · Death & Grief","tm":"558","im":"tt0316654","img":"https://image.tmdb.org/t/p/w342/aGuvNAaaZuWXYQQ6N2v7DeuP6mB.jpg","f":[[0],[0],[0],[7,5,9],[4,5],[1],[1],[3],[0],[],[6,9]]},{"t":"Spider-Man: Across the Spider-Verse","s":"2023 · 140 min","fr":"Spider-Man: Spider-Verse","d":[["🎭 Genre","Animation · Action · Adventure · Science Fiction"],["🎞️ Franchise","Spider-Man: Spider-Verse"]],"w":"Flashing Lights · Death & Grief","tm":"569094","im":"tt9362722","img":"https://image.tmdb.org/t/p/w342/8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg","f":[[0],[0],[0],[13,7,5],[5,4],[1],[2],[3],[0],[],[11,9]]},{"t":"Spider-Man: Into the Spider-Verse","s":"2018 · 117 min","fr":"Spider-Man: Spider-Verse","d":[["🎭 Genre","Animation · Action · Adventure · Science Fiction"],["🎞️ Franchise","Spider-Man: Spider-Verse"]],"w":"Flashing Lights · Death & Grief","tm":"324857","im":"tt4633694","img":"https://image.tmdb.org/t/p/w342/iiZZdoQBEYBv6id8su7ImL0oCbD.jpg","f":[[0],[0],[0],[13,7,5],[2,4],[1],[2],[2],[0],[],[11,9]]},{"t":"Spirited Away","s":"2001 · 125 min","d":[["🎭 Genre","Animation · Family · Fantasy · Adventure"]],"w":"Abuse","tm":"129","im":"tt0245429","img":"https://image.tmdb.org/t/p/w342/jUo8cNmU400WtZiJss45HNXlQ2e.jpg","f":[[0],[0],[0],[13,6],[0,4],[0],[1],[3],[0],[],[5]]},{"t":"SpongeBob SquarePants","s":"1999 · 18 seasons · 665 eps · 44 min","d":[["🎭 Genre","Animation · Comedy · Family"]],"w":"None known","tm":"387","im":"tt0206512","img":"https://image.tmdb.org/t/p/w342/5h0EU2lqBb03dp5vtRuUHJwqzem.jpg","f":[[1],[0],[0],[13,0,1],[0,2],[0],[0],[1],[3]]},{"t":"SPY x FAMILY","s":"2022 · 3 seasons · 50 eps · 24 min","d":[["🎭 Genre","Animation · Action & Adventure · Comedy"]],"w":"Child Harm · Animal Harm · Death & Grief","tm":"120089","im":"tt13706018","img":"https://image.tmdb.org/t/p/w342/7NAvPYPAu7MeHwP8E9sn81PqsRh.jpg","f":[[2],[2],[0],[0,7,10],[0,2],[0],[1],[0],[2],[0,1],[3,0,9]]},{"t":"Star Trek: The Next Generation","s":"1987 · 7 seasons · 176 eps · 45 min","d":[["🎭 Genre","Sci-Fi & Fantasy · Action & Adventure · Drama · Mystery"]],"w":"Medical Trauma · Death & Grief","tm":"655","im":"tt0092455","img":"https://image.tmdb.org/t/p/w342/vkLzXddgUKH5VcpnYiRzpJFrZhz.jpg","f":[[1],[0],[0],[5,7,8],[0,1],[1],[1],[1],[3],[],[6,9]]},{"t":"Star Wars: Attack of the Clones","s":"2002 · 142 min","fr":"Star Wars","d":[["🎭 Genre","Adventure · Action · Science Fiction"],["🎞️ Franchise","Star Wars"]],"w":"Death & Grief · Child Harm","tm":"1894","im":"tt0121765","img":"https://image.tmdb.org/t/p/w342/oZNPzxqM2s5DyVWab09NTQScDQt.jpg","f":[[0],[0],[0],[5,7,6],[5],[1],[1],[3],[0],[],[9,3]]},{"t":"Star Wars: Revenge of the Sith","s":"2005 · 140 min","fr":"Star Wars","d":[["🎭 Genre","Adventure · Action · Science Fiction"],["🎞️ Franchise","Star Wars"]],"w":"Child Harm · Graphic Gore · Medical Trauma · Death & Grief","tm":"1895","im":"tt0121766","img":"https://image.tmdb.org/t/p/w342/xfSAoBEm9MNBjmlNcDYLvLSMlnq.jpg","f":[[0],[0],[0],[5,7,6],[5,6],[2],[1],[3],[0],[],[3,4,6,9]]},{"t":"Star Wars: The Phantom Menace","s":"1999 · 136 min","fr":"Star Wars","d":[["🎭 Genre","Adventure · Action · Science Fiction"],["🎞️ Franchise","Star Wars"]],"w":"Death & Grief","tm":"1893","im":"tt0120915","img":"https://image.tmdb.org/t/p/w342/6wkfovpn7Eq8dYNKaG5PY3q2oq6.jpg","f":[[0],[0],[0],[5,7,6],[5],[0],[1],[3],[0],[],[9]]},{"t":"Starship Troopers","s":"1997 · 129 min","fr":"Starship Troopers","d":[["🎭 Genre","Adventure · Action · Thriller · Science Fiction"],["🎞️ Franchise","Starship Troopers"]],"w":"Graphic Gore · Animal Harm · Fan Service / Sexual Content · Death & Grief","tm":"563","im":"tt0120201","img":"https://image.tmdb.org/t/p/w342/cxCmv23O7p3hyHwqoktHYkZcGsY.jpg","f":[[0],[1],[0],[5,7,16],[3,5],[1],[1],[3],[0],[],[4,0,12,9]]},{"t":"STEINS;GATE","s":"2011 · 1 season · 24 eps · 24 min","d":[["🎭 Genre","Animation · Sci-Fi & Fantasy · Mystery · Comedy"]],"w":"Self-Harm / Suicide · Death & Grief · Graphic Gore · Fan Service / Sexual Content","tm":"42509","im":"tt1910272","img":"https://image.tmdb.org/t/p/w342/96R4bV7dB8ramaWceNKsxvJgCUd.jpg","f":[[2],[2],[0],[5,3,4],[5,4],[2],[2],[0],[2],[0],[2,9,4,12]]},{"t":"Stop Making Sense","s":"1984 · 88 min","d":[["🎭 Genre","Documentary · Music"]],"w":"Flashing Lights","tm":"24128","im":"tt0088178","img":"https://image.tmdb.org/t/p/w342/mRa1g477WrlltUzuxh6t27OXtdX.jpg","f":[[0],[1],[0],[12,14],[2,1],[0],[0],[2],[0],[],[11]]},{"t":"Sunset Boulevard","s":"1950 · 110 min","wl":true,"d":[["🎭 Genre","Drama"]],"w":"Self-Harm / Suicide · Animal Harm · Death & Grief","tm":"599","im":"tt0043014","img":"https://image.tmdb.org/t/p/w342/zt8aQ6ksqK6p1AopC5zVTDS9pKT.jpg","f":[[0],[4],[0],[8,4],[6,5],[1],[2],[2],[0],[],[2,0,9]]},{"t":"Sweeney Todd: The Demon Barber of Fleet Street","s":"2007 · 116 min","d":[["🎭 Genre","Drama · Horror"]],"w":"Graphic Gore · Sexual Violence · Child Harm · Abuse · Death & Grief","tm":"13885","im":"tt0408236","img":"https://image.tmdb.org/t/p/w342/gAW4J1bkRjZKmFsJsIiOBASeoAp.jpg","f":[[0],[1],[0],[12,2,8],[6],[2],[2],[2],[0],[],[4,1,3,5,9]]},{"t":"Sweet Blue Flowers","s":"2009 · 1 season · 11 eps · 22 min","d":[["🎭 Genre","Animation · Drama"]],"w":"None known","tm":"34838","im":"tt1490066","img":"https://image.tmdb.org/t/p/w342/r6HKAGL5MJH0QiaQIqrIc3vHqLD.jpg","f":[[2],[2],[0],[9,8,11],[4,1],[1],[2],[0],[1],[0]]},{"t":"Tenacious D","s":"1997 · 1 season · 6 eps · 30 min","d":[["🎭 Genre","Comedy"]],"w":"Fan Service / Sexual Content","tm":"1171","im":"tt0180241","img":"https://image.tmdb.org/t/p/w342/oqltGTLtKufpyVpnGXFqZpPFjSq.jpg","f":[[1],[0],[0],[0,12,16],[2,3],[0],[0],[0],[1],[],[12]]},{"t":"Tenacious D in the Pick of Destiny","s":"2006 · 93 min","d":[["🎭 Genre","Comedy · Music · Fantasy · Adventure"]],"w":"Fan Service / Sexual Content","tm":"2179","im":"tt0365830","img":"https://image.tmdb.org/t/p/w342/8baHzEIfrBvBy5b9XKe87Skl1tf.jpg","f":[[0],[0],[0],[0,12,16],[2,3],[0],[0],[2],[0],[],[12]]},{"t":"Terminator 2: Judgment Day","s":"1991 · 137 min","fr":"The Terminator","d":[["🎭 Genre","Action · Thriller · Science Fiction"],["🎞️ Franchise","The Terminator"]],"w":"Graphic Gore · Medical Trauma · Abuse · Death & Grief","tm":"280","im":"tt0103064","img":"https://image.tmdb.org/t/p/w342/jFTVD4XoWQTcg7wdyJKa8PEds5q.jpg","f":[[0],[1],[0],[5,7,3],[5],[1],[1],[3],[0],[],[4,6,5,9]]},{"t":"The Act of Killing","s":"2012 · 159 min","d":[["🎭 Genre","Documentary · History"]],"w":"Abuse · Death & Grief · Graphic Gore","tm":"123678","im":"tt2375605","img":"https://image.tmdb.org/t/p/w342/sp5B7Tz5ttsgOLnIlCP5uEhtesI.jpg","f":[[0],[0],[0],[14,15],[6],[2],[2],[3],[0],[],[5,9,4]]},{"t":"The Apothecary Diaries","s":"2023 · 1 season · 60 eps · 23 min","d":[["🎭 Genre","Animation · Mystery · Drama"]],"w":"Abuse · Child Harm · Self-Harm / Suicide · Medical Trauma · Death & Grief · Fan Service / Sexual Content","tm":"220542","im":"tt26743760","img":"https://image.tmdb.org/t/p/w342/sJZcy8QsOPuRPiCfoCWVB3r9Ohg.jpg","f":[[2],[2],[0],[4,8,9],[1,5],[1],[2],[0],[2],[0,1],[5,3,2,6,9,12]]},{"t":"The Big Lebowski","s":"1998 · 117 min","d":[["🎭 Genre","Comedy · Crime"]],"w":"Animal Harm · Fan Service / Sexual Content","tm":"115","im":"tt0118715","img":"https://image.tmdb.org/t/p/w342/3bv6WAp6BSxxYvB5ozKFUYuRA8C.jpg","f":[[0],[0,1],[0],[0,4,16],[2,1],[0],[1],[2],[0],[],[0,12]]},{"t":"The Big Short","s":"2015 · 131 min","wl":true,"d":[["🎭 Genre","Comedy · Drama"]],"w":"Self-Harm / Suicide","tm":"318846","im":"tt1596363","img":"https://image.tmdb.org/t/p/w342/scVEaJEwP8zUix8vgmMoJJ9Nq0w.jpg","f":[[0],[4],[0],[8,0],[2,5],[1],[2],[3],[0],[],[2]]},{"t":"The Book of Life","s":"2014 · 95 min","d":[["🎭 Genre","Animation · Family · Fantasy"]],"w":"Death & Grief · Animal Harm","tm":"228326","im":"tt2262227","img":"https://image.tmdb.org/t/p/w342/aotTZos5KswgCryEzx2rlOjFsm1.jpg","f":[[0],[0],[0],[13,6,9],[0,4],[0],[1],[2],[0],[],[9,0]]},{"t":"The Boxtrolls","s":"2014 · 97 min","d":[["🎭 Genre","Animation · Comedy · Family · Fantasy"]],"w":"Medical Trauma","tm":"170687","im":"tt0787474","img":"https://image.tmdb.org/t/p/w342/npBf0yc5Gt7aAyyVOcYtFyT2IPa.jpg","f":[[0],[0],[0],[13,6,0],[0,2],[0],[1],[2],[0],[],[6]]},{"t":"The Cabin in the Woods","s":"2012 · 95 min","d":[["🎭 Genre","Horror · Mystery"]],"w":"Graphic Gore · Jump Scares · Fan Service / Sexual Content · Death & Grief","tm":"22970","im":"tt1259521","img":"https://image.tmdb.org/t/p/w342/zZZe5wn0udlhMtdlDjN4NB72R6e.jpg","f":[[0],[0],[0],[2,0,5],[2,5],[1],[1],[2],[0],[],[4,10,12,9]]},{"t":"The China Syndrome","s":"1979 · 122 min","d":[["🎭 Genre","Drama · Thriller"]],"w":"Death & Grief","tm":"988","im":"tt0078966","img":"https://image.tmdb.org/t/p/w342/uHwwQIlt4XwpTFhX9ZT1A8xSW7F.jpg","f":[[0],[1],[0],[3,8],[5],[1],[2],[3],[0],[],[9]]},{"t":"The Conjuring (2013)","s":"2013 · 112 min","fr":"The Conjuring","d":[["🎭 Genre","Horror · Thriller"],["🎞️ Franchise","The Conjuring"]],"w":"Jump Scares · Animal Harm · Child Harm · Self-Harm / Suicide · Death & Grief","tm":"138843","im":"tt1457767","img":"https://image.tmdb.org/t/p/w342/wVYREutTvI2tmxr6ujrHT704wGF.jpg","f":[[0],[1],[0],[2,3],[5,6],[2],[1],[2],[0],[],[10,0,3,2,9]]},{"t":"The Conjuring 2","s":"2016 · 134 min","fr":"The Conjuring","d":[["🎭 Genre","Horror"],["🎞️ Franchise","The Conjuring"]],"w":"Jump Scares · Child Harm · Death & Grief","tm":"259693","im":"tt3065204","img":"https://image.tmdb.org/t/p/w342/zEqyD0SBt6HL7W9JQoWwtd5Do1T.jpg","f":[[0],[1],[0],[2,3],[5,6],[1],[1],[3],[0],[],[10,3,9]]},{"t":"The Elephant Man","s":"1980 · 124 min","d":[["🎭 Genre","Drama · History"]],"w":"Ableism · Abuse · Medical Trauma · Self-Harm / Suicide · Death & Grief","tm":"1955","im":"tt0080678","img":"https://image.tmdb.org/t/p/w342/u0wpPYjuSt8DIe1Y3Vapnh8jcKE.jpg","f":[[0],[1],[0],[8],[4,6],[2],[2],[3],[0],[],[7,5,6,2,9]]},{"t":"The Eric Andre Show","s":"2012 · 6 seasons · 60 eps · 11 min","d":[["🎭 Genre","Comedy"]],"w":"Flashing Lights · Fan Service / Sexual Content","tm":"56590","im":"tt2244495","img":"https://image.tmdb.org/t/p/w342/mXmZJy8AtOF5s5SMW3WfAVxYG7V.jpg","f":[[1],[0],[0],[1,0],[3,2],[0],[0],[0],[2],[],[11,12]]},{"t":"The Fly","s":"1986 · 96 min","fr":"The Fly (1986)","d":[["🎭 Genre","Horror · Science Fiction"],["🎞️ Franchise","The Fly (1986)"]],"w":"Graphic Gore · Medical Trauma · Animal Harm · Self-Harm / Suicide · Death & Grief · Fan Service / Sexual Content","tm":"9426","im":"tt0091064","img":"https://image.tmdb.org/t/p/w342/8gZWMhJHRvaXdXsNhERtqNHYpH3.jpg","f":[[0],[1],[0],[2,5,8],[6,4],[2],[2],[2],[0],[],[4,6,0,2,9,12]]},{"t":"The Fog of War","s":"2003 · 107 min","d":[["🎭 Genre","Documentary"]],"w":"Death & Grief","tm":"12698","im":"tt0317910","img":"https://image.tmdb.org/t/p/w342/m1dEnkrdJGBSLeAyJepuGrU9sNI.jpg","f":[[0],[0],[0],[14],[5],[2],[2],[2],[0],[],[9]]},{"t":"The Good, the Bad and the Ugly","s":"1966 · 161 min","d":[["🎭 Genre","Western"]],"w":"Abuse · Death & Grief","tm":"429","im":"tt0060196","img":"https://image.tmdb.org/t/p/w342/bX2xnavhMYjWDoZp1VM6VnU1xwe.jpg","f":[[0],[0],[0],[7],[5],[1],[2],[3],[0],[],[5,9]]},{"t":"The Green Mile","s":"1999 · 189 min","wl":true,"d":[["🎭 Genre","Fantasy · Drama · Crime"]],"w":"Racism · Child Harm · Sexual Violence · Animal Harm · Abuse · Death & Grief","tm":"497","im":"tt0120689","img":"https://image.tmdb.org/t/p/w342/8VG8fDNiy50H4FedGwdSVUPoaJe.jpg","f":[[0],[4],[0],[8,6],[4,6],[2],[2],[3],[0],[],[8,3,1,0,5,9]]},{"t":"The Lawnmower Man","s":"1992 · 142 min","fr":"The Lawnmower Man","d":[["🎭 Genre","Science Fiction, Horror"],["🎞️ Franchise","The Lawnmower Man"]],"w":"Ableism · Animal Harm · Abuse · Medical Trauma · Flashing Lights · Fan Service / Sexual Content · Death & Grief","tm":"10163","im":"tt0104692","img":"https://image.tmdb.org/t/p/w342/1VLqWcel87oYVmN383FgSH0mCTY.jpg","f":[[0],[0],[0],[5,2,16],[5,3],[1],[1],[3],[0],[],[7,0,5,6,11,12,9]]},{"t":"The Life Aquatic","s":"2004 · 119 min","d":[["🎭 Genre","Adventure · Comedy · Drama"]],"w":"Animal Harm · Death & Grief","tm":"421","im":"tt0362270","img":"https://image.tmdb.org/t/p/w342/qZoFLNBC78jzboWeDH6Ha0qavF2.jpg","f":[[0],[0],[0],[0,8,7],[2,4],[1],[1],[2],[0],[],[0,9]]},{"t":"The Lighthouse","s":"2019 · 109 min","d":[["🎭 Genre","Drama · Fantasy · Thriller"]],"w":"Animal Harm · Graphic Gore · Flashing Lights · Fan Service / Sexual Content","tm":"503919","im":"tt7984734","img":"https://image.tmdb.org/t/p/w342/dwXmOYJVM1VIkkSXHY5zYSaLJLC.jpg","f":[[0],[0,1],[0],[2,15,8],[3,6],[2],[2],[2],[0],[],[0,4,11,12]]},{"t":"The Look of Silence","s":"2014 · 100 min","d":[["🎭 Genre","History · Documentary"]],"w":"Abuse · Death & Grief","tm":"267480","im":"tt3521134","img":"https://image.tmdb.org/t/p/w342/7TakQLT8gyzIMG8hX8RLTd5qROQ.jpg","f":[[0],[0],[0],[14],[6,4],[2],[2],[2],[0],[],[5,9]]},{"t":"The Lord of the Rings: The Fellowship of the Ring (Standard Edition)","s":"2002 · 179 min","fr":"The Lord of the Rings","d":[["🎭 Genre","Adventure · Fantasy · Action"],["🎞️ Franchise","The Lord of the Rings"]],"w":"Death & Grief · Jump Scares","tm":"120","im":"tt0120737","img":"https://image.tmdb.org/t/p/w342/6oom5QYQ2yQTMJIbnvbkBL9cHo6.jpg","f":[[0],[1],[0],[6,7],[5,4],[1],[2],[3],[0],[],[9,10]]},{"t":"The Lord of the Rings: The Return of the King (Extended Edition)","s":"2003 · 201 min","fr":"The Lord of the Rings","d":[["🎭 Genre","Adventure · Fantasy · Action"],["🎞️ Franchise","The Lord of the Rings"]],"w":"Death & Grief · Self-Harm / Suicide","tm":"122","im":"tt0167260","img":"https://image.tmdb.org/t/p/w342/rCzpDGLbOoPwLjy3OAm5NUPOTrC.jpg","f":[[0],[1],[0],[6,7],[4,5],[1],[2],[3],[0],[],[9,2]]},{"t":"The Lord of the Rings: The Two Towers (Extended Edition)","s":"2002 · 179 min","fr":"The Lord of the Rings","d":[["🎭 Genre","Adventure · Fantasy · Action"],["🎞️ Franchise","The Lord of the Rings"]],"w":"Death & Grief","tm":"121","im":"tt0167261","img":"https://image.tmdb.org/t/p/w342/5VTN0pR8gcqV3EPUHHfMGnJYN9L.jpg","f":[[0],[1],[0],[6,7],[5,4],[1],[2],[3],[0],[],[9]]},{"t":"The Lost Boys","s":"1987 · 97 min","fr":"Lost Boys","d":[["🎭 Genre","Horror · Comedy · Thriller"],["🎞️ Franchise","Lost Boys"]],"w":"Graphic Gore · Jump Scares · Death & Grief","tm":"1547","im":"tt0093437","img":"https://image.tmdb.org/t/p/w342/nH1lvyQvfbL5GKScTtT6zkIvDEn.jpg","f":[[0],[0],[0],[2,0,16],[2,5],[1],[1],[2],[0],[],[4,10,9]]},{"t":"The Man Who Fell to Earth","s":"1976 · 139 min","d":[["🎭 Genre","Science Fiction · Drama · Fantasy"]],"w":"Fan Service / Sexual Content · Medical Trauma · Self-Harm / Suicide","tm":"991","im":"tt0074851","img":"https://image.tmdb.org/t/p/w342/gwmPVphE5DMFFGXGMhfEFyxOOYj.jpg","f":[[0],[0],[0],[5,8,15],[6,4],[2],[2],[3],[0],[],[12,6,2]]},{"t":"The Matrix","s":"1999 · 136 min","fr":"The Matrix","wl":true,"d":[["🎭 Genre","Action · Science Fiction"],["🎞️ Franchise","The Matrix"]],"w":"Medical Trauma · Flashing Lights · Death & Grief","tm":"603","im":"tt0133093","img":"https://image.tmdb.org/t/p/w342/dXNAPwY7VrqMAo51EKhhCJfaGb5.jpg","f":[[0],[4],[0],[5,7],[5],[1],[2],[3],[0],[],[6,11,9]]},{"t":"The Melancholy of Haruhi Suzumiya","s":"2006 · 1 season · 28 eps · 23 min","d":[["🎭 Genre","Comedy · Animation · Sci-Fi & Fantasy"]],"w":"Fan Service / Sexual Content","tm":"42511","im":"tt0816407","img":"https://image.tmdb.org/t/p/w342/bimn3hOUjibgQD6RZn8rv1jiEL6.jpg","f":[[2],[2],[0],[11,5,0],[2,3],[0],[1],[0],[2],[0,1],[12]]},{"t":"The Mummy","s":"1999 · 124 min","fr":"The Mummy","d":[["🎭 Genre","Adventure · Action · Fantasy"],["🎞️ Franchise","The Mummy"]],"w":"Jump Scares · Graphic Gore · Death & Grief","tm":"564","im":"tt0120616","img":"https://image.tmdb.org/t/p/w342/yhIsVvcUm7QxzLfT6HW2wLf5ajY.jpg","f":[[0],[0],[0],[7,6,0],[2,5],[0],[1],[3],[0],[],[10,4,9]]},{"t":"The Naked Gun","s":"1988 · 86 min","fr":"The Naked Gun","d":[["🎭 Genre","Comedy · Crime"],["🎞️ Franchise","The Naked Gun"]],"w":"None known","tm":"37136","im":"tt0095705","img":"https://image.tmdb.org/t/p/w342/zT0mhZqZQJE1gSY5Eg9qcGP4NYo.jpg","f":[[0],[0],[0],[0,1,16],[2,3],[0],[0],[2],[0]]},{"t":"The Name of the Rose","s":"1986 · 130 min","wl":true,"d":[["🎭 Genre","Drama · Thriller · Mystery"]],"w":"Self-Harm / Suicide · Graphic Gore · Ableism · Fan Service / Sexual Content · Death & Grief","tm":"192","im":"tt0091605","img":"https://image.tmdb.org/t/p/w342/fY8MAv403bTIfFPP4ePdHGHUKrp.jpg","f":[[0],[4],[0],[4,8,3],[5,6],[2],[2],[3],[0],[],[2,4,7,12,9]]},{"t":"The Nightmare Before Christmas","s":"1993 · 76 min","d":[["🎭 Genre","Fantasy · Animation · Family"]],"w":"None known","tm":"9479","im":"tt0107688","img":"https://image.tmdb.org/t/p/w342/oQffRNjK8e19rF7xVYEN8ew0j7b.jpg","f":[[0],[0],[0],[13,12,6],[0,2],[0],[0],[2],[0]]},{"t":"The Northman","s":"2022 · 137 min","d":[["🎭 Genre","Action · Adventure · Fantasy"]],"w":"Graphic Gore · Sexual Violence · Child Harm · Animal Harm · Death & Grief","tm":"639933","im":"tt11138512","img":"https://image.tmdb.org/t/p/w342/aSSJMnHknzKjlZ6zybwD7eyJ4Po.jpg","f":[[0],[0],[0],[7,6,8],[6,5],[2],[2],[3],[0],[],[4,1,3,0,9]]},{"t":"The Panama Deception","s":"1992 · 91 min","d":[["🎭 Genre","Documentary · History · War"]],"w":"Graphic Gore · Death & Grief","tm":"41773","im":"tt0105089","img":"https://image.tmdb.org/t/p/w342/6ZN3WG2X2Flv4iyx0y9Jva7m7O3.jpg","f":[[0],[0],[0],[14],[5,6],[2],[2],[2],[0],[],[4,9]]},{"t":"The Pervert's Guide to Ideology","s":"2012 · 131 min","fr":"The Pervert's Guide","d":[["🎭 Genre","Documentary"],["🎞️ Franchise","The Pervert's Guide"]],"w":"Not sure yet","u":true,"tm":"128190","im":"tt2152198","img":"https://image.tmdb.org/t/p/w342/tGmLQzLuok7qB0xVLv7s6rvUdl3.jpg","f":[[0],[0],[0],[14,15],[2,3],[1],[2],[3],[0]]},{"t":"The Phantom of the Opera","s":"2004 · 141 min","d":[["🎭 Genre","Thriller · Drama · Romance"]],"w":"Abuse · Death & Grief","tm":"9833","im":"tt0293508","img":"https://image.tmdb.org/t/p/w342/aTsp2VTaCBiGs8w05OTXfD97FRZ.jpg","f":[[0],[0],[0],[12,9,8],[4,6],[1],[1],[3],[0],[],[5,9]]},{"t":"The Rehearsal","s":"2022 · 2 seasons · 12 eps · 59 min","d":[["🎭 Genre","Comedy · Documentary"]],"w":"Child Harm","tm":"204284","im":"tt10802170","img":"https://image.tmdb.org/t/p/w342/mIevNYxovnH4sR22qkUmAgS5vdv.jpg","f":[[1],[0],[0],[0,14,15],[3,4],[1],[2],[1],[1],[],[3]]},{"t":"The Rocky Horror Picture Show","s":"1975 · 100 min","fr":"The Rocky Horror Picture Show","d":[["🎭 Genre","Comedy · Science Fiction · Horror"],["🎞️ Franchise","The Rocky Horror Picture Show"]],"w":"Fan Service / Sexual Content · Graphic Gore · Death & Grief","tm":"36685","im":"tt0073629","img":"https://image.tmdb.org/t/p/w342/3pyE6ZqDbuJi7zrNzzQzcKTWdmN.jpg","f":[[0],[0,1],[0],[12,0,16],[2,3],[0],[0],[2],[0],[],[12,4,9]]},{"t":"The Shape of Water","s":"2017 · 123 min","wl":true,"d":[["🎭 Genre","Drama · Fantasy · Romance"]],"w":"Graphic Gore · Animal Harm · Sexual Violence · Racism · Fan Service / Sexual Content · Death & Grief","tm":"399055","im":"tt5580390","img":"https://image.tmdb.org/t/p/w342/9zfwPffUXpBrEP26yp0q1ckXDcj.jpg","f":[[0],[4],[0],[6,9,8],[4,5],[1],[2],[3],[0],[],[4,0,1,8,12,9]]},{"t":"The Shawshank Redemption","s":"1994 · 142 min","wl":true,"d":[["🎭 Genre","Drama · Crime"]],"w":"Sexual Violence · Self-Harm / Suicide · Abuse · Graphic Gore · Death & Grief","tm":"278","im":"tt0111161","img":"https://image.tmdb.org/t/p/w342/9cqNxx0GxF0bflZmeSMuL5tnGzr.jpg","f":[[0],[4],[0],[8],[4,6],[2],[2],[3],[0],[],[1,2,5,4,9]]},{"t":"The Shining","s":"1980 · 144 min","fr":"The Shining","d":[["🎭 Genre","Horror · Thriller"],["🎞️ Franchise","The Shining"]],"w":"Abuse · Child Harm · Graphic Gore · Racism · Jump Scares · Fan Service / Sexual Content · Death & Grief","tm":"694","im":"tt0081505","img":"https://image.tmdb.org/t/p/w342/uAR0AWqhQL1hQa69UDEbb2rE5Wx.jpg","f":[[0],[0],[0],[2,15],[5,6],[2],[2],[3],[0],[],[5,3,4,8,10,12,9]]},{"t":"The Silence of the Lambs","s":"1991 · 119 min","fr":"The Hannibal Lecter","wl":true,"d":[["🎭 Genre","Crime · Thriller · Drama"],["🎞️ Franchise","The Hannibal Lecter"]],"w":"Graphic Gore · Abuse · Self-Harm / Suicide · Death & Grief","tm":"274","im":"tt0102926","img":"https://image.tmdb.org/t/p/w342/uS9m8OBk1A8eM9I042bx8XXpqAq.jpg","f":[[0],[4],[0],[3,4,2],[5,6],[2],[2],[2],[0],[],[4,5,2,9]]},{"t":"The Simpson's Movie","s":"2007 · 87 min","fr":"The Simpsons Movie","d":[["🎭 Genre","Animation · Comedy · Family"],["🎞️ Franchise","The Simpsons Movie"]],"w":"None known","tm":"35","im":"tt0462538","img":"https://image.tmdb.org/t/p/w342/gzb6P78zeFTnv9eoFYnaJ2YrZ5q.jpg","f":[[0],[0],[0],[13,0],[2],[0],[0],[2],[0]]},{"t":"The SpongeBob SquarePants Movie","s":"2004 · 87 min","fr":"SpongeBob","d":[["🎭 Genre","Adventure · Animation · Comedy · Family · Fantasy"],["🎞️ Franchise","SpongeBob"]],"w":"None known","tm":"11836","im":"tt0345950","img":"https://image.tmdb.org/t/p/w342/1rvzKV1d18EbDVaEd4VDzK3cgnY.jpg","f":[[0],[0],[0],[13,0,1],[2,0],[0],[0],[2],[0]]},{"t":"The Super Mario Bros. Movie","s":"2023 · 93 min","fr":"The Super Mario","d":[["🎭 Genre","Family · Comedy · Adventure · Fantasy · Animation"],["🎞️ Franchise","The Super Mario"]],"w":"Flashing Lights","tm":"502356","im":"tt6718170","img":"https://image.tmdb.org/t/p/w342/qNBAXBIQlnOThrVvA6mA2B5ggV6.jpg","f":[[0],[0],[0],[13,7,0],[2,0],[0],[0],[2],[0],[],[11]]},{"t":"The Texas Chain Saw Massacre","s":"1974 · 83 min","fr":"Texas Chainsaw Massacre","d":[["🎭 Genre","Horror"],["🎞️ Franchise","Texas Chainsaw Massacre"]],"w":"Graphic Gore · Abuse · Ableism · Animal Harm · Jump Scares · Death & Grief","tm":"30497","im":"tt0072271","img":"https://image.tmdb.org/t/p/w342/mpgkRPH1GNkMCgdPk2OMyHzAks7.jpg","f":[[0],[1],[0],[2,16],[6,5],[2],[2],[2],[0],[],[4,5,7,0,10,9]]},{"t":"The Thin Blue Line","s":"1988 · 103 min","d":[["🎭 Genre","Crime · Documentary"]],"w":"Death & Grief","tm":"14285","im":"tt0096257","img":"https://image.tmdb.org/t/p/w342/4w4BJk3l8y9gYwPPLRs6uPHOmGL.jpg","f":[[0],[0],[0],[14,4],[5],[1],[2],[2],[0],[],[9]]},{"t":"The Thing","s":"1982 · 109 min","fr":"The Thing","d":[["🎭 Genre","Horror · Mystery · Science Fiction"],["🎞️ Franchise","The Thing"]],"w":"Graphic Gore · Animal Harm · Jump Scares · Self-Harm / Suicide · Death & Grief","tm":"1091","im":"tt0084787","img":"https://image.tmdb.org/t/p/w342/tzGY49kseSE9QAKk47uuDGwnSCu.jpg","f":[[0],[0],[0],[2,5,4],[5,6],[2],[2],[2],[0],[],[4,0,10,2,9]]},{"t":"The Truman Show","s":"1998 · 103 min","wl":true,"d":[["🎭 Genre","Comedy · Drama"]],"w":"Abuse · Death & Grief","tm":"37165","im":"tt0120382","img":"https://image.tmdb.org/t/p/w342/vuza0WqY239yBXOadKlGwJsZJFE.jpg","f":[[0],[4],[0],[8,5,0],[4,5],[1],[1],[2],[0],[],[5,9]]},{"t":"The VVitch","s":"2016 · 92 min","d":[["🎭 Genre","Horror · Fantasy · Mystery"]],"w":"Animal Harm · Child Harm · Death & Grief","tm":"310131","im":"tt4263482","img":"https://image.tmdb.org/t/p/w342/zap5hpFCWSvdWSuPGAQyjUv2wAC.jpg","f":[[0],[0],[0],[2,8],[5,6],[2],[2],[2],[0],[],[0,3,9]]},{"t":"The X-Files","s":"1993 · 11 seasons · 218 eps · 44 min","d":[["🎭 Genre","Mystery · Sci-Fi & Fantasy · Crime"]],"w":"Medical Trauma · Graphic Gore · Jump Scares · Death & Grief","tm":"4087","im":"tt0106179","img":"https://image.tmdb.org/t/p/w342/rcBx0p8h51LHceyhquYMxbspJQu.jpg","f":[[1],[0],[0],[5,4,2],[5,6],[1],[1],[1],[3],[],[6,4,10,9]]},{"t":"There Will Be Blood","s":"2007 · 158 min","wl":true,"d":[["🎭 Genre","Drama"]],"w":"Abuse · Child Harm · Ableism · Graphic Gore · Death & Grief","tm":"7345","im":"tt0469494","img":"https://image.tmdb.org/t/p/w342/fa0RDkAlCec0STeMNAhPaF89q6U.jpg","f":[[0],[4],[0],[8],[6,5],[2],[2],[3],[0],[],[5,3,7,4,9]]},{"t":"They Live","s":"1988 · 93 min","d":[["🎭 Genre","Science Fiction · Action · Thriller"]],"w":"Death & Grief","tm":"8337","im":"tt0096256","img":"https://image.tmdb.org/t/p/w342/ngnybFTuopfbfmmEeX9jjBQQmF6.jpg","f":[[0],[0],[0],[5,7,16],[5,2],[1],[1],[2],[0],[],[9]]},{"t":"This is Spinal Tap","s":"1984 · 82 min","fr":"This Is Spinal Tap","d":[["🎭 Genre","Comedy · Music"],["🎞️ Franchise","This Is Spinal Tap"]],"w":"None known","tm":"11031","im":"tt0088258","img":"https://image.tmdb.org/t/p/w342/b3lllDltoBws5uKZzBYVSjpjjJx.jpg","f":[[0],[0],[0],[0,12,16],[2,1],[0],[0],[2],[0]]},{"t":"Tim & Eric Awesome Show, Great Job!","s":"2007 · 5 seasons · 50 eps · 13 min","d":[["🎭 Genre","Comedy"]],"w":"Flashing Lights","tm":"1229","im":"tt0912343","img":"https://image.tmdb.org/t/p/w342/1dzPN5M6BbT44CTMaXqqkIdhOWK.jpg","f":[[1],[0],[0],[1],[2,3],[0],[0],[0],[2],[],[11]]},{"t":"Tim & Eric's Bedtime Stories","s":"2014 · 2 seasons · 15 eps · 11 min","d":[["🎭 Genre","Comedy"]],"w":"Graphic Gore · Abuse","tm":"72874","im":"tt3292726","img":"https://image.tmdb.org/t/p/w342/4nzEg4hZuamfOvtoOObrO8h3LCp.jpg","f":[[1],[0],[0],[1,2],[3,6],[1],[1],[0],[2],[],[4,5]]},{"t":"Tim & Eric's Billion Dollar Movie","s":"2012 · 94 min","d":[["🎭 Genre","Comedy"]],"w":"Graphic Gore · Flashing Lights","tm":"79940","im":"tt1855401","img":"https://image.tmdb.org/t/p/w342/bcipzEhr7xh9bfvqLq3iqJjnFdk.jpg","f":[[0],[0],[0],[1,16],[2,3],[1],[0],[2],[0],[],[4,11]]},{"t":"Tom Goes to the Mayor","s":"2004 · 2 seasons · 30 eps · 11 min","d":[["🎭 Genre","Animation · Comedy"]],"w":"Animal Harm","tm":"2718","im":"tt0425720","img":"https://image.tmdb.org/t/p/w342/jECzaCRzJdR24jfKs5Bcn346Do5.jpg","f":[[1],[0],[0],[1,0],[2,3],[0],[0],[0],[2],[],[0]]},{"t":"Total Recall","s":"1990 · 113 min","d":[["🎭 Genre","Action · Adventure · Science Fiction"]],"w":"Graphic Gore · Medical Trauma · Fan Service / Sexual Content · Death & Grief","tm":"861","im":"tt0100802","img":"https://image.tmdb.org/t/p/w342/wVbeL6fkbTKSmNfalj4VoAUUqJv.jpg","f":[[0],[1],[0],[5,7,16],[5,3],[1],[1],[2],[0],[],[4,6,12,9]]},{"t":"Train to Busan","s":"2016 · 118 min","fr":"Train to Busan","wl":true,"d":[["🎭 Genre","Action · Horror · Thriller · Adventure"],["🎞️ Franchise","Train to Busan"]],"w":"Graphic Gore · Child Harm · Self-Harm / Suicide · Jump Scares · Death & Grief","tm":"396535","im":"tt5700672","img":"https://image.tmdb.org/t/p/w342/vNVFt6dtcqnI7hqa6LFBUibuFiw.jpg","f":[[0],[4],[0],[2,7,3],[5,4],[2],[2],[2],[0],[],[4,3,2,10,9]]},{"t":"Tremors","s":"1990 · 96 min","fr":"Tremors","wl":true,"d":[["🎭 Genre","Comedy · Horror · Science Fiction"],["🎞️ Franchise","Tremors"]],"w":"Graphic Gore · Jump Scares · Animal Harm · Death & Grief","tm":"9362","im":"tt0100814","img":"https://image.tmdb.org/t/p/w342/cA4ggkZ3r1d5r9hOAUWC8x5ul2i.jpg","f":[[0],[4],[0],[2,0,5],[2,5],[0],[1],[2],[0],[],[4,10,0,9]]},{"t":"Tropic Thunder","s":"2008 · 107 min","d":[["🎭 Genre","Comedy · War · Action · Adventure"]],"w":"Graphic Gore · Ableism · Racism · Animal Harm","tm":"7446","im":"tt0942385","img":"https://image.tmdb.org/t/p/w342/zAurB9mNxfYRoVrVjAJJwGV3sPg.jpg","f":[[0],[0],[0],[0,7],[2,3],[1],[1],[2],[0],[],[4,7,8,0]]},{"t":"True Grit","s":"2010 · 110 min","d":[["🎭 Genre","Drama · Adventure · Western"]],"w":"Graphic Gore · Animal Harm · Child Harm · Death & Grief","tm":"44264","im":"tt1403865","img":"https://image.tmdb.org/t/p/w342/tCrB8pcjadZjsDk7rleGJaIv78k.jpg","f":[[0],[0],[0],[7,8],[5],[1],[2],[2],[0],[],[4,0,3,9]]},{"t":"Turning Red","s":"2022 · 100 min","d":[["🎭 Genre","Animation · Family · Comedy · Fantasy"]],"w":"None known","tm":"508947","im":"tt8097030","img":"https://image.tmdb.org/t/p/w342/qsdjk9oAKSQMWs0Vt5Pyfh6O4GZ.jpg","f":[[0],[0],[0],[13,0,11],[0,2],[0],[0],[2],[0]]},{"t":"Twin Peaks","s":"1990 · 3 seasons · 48 eps · 58 min","d":[["🎭 Genre","Drama · Mystery"]],"w":"Sexual Violence · Abuse · Child Harm · Self-Harm / Suicide · Death & Grief · Jump Scares · Flashing Lights","tm":"1920","im":"tt0098936","img":"https://image.tmdb.org/t/p/w342/lA9CNSdo50iQPZ8A2fyVpMvJZAf.jpg","f":[[1],[0],[0],[4,8,15],[6,3],[2],[2],[1],[2],[],[1,5,3,2,9,10,11]]},{"t":"Twist of Faith","s":"2005 · 87 min","d":[["🎭 Genre","Documentary"]],"w":"Child Harm · Sexual Violence · Abuse · Self-Harm / Suicide","tm":"34581","im":"tt0436857","img":"https://image.tmdb.org/t/p/w342/2qIb9EMcyLIuto3mrX0eSCbbWsu.jpg","f":[[0],[1],[0],[14],[6,4],[2],[2],[2],[0],[],[3,1,5,2]]},{"t":"UHF","s":"1989 · 97 min","d":[["🎭 Genre","Comedy"]],"w":"None known","tm":"11959","im":"tt0098546","img":"https://image.tmdb.org/t/p/w342/wxx5YQLKVH1WMSRXQAUnC76r4iY.jpg","f":[[0],[1],[0],[0,1,16],[2,0],[0],[0],[2],[0]]},{"t":"Umamusume: Pretty Derby","s":"2018 · 3 seasons · 39 eps · 24 min","d":[["🎭 Genre","Animation · Comedy · Drama"]],"w":"None known","tm":"77694","im":"tt8253268","img":"https://image.tmdb.org/t/p/w342/7rbu8mreVbc6u6VL6nH0JhuICb0.jpg","f":[[2],[2],[0],[12,11,0],[0,2],[0],[2],[0],[2],[0]]},{"t":"Uncut Gems","s":"2019 · 136 min","wl":true,"d":[["🎭 Genre","Drama · Thriller · Crime"]],"w":"Abuse · Death & Grief","tm":"473033","im":"tt5727208","img":"https://image.tmdb.org/t/p/w342/6XN1vxHc7kUSqNWtaQKN45J5x2v.jpg","f":[[0],[4],[0],[3,4,8],[5],[2],[2],[3],[0],[],[5,9]]},{"t":"Up in Smoke","s":"1978 · 86 min","fr":"Cheech & Chong","d":[["🎭 Genre","Adventure · Comedy"],["🎞️ Franchise","Cheech & Chong"]],"w":"None known","tm":"11455","im":"tt0078446","img":"https://image.tmdb.org/t/p/w342/iT3xkm4m3aZ6Tsh8dOF1eP8zt8f.jpg","f":[[0],[1],[0],[0,16],[2,1],[0],[0],[2],[0]]},{"t":"Us","s":"2019 · 116 min","d":[["🎭 Genre","Horror · Thriller"]],"w":"Graphic Gore · Child Harm · Jump Scares · Death & Grief","tm":"458723","im":"tt6857112","img":"https://image.tmdb.org/t/p/w342/ux2dU1jQ2ACIMShzB3yP93Udpzc.jpg","f":[[0],[0,1],[0],[2,3],[5,6],[2],[2],[2],[0],[],[4,3,10,9]]},{"t":"Videodrome","s":"1983 · 88 min","d":[["🎭 Genre","Horror · Science Fiction · Mystery"]],"w":"Graphic Gore · Self-Harm / Suicide · Sexual Violence · Medical Trauma · Flashing Lights · Fan Service / Sexual Content · Death & Grief","tm":"837","im":"tt0086541","img":"https://image.tmdb.org/t/p/w342/qqqkiZSU9EBGZ1KiDmfn07S7qvv.jpg","f":[[0],[1],[0],[2,5,15],[6],[2],[2],[2],[0],[],[4,2,1,6,11,12,9]]},{"t":"Waiting for Guffman","s":"1997 · 84 min","d":[["🎭 Genre","Comedy · Music"]],"w":"None known","tm":"16448","im":"tt0118111","img":"https://image.tmdb.org/t/p/w342/zuArI6EBpV6mExrvfnyidoOtzdf.jpg","f":[[0],[0],[0],[0,12],[2,0],[0],[0],[2],[0]]},{"t":"Weird: The Al Yankovic Story","s":"2022 · 108 min","wl":true,"d":[["🎭 Genre","Music · Comedy"]],"w":"Death & Grief","tm":"928344","im":"tt17076046","img":"https://image.tmdb.org/t/p/w342/qcj2z13G0KjaIgc01ifiUKu7W07.jpg","f":[[0],[4],[0],[0,1,12],[2,3],[0],[0],[2],[0],[],[9]]},{"t":"Wes Craven's New Nightmare","s":"1994 · 112 min","fr":"A Nightmare on Elm Street","d":[["🎭 Genre","Horror · Mystery · Fantasy"],["🎞️ Franchise","A Nightmare on Elm Street"]],"w":"Child Harm · Graphic Gore · Jump Scares · Medical Trauma · Death & Grief","tm":"11596","im":"tt0111686","img":"https://image.tmdb.org/t/p/w342/q5BWxfL1x34nyYSvA3Qo5odleGW.jpg","f":[[0],[1],[0],[2,6],[5,6],[2],[1],[2],[0],[],[3,4,10,6,9]]},{"t":"West Side Story","s":"2021 · 156 min","wl":true,"d":[["🎭 Genre","Drama · Romance · Crime"]],"w":"Racism · Sexual Violence · Death & Grief","tm":"511809","im":"tt3581652","img":"https://image.tmdb.org/t/p/w342/yfz3IUoYYSY32tkb97HlUBGFsnh.jpg","f":[[0],[4],[0],[12,9,8],[4,5],[2],[1],[3],[0],[],[8,1,9]]},{"t":"What We Do in the Shadows","s":"2015 · 86 min","d":[["🎭 Genre","Comedy · Horror"]],"w":"Graphic Gore · Death & Grief","tm":"246741","im":"tt3416742","img":"https://image.tmdb.org/t/p/w342/a2rD3i3DBMeYbA34rBv6z3B9S3a.jpg","f":[[0],[1],[0],[0,2,16],[2,0],[0],[0],[2],[0],[],[4,9]]},{"t":"What We Do in the Shadows","s":"2019 · 6 seasons · 61 eps · 33 min","d":[["🎭 Genre","Comedy · Sci-Fi & Fantasy"]],"w":"Graphic Gore · Fan Service / Sexual Content · Death & Grief","tm":"83631","im":"tt7908628","img":"https://image.tmdb.org/t/p/w342/wa3ZQE9kLnqwN3vQ0NNjg1NPsCa.jpg","f":[[1],[0],[0],[0,2],[2,0],[0],[0],[1],[2],[],[4,12,9]]},{"t":"Wheel of Time","s":"2003 · 83 min","d":[["🎭 Genre","Documentary"]],"w":"None known","tm":"51311","im":"tt0331080","img":"https://image.tmdb.org/t/p/w342/d26W3zIQXucyHU6s98DVyOVlqV1.jpg","f":[[0],[0],[0],[14],[1],[1],[2],[2],[0]]},{"t":"Who Framed Roger Rabbit","s":"1988 · 104 min","wl":true,"d":[["🎭 Genre","Fantasy · Animation · Comedy · Crime"]],"w":"Fan Service / Sexual Content · Death & Grief","tm":"856","im":"tt0096438","img":"https://image.tmdb.org/t/p/w342/lYfRc57Kx9VgLZ48iulu0HKnM15.jpg","f":[[0],[4],[0],[0,4,13],[2,5],[0],[1],[2],[0],[],[12,9]]},{"t":"With You and the Rain","s":"2025 · 1 season · 12 eps · 23 min","d":[["🎭 Genre","Animation · Comedy · Sci-Fi & Fantasy"]],"w":"None known","tm":"262254","im":"tt36143285","img":"https://image.tmdb.org/t/p/w342/unxtv8nwBEMPWHTYlxl7z3k6yNc.jpg","f":[[2],[2],[0],[10],[0,1],[0],[0],[0],[1],[0,1]]},{"t":"X (2022)","s":"2022 · 106 min","fr":"X","d":[["🎭 Genre","Horror"],["🎞️ Franchise","X"]],"w":"Graphic Gore · Jump Scares · Fan Service / Sexual Content · Animal Harm · Death & Grief","tm":"760104","im":"tt13560574","img":"https://image.tmdb.org/t/p/w342/lopZSVtXzhFY603E9OqF7O1YKsh.jpg","f":[[0],[0],[0],[2,3],[5,6],[2],[1],[2],[0],[],[4,10,12,0,9]]},{"t":"Yakuza Fiance: Raise wa Tanin ga Ii","s":"2024 · 1 season · 12 eps · 24 min","d":[["🎭 Genre","Animation · Crime · Comedy · Drama"]],"w":"Abuse · Graphic Gore · Fan Service / Sexual Content · Self-Harm / Suicide","tm":"259787","im":"tt32792739","img":"https://image.tmdb.org/t/p/w342/nAlMjm8CIPCiKGP2iCiKbXqEokI.jpg","f":[[2],[2],[0],[9,4,8],[5,3],[2],[1],[0],[1],[0,1],[5,4,12,2]]},{"t":"Yi Yi","s":"2000 · 174 min","wl":true,"d":[["🎭 Genre","Drama"]],"w":"Medical Trauma · Death & Grief · Self-Harm / Suicide","tm":"25538","im":"tt0244316","img":"https://image.tmdb.org/t/p/w342/mR8dSQZI8X6Z1NClJhFrtJp636z.jpg","f":[[0],[4],[0],[8,10],[4,1],[1],[2],[3],[0],[],[6,9,2]]},{"t":"Young Frankenstein","s":"1974 · 106 min","wl":true,"d":[["🎭 Genre","Comedy"]],"w":"Medical Trauma","tm":"3034","im":"tt0072431","img":"https://image.tmdb.org/t/p/w342/3BvvVKPg9yucChlSvQtJxAbLmj9.jpg","f":[[0],[4],[0],[0,1,16],[2,0],[0],[0],[2],[0],[],[6]]},{"t":"YuruYuri","s":"2011 · 3 seasons · 36 eps · 24 min","d":[["🎭 Genre","Animation · Comedy"]],"w":"Fan Service / Sexual Content","tm":"52891","im":"tt2785038","img":"https://image.tmdb.org/t/p/w342/syLTfsI9B1JzvKz27btK0xK97Y8.jpg","f":[[2],[2],[0],[0,10,11],[0,2],[0],[2],[0],[2],[0],[12]]},{"t":"Zardoz","s":"1974 · 102 min","d":[["🎭 Genre","Science Fiction, Fantasy"]],"w":"Sexual Violence · Fan Service / Sexual Content · Self-Harm / Suicide · Death & Grief","tm":"4923","im":"tt0070948","img":"https://image.tmdb.org/t/p/w342/6qvQhJhvM7wWPB2LjVpivSNraIv.jpg","f":[[0],[0,1],[2],[5,15,16],[3],[2],[2],[2],[0],[],[1,12,2,9]]},{"t":"ZOMBIE LAND SAGA","s":"2018 · 2 seasons · 24 eps · 23 min","d":[["🎭 Genre","Animation · Comedy · Sci-Fi & Fantasy"]],"w":"Death & Grief · Flashing Lights","tm":"82822","im":"tt9054354","img":"https://image.tmdb.org/t/p/w342/gf59Jgeo0VikKZdXQqeyimaJ6nl.jpg","f":[[2],[2],[0],[12,0,6],[2,4],[1],[1],[0],[2],[0,1],[9,11]]}],"updated":"Dec 10, 2026"};
+(function () {
+  "use strict";
+  const C = CONFIG, PAGE = 12;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const fold = (s) => String(s).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]+/g, " ");
+  const enc = encodeURIComponent;
+  const facetByKey = {};
+  C.facets.forEach((f) => { facetByKey[f.key] = f; });
+  C.items.forEach((it, i) => {
+    if (Array.isArray(it.f)) {
+      const m = {};
+      it.f.forEach((v, j) => { if (v && v.length) m[C.facets[j].key] = v; });
+      it.f = m;
+    }
+    it._i = i; it._r = Math.random(); it._q = fold(it.t + " " + (it.s || "") + " " + (it.fr || ""));
+  });
+
+  // ---------- light / dark ----------
+  const root = document.documentElement, MODE_KEY = "peachie-menu-mode";
+  let mode = null;
+  try { mode = window.localStorage.getItem(MODE_KEY); } catch (e) { mode = null; }
+  if (mode !== "light" && mode !== "dark") {
+    mode = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  function applyMode() {
+    root.dataset.mode = mode;
+    $("modeBtn").textContent = mode === "dark" ? "☀️" : "🌙";
+    $("modeBtn").setAttribute("aria-label", mode === "dark" ? "Switch to light mode" : "Switch to dark mode");
+  }
+  $("modeBtn").addEventListener("click", () => {
+    mode = mode === "dark" ? "light" : "dark";
+    try { window.localStorage.setItem(MODE_KEY, mode); } catch (e) { /* sandboxed embed: no memory, that's okay */ }
+    applyMode();
+  });
+  applyMode();
+
+  // ---------- art + links ----------
+  // Ordered image sources, tried in turn before the pastel placeholder. Plain image loads (no crossorigin).
+  function artSources(it) {
+    const out = [];
+    if (it.img) out.push({ url: it.img, cors: false });
+    if (C.kind === "games") {
+      if (it.a) {
+        out.push({ url: "https://cdn.cloudflare.steamstatic.com/steam/apps/" + it.a + "/header.jpg", cors: false });
+        out.push({ url: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/" + it.a + "/header.jpg", cors: false });
+      }
+    } else if (C.kind === "books") {
+      if (it.g) out.push({ url: "https://books.google.com/books/content?id=" + enc(it.g) + "&printsec=frontcover&img=1&zoom=1", cors: false });
+      if (it.n) out.push({ url: "https://covers.openlibrary.org/b/isbn/" + enc(it.n) + "-M.jpg?default=false", cors: false });
+    }
+    return out;
+  }
+  function linksFor(it) {
+    const out = [];
+    const clean = it.t.replace(/[™®©]/g, "").trim();
+    if (C.kind === "games") {
+      if (it.a) out.push(["🟦 Steam", "https://store.steampowered.com/app/" + it.a + "/"]);
+      out.push(["📒 Backloggd", "https://www.backloggd.com/search/games/" + enc(clean)]);
+      out.push(["⏱️ HLTB", "https://howlongtobeat.com/?q=" + enc(clean)]);
+    } else if (C.kind === "watch") {
+      const fmt = vals(it, "Format")[0] || "";
+      if (fmt === "🎬 Movie") {
+        if (it.tm) out.push(["🎞️ Letterboxd", "https://letterboxd.com/tmdb/" + enc(it.tm) + "/"]);
+        if (it.im) out.push(["⭐ IMDb", "https://www.imdb.com/title/" + enc(it.im) + "/"]);
+        out.push(["📡 JustWatch", "https://www.justwatch.com/us/search?q=" + enc(clean)]);
+      } else if (fmt === "📺 Series") {
+        if (it.im) out.push(["⭐ IMDb", "https://www.imdb.com/title/" + enc(it.im) + "/"]);
+        out.push(["📡 JustWatch", "https://www.justwatch.com/us/search?q=" + enc(clean)]);
+      } else if (fmt === "🌸 Anime") {
+        if (it.ml) out.push(["🌸 MyAnimeList", "https://myanimelist.net/anime/" + enc(it.ml)]);
+        else out.push(["🌸 MyAnimeList", "https://myanimelist.net/anime.php?q=" + enc(clean) + "&cat=anime"]);
+        out.push(["📡 JustWatch", "https://www.justwatch.com/us/search?q=" + enc(clean)]);
+      }
+    } else {
+      const who = clean + " " + (it.au || "");
+      if (it.r) out.push(["📗 Goodreads", "https://www.goodreads.com/book/show/" + enc(it.r)]);
+      else out.push(["📗 Goodreads", "https://www.goodreads.com/search?q=" + enc(it.n || who)]);
+      out.push(["📊 StoryGraph", "https://app.thestorygraph.com/browse?search_term=" + enc(it.n || who)]);
+    }
+    if (it.l) out.push(["🔗 Link", it.l]);
+    return out;
+  }
+  function phHTML(it) {
+    const short = it.t.length > 46 ? it.t.slice(0, 44) + "…" : it.t;
+    return '<div class="ph">' + esc(short) + "</div>";
+  }
+  function artHTML(it) {
+    const src = artSources(it)[0];
+    const cls = C.kind === "games" ? "banner" : "cover";
+    if (!src) return '<div class="' + cls + '">' + phHTML(it) + "</div>";
+    return '<div class="' + cls + '"><img src="' + esc(src.url) + '" data-step="0"' + (src.cors ? ' crossorigin="anonymous"' : "") +
+      ' alt="" loading="lazy" referrerpolicy="no-referrer" decoding="async"></div>';
+  }
+  function wireArt(root) {
+    root.querySelectorAll(".banner img, .cover img").forEach((img) => {
+      const card = img.closest(".card"); if (!card) return;
+      const it = C.items[Number(card.dataset.i)];
+      const next = () => {
+        const sources = artSources(it);
+        const step = Number(img.dataset.step || 0) + 1;
+        const src = sources[step];
+        if (!src) { img.parentElement.innerHTML = phHTML(it); return; }
+        img.dataset.step = String(step);
+        if (src.cors) img.setAttribute("crossorigin", "anonymous"); else img.removeAttribute("crossorigin");
+        img.src = src.url;
+      };
+      img.addEventListener("error", next);
+      // Google Books answers "no cover" with a 128x170 gray placeholder; Open Library can give tiny 1x1s
+      img.addEventListener("load", () => {
+        if (img.naturalWidth < 20 || (img.naturalWidth === 128 && img.naturalHeight === 170)) next();
+      });
+    });
+  }
+
+  const MOOD_COLORS = { "☀": "#ffb98a", "😌": "#7fd8c3", "😂": "#ffd66b", "🤪": "#f39ac7", "🥹": "#ff9dbb", "🌑": "#8a7fd6", "😤": "#ff8a73", "🤔": "#a7b8e8", "😰": "#f0a35e" };
+  const WEIGHT_COLORS = { "🌸": "#f4a7b9", "🌦": "#f2c14e", "⛈": "#9a8fc4" };
+
+  const state = { sel: {}, q: "", sort: "shuffle", shown: PAGE, hideUnknown: false, spot: null, recent: [], open: new Set() };
+  C.facets.forEach((f) => { state.sel[f.key] = new Set(); });
+
+  const totals = {};
+  C.facets.forEach((f) => { totals[f.key] = new Array(f.options.length).fill(0); });
+  C.items.forEach((it) => { for (const k in it.f) it.f[k].forEach((o) => { if (totals[k]) totals[k][o]++; }); });
+
+  function anySelected() { return C.facets.some((f) => state.sel[f.key].size) || state.q || state.hideUnknown; }
+
+  function matches(it, exceptKey) {
+    if (state.q && !it._q.includes(state.q)) return false;
+    if (state.hideUnknown && it.u) return false;
+    for (const f of C.facets) {
+      if (f.key === exceptKey) continue;
+      const S = state.sel[f.key];
+      if (!S.size) continue;
+      const v = it.f[f.key] || [];
+      if (f.mode === "all") { for (const s of S) if (!v.includes(s)) return false; }
+      else if (f.mode === "any") { let ok = false; for (const s of S) if (v.includes(s)) { ok = true; break; } if (!ok) return false; }
+      else if (f.mode === "exclude") { for (const s of S) if (v.includes(s)) return false; }
+    }
+    return true;
+  }
+
+  function results() {
+    const out = C.items.filter((it) => matches(it));
+    if (state.sort === "az") out.sort((a, b) => a.t.localeCompare(b.t));
+    else out.sort((a, b) => a._r - b._r);
+    return out;
+  }
+
+  function optText(key, idx) { return facetByKey[key] ? facetByKey[key].options[idx] : ""; }
+  function vals(it, key) { return (it.f[key] || []).map((o) => optText(key, o)); }
+  const noun = (n) => n + " " + C.itemNoun[n === 1 ? 0 : 1];
+
+  // ---------- static chrome ----------
+  $("title").innerHTML = esc(C.title) + (C.kind === "games" ? '<span class="press">PRESS START</span>' : "");
+  $("stickers").innerHTML = (C.stickers || []).map((s) => "<span>" + esc(s) + "</span>").join("");
+  if (C.searchHint) { $("q").placeholder = C.searchHint; $("q").setAttribute("aria-label", C.searchHint); }
+  $("subtitle").textContent = C.subtitle;
+  const statIcon = C.kind === "games" ? "🕹️ " : (C.kind === "watch" ? "🎟️ " : "📚 ");
+  $("stats").innerHTML = "<span>" + statIcon + esc(noun(C.items.length)) + " on the shelf</span><span>· updated " + esc(C.updated) + "</span>";
+  const tmdbLine = C.kind === "watch" ? "<br>This product uses the TMDB API but is not endorsed or certified by TMDB." : "";
+  $("foot").innerHTML = "A cozy view of your library Sheet. Notes, skips, and status still live in the Sheet &amp; Notion. Rebuilt after each sync. 🍑 · <a href=\"./\" style=\"color:inherit\">All menus</a>" + tmdbLine;
+  C.presets.forEach((p) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "preset"; b.textContent = p.label;
+    b.addEventListener("click", () => applyPreset(p));
+    $("presets").appendChild(b);
+  });
+
+  const MODE_HINT = { all: "Pick several — every one must match.", any: "Pick several — any one can match.", exclude: "Tap to hide these." };
+  C.facets.forEach((f) => {
+    const d = document.createElement("details");
+    d.className = "facet"; d.dataset.key = f.key;
+    if ((C.openFacets || []).includes(f.key)) d.open = true;
+    let html = '<summary><span>' + esc(f.label) + '</span><span class="badge" hidden></span></summary>';
+    html += '<p class="mode">' + esc(f.note || MODE_HINT[f.mode]) + '</p><div class="chips"></div>';
+    if (f.mode === "exclude") html += '<label class="toggle"><input type="checkbox" class="hide-unknown"> Also hide ' + esc(C.itemNoun[1]) + ' I\'m not sure about (❓)</label>';
+    d.innerHTML = html;
+    const chips = d.querySelector(".chips");
+    f.options.forEach((o, i) => {
+      if (!totals[f.key][i]) return;
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "chip" + (f.mode === "exclude" ? " ex" : ""); b.dataset.i = i;
+      b.setAttribute("aria-pressed", "false");
+      b.innerHTML = '<span>' + esc(o) + '</span><span class="n"></span>';
+      b.addEventListener("click", () => toggle(f.key, i));
+      chips.appendChild(b);
+    });
+    const hu = d.querySelector(".hide-unknown");
+    if (hu) hu.addEventListener("change", () => { state.hideUnknown = hu.checked; changed(); });
+    $("facets").appendChild(d);
+  });
+
+  // ---------- actions ----------
+  function changed() { state.shown = PAGE; state.spot = null; render(); }
+  function toggle(key, i) { const S = state.sel[key]; S.has(i) ? S.delete(i) : S.add(i); changed(); }
+  function applyPreset(p) {
+    C.facets.forEach((f) => state.sel[f.key].clear());
+    for (const k in p.sel) {
+      const f = facetByKey[k]; if (!f) continue;
+      p.sel[k].forEach((txt) => { const i = f.options.indexOf(txt); if (i >= 0) state.sel[k].add(i); });
+    }
+    changed();
+  }
+  function clearAll() {
+    C.facets.forEach((f) => state.sel[f.key].clear());
+    state.q = ""; $("q").value = ""; state.hideUnknown = false;
+    document.querySelectorAll(".hide-unknown").forEach((x) => { x.checked = false; });
+    changed();
+  }
+  $("q").addEventListener("input", (e) => { state.q = fold(e.target.value).trim(); changed(); });
+  $("sort").addEventListener("click", () => { state.sort = state.sort === "az" ? "shuffle" : "az"; render(); });
+  $("showmore").addEventListener("click", () => { state.shown += PAGE; render(); });
+  $("surprise").addEventListener("click", () => {
+    const pool = results();
+    if (!pool.length) return;
+    const keep = Math.min(5, pool.length - 1);
+    const fresh = pool.filter((it) => !state.recent.slice(-keep).includes(it._i));
+    const from = fresh.length ? fresh : pool;
+    const pick = from[Math.floor(Math.random() * from.length)];
+    state.recent.push(pick._i);
+    if (state.recent.length > 20) state.recent.shift();
+    state.spot = pick._i;
+    render();
+    const box = $("spot").getBoundingClientRect();
+    if (box.top < 0 || box.top > window.innerHeight * 0.6) $("spot").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  // ---------- rendering ----------
+  function cardHTML(it, inSpot) {
+    const color = C.kind === "games"
+      ? MOOD_COLORS[Array.from(vals(it, "Mood")[0] || " ")[0]]
+      : WEIGHT_COLORS[Array.from(vals(it, "Emotional Weight")[0] || " ")[0]];
+    const open = inSpot ? true : state.open.has(it._i);
+    let h = '<article class="card' + (open ? " open" : "") + '" data-i="' + it._i + '"' + (color ? ' style="--mood:' + color + '"' : "") + ">";
+    const wlBadge = it.wl ? '<span class="wl-badge">🛒 Wishlist</span>' : "";
+    const titleBlock = '<div><h3 class="card-title">' + esc(it.t) + "</h3>" + (it.s ? '<p class="card-sub">' + esc(it.s) + "</p>" : "") + wlBadge + "</div>";
+    if (C.kind === "games") h += artHTML(it) + titleBlock;
+    else h += '<div class="card-top">' + artHTML(it) + titleBlock + "</div>";
+    const mini = [];
+    C.chipFacets.forEach((k) => vals(it, k).forEach((v) => mini.push(v)));
+    if (mini.length) h += '<div class="mini">' + mini.map((v) => "<span>" + esc(v) + "</span>").join("") + "</div>";
+    if (it.b) h += '<p class="card-blurb">' + esc(it.b) + "</p>";
+    const tags = [];
+    C.tagFacets.forEach((k) => vals(it, k).forEach((v) => tags.push(v)));
+    if (tags.length) h += '<p class="tags">' + esc(tags.join(" · ")) + "</p>";
+    h += '<button type="button" class="more-btn" aria-expanded="' + open + '">' + (open ? "Hide card" : esc(C.cardTitle)) + "</button>";
+    h += '<div class="deets"><h4>' + esc(C.cardTitle) + "</h4><dl>";
+    C.cardFacets.forEach((k) => {
+      const v = vals(it, k);
+      if (v.length) h += "<dt>" + esc(facetByKey[k].label) + "</dt><dd>" + esc(v.join(" · ")) + "</dd>";
+    });
+    (it.d || []).forEach((row) => { h += "<dt>" + esc(row[0]) + "</dt><dd>" + esc(row[1]) + "</dd>"; });
+    h += "</dl>";
+    const links = linksFor(it);
+    if (links.length) h += '<div class="links">' + links.map((l) => '<a href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + esc(l[0]) + " ↗</a>").join("") + "</div>";
+    if (it.w) h += '<div class="warn"><button type="button" class="warn-btn">⚠️ Heads-ups</button><p>' + esc(it.w) + "</p></div>";
+    h += "</div></article>";
+    return h;
+  }
+
+  function wireCards(root, inSpot) {
+    wireArt(root);
+    root.querySelectorAll(".card").forEach((card) => {
+      const i = Number(card.dataset.i);
+      card.querySelector(".more-btn").addEventListener("click", () => {
+        let on;
+        if (inSpot) { on = !card.classList.contains("open"); }
+        else { state.open.has(i) ? state.open.delete(i) : state.open.add(i); on = state.open.has(i); }
+        card.classList.toggle("open", on);
+        const b = card.querySelector(".more-btn");
+        b.setAttribute("aria-expanded", on); b.textContent = on ? "Hide card" : C.cardTitle;
+      });
+      const w = card.querySelector(".warn-btn");
+      if (w) w.addEventListener("click", () => w.parentElement.classList.toggle("show"));
+    });
+  }
+
+  function renderFacets(res) {
+    C.facets.forEach((f) => {
+      const base = f.mode === "all" ? res : C.items.filter((it) => matches(it, f.key));
+      const counts = new Array(f.options.length).fill(0);
+      base.forEach((it) => (it.f[f.key] || []).forEach((o) => counts[o]++));
+      const d = document.querySelector('details.facet[data-key="' + CSS.escape(f.key) + '"]');
+      d.querySelectorAll(".chip").forEach((b) => {
+        const i = Number(b.dataset.i), on = state.sel[f.key].has(i);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        b.querySelector(".n").textContent = counts[i];
+        b.classList.toggle("zero", !on && counts[i] === 0);
+      });
+      const badge = d.querySelector(".badge"), n = state.sel[f.key].size;
+      badge.hidden = !n; badge.textContent = n;
+    });
+  }
+
+  function renderActive(res) {
+    const bar = $("active");
+    if (!anySelected()) { bar.classList.remove("on"); bar.innerHTML = ""; return; }
+    let h = '<span class="count">' + noun(res.length) + "</span>";
+    C.facets.forEach((f) => state.sel[f.key].forEach((i) => {
+      h += '<button type="button" class="chip" data-k="' + esc(f.key) + '" data-i="' + i + '">' + (f.mode === "exclude" ? "🚫 " : "") + esc(f.options[i]) + "</button>";
+    }));
+    if (state.q) h += '<button type="button" class="chip" data-q="1">🔎 “' + esc($("q").value) + "”</button>";
+    if (state.hideUnknown) h += '<button type="button" class="chip" data-u="1">🚫 ❓ unsure</button>';
+    h += '<button type="button" class="btn-quiet clear">Clear all</button>';
+    bar.innerHTML = h; bar.classList.add("on");
+    bar.querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => {
+      if (b.dataset.q) { state.q = ""; $("q").value = ""; }
+      else if (b.dataset.u) { state.hideUnknown = false; document.querySelectorAll(".hide-unknown").forEach((x) => { x.checked = false; }); }
+      else state.sel[b.dataset.k].delete(Number(b.dataset.i));
+      changed();
+    }));
+    bar.querySelector(".clear").addEventListener("click", clearAll);
+  }
+
+  function renderSpot() {
+    const el = $("spot");
+    if (state.spot == null) { el.hidden = true; $("spotCard").innerHTML = ""; return; }
+    el.hidden = false;
+    $("spotCard").innerHTML = cardHTML(C.items[state.spot], true);
+    $("spotCard").dataset.pick = String(state.recent.length);
+    wireCards($("spotCard"), true);
+  }
+  $("again").addEventListener("click", () => $("surprise").click());
+  $("nope").addEventListener("click", () => { state.spot = null; renderSpot(); });
+
+  function render() {
+    const res = results();
+    renderFacets(res);
+    renderActive(res);
+    renderSpot();
+    const grid = $("grid"), empty = $("empty"), head = $("resultsHead"), more = $("showmore");
+    $("sort").textContent = state.sort === "az" ? "🔤 A–Z" : "🔀 Shuffled";
+    if (!anySelected()) {
+      grid.innerHTML = ""; head.hidden = true; more.hidden = true; empty.hidden = false;
+      const emptyIcon = C.kind === "games" ? "👾" : (C.kind === "watch" ? "🍿" : "🧁");
+      empty.innerHTML = '<div class="big">' + emptyIcon + '</div><strong>Pick a vibe to start</strong><p>Tap a quick mood or open a filter above, or hit 🎲 Surprise Me for one pick from the whole shelf.</p>';
+      return;
+    }
+    head.hidden = false;
+    $("resultsTitle").textContent = noun(res.length) + " match";
+    if (!res.length) {
+      grid.innerHTML = ""; more.hidden = true; empty.hidden = false;
+      empty.innerHTML = '<div class="big">🫧</div><strong>Nothing matches all of that</strong><p>Try removing one filter — chips with a 0 are the ones that would empty the shelf.</p>';
+      return;
+    }
+    empty.hidden = true;
+    grid.innerHTML = res.slice(0, state.shown).map((it) => cardHTML(it, false)).join("");
+    wireCards(grid);
+    more.hidden = res.length <= state.shown;
+    more.textContent = "Show more (" + (res.length - state.shown) + " left)";
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
