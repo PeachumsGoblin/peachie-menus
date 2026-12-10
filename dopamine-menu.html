@@ -74,7 +74,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--berry); outline
 
 /* ---------- feelings ---------- */
 .ask { margin: 0 0 10px; font-weight: 800; font-size: 1.05rem; }
-.feelings { display: grid; grid-template-columns: repeat(auto-fit, minmax(136px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.feelings { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
 .feel { text-align: left; padding: 12px 13px; border-radius: 18px; border: 2px solid transparent; background: var(--paper);
   box-shadow: var(--shadow); transition: transform .15s var(--ease), box-shadow .25s var(--ease); }
 .feel:hover { transform: translateY(-2px); }
@@ -133,7 +133,8 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--berry); outline
 .legend { font-size: .8rem; color: var(--ink-soft); text-align: center; margin-top: 12px; }
 footer { margin-top: 22px; font-size: .78rem; color: var(--ink-soft); text-align: center; }
 footer a { color: inherit; }
-@media (max-width: 560px) { .wrap { padding: 12px 10px 30px; } .serve { margin-left: 0; width: 100%; } .feelings { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) { .feelings { grid-template-columns: 1fr 1fr; } .feel[data-k="crash"] { grid-column: 1 / -1; } }
+@media (max-width: 560px) { .wrap { padding: 12px 10px 30px; } .serve { margin-left: 0; width: 100%; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>

@@ -618,6 +618,8 @@ const CONFIG = {"kind":"games","theme":"cartridge","title":"Gaming Menu","emoji"
         out.push({ url: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/" + it.a + "/header.jpg", cors: false });
       }
     } else if (C.kind === "books") {
+      // Peachie's preferred covers, copied from Calibre into the site (same origin), win over online lookups
+      if (it.cv) out.push({ url: it.cv, cors: false, own: true });
       if (it.n) out.push({ url: "https://covers.openlibrary.org/b/isbn/" + enc(it.n) + "-M.jpg?default=false", cors: true });
       if (it.g) out.push({ url: "https://books.google.com/books/content?id=" + enc(it.g) + "&printsec=frontcover&img=1&zoom=1", cors: false });
     }
@@ -716,7 +718,9 @@ const CONFIG = {"kind":"games","theme":"cartridge","title":"Gaming Menu","emoji"
       };
       img.addEventListener("error", next);
       img.addEventListener("load", () => {
-        if (isPlaceholderArt(img)) {
+        const cur = artSources(it)[Number(img.dataset.step || 0)];
+        // Peachie's own Calibre covers are always real covers (even very white ones), so never second-guess them
+        if (!(cur && cur.own) && isPlaceholderArt(img)) {
           next();
           return;
         }
