@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>🍨 Dopamine Menu</title>
+<style>
+@font-face {
+  font-family: "Nunito";
+  src: url("fonts/Nunito-Variable.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --radius: 16px;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --font-ui: "Nunito", ui-rounded, "SF Pro Rounded", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Nunito", ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+  --bg: #fff7f0;
+  --paper: #fffdf8;
+  --ink: #4b2e36;
+  --ink-soft: #8f6c76;
+  --line: #f3dccf;
+  --berry: #ef7f9f;
+  --berry-soft: #ffe3ea;
+  --pista: #8fd1b0;
+  --cone: #e9b77c;
+  --shadow: 0 1px 2px rgba(75, 46, 54, .06), 0 10px 26px rgba(75, 46, 54, .10);
+  --c-spark: #ffd66b; --c-soothe: #c9b8f2; --c-free: #9fdcc8; --c-on: #f6a3b8;
+  --c-sides: #f2c792; --c-dessert: #f8b5cb; --c-special: #f7cf6d; --c-crash: #acd0f2;
+}
+[data-mode="dark"] {
+  --bg: #221a1e; --paper: #2f2429; --ink: #fff0e8; --ink-soft: #cdb0b9; --line: #4a3840;
+  --berry: #ff9bb6; --berry-soft: #4a2b36; --shadow: 0 10px 26px rgba(0, 0, 0, .35);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body {
+  font: 15px/1.5 var(--font-ui); color: var(--ink); background: var(--bg);
+  background-image: radial-gradient(color-mix(in srgb, var(--berry) 22%, transparent) 1.2px, transparent 1.4px),
+                    radial-gradient(color-mix(in srgb, var(--pista) 30%, transparent) 1.2px, transparent 1.4px);
+  background-size: 26px 26px, 26px 26px; background-position: 0 0, 13px 13px;
+  -webkit-font-smoothing: antialiased; min-height: 100vh;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--berry); outline-offset: 2px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 18px 16px 40px; }
+
+/* ---------- header: sundae drip ---------- */
+.plate { position: relative; padding: 26px 24px 34px; margin-bottom: 38px; border-radius: 26px 26px 0 0;
+  background: linear-gradient(180deg, #fff1e4, #ffe0e8); }
+[data-mode="dark"] .plate { background: linear-gradient(180deg, #3a2a31, #4a2b38); }
+.plate::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -22px; height: 24px;
+  background:
+    radial-gradient(circle at 20px 0, #ffe0e8 18px, transparent 18.5px) 0 0 / 60px 24px repeat-x,
+    radial-gradient(ellipse 7px 14px at 46px 0, #ffe0e8 99%, transparent 100%) 0 0 / 60px 24px repeat-x;
+}
+[data-mode="dark"] .plate::after {
+  background:
+    radial-gradient(circle at 20px 0, #4a2b38 18px, transparent 18.5px) 0 0 / 60px 24px repeat-x,
+    radial-gradient(ellipse 7px 14px at 46px 0, #4a2b38 99%, transparent 100%) 0 0 / 60px 24px repeat-x;
+}
+.plate h1 { margin: 0; font-family: var(--font-display); font-weight: 850; font-size: clamp(1.8rem, 5vw, 2.5rem); letter-spacing: -.01em; }
+.plate .sub { margin: 4px 0 0; color: var(--ink-soft); max-width: 58ch; }
+.now { display: inline-flex; gap: 8px; align-items: center; margin-top: 12px; padding: 5px 12px; border-radius: 999px;
+  background: var(--paper); box-shadow: var(--shadow); font-size: .86rem; font-weight: 700; }
+.mode-btn { position: absolute; right: 16px; top: 16px; width: 42px; height: 42px; border-radius: 50%; border: 0;
+  background: var(--paper); box-shadow: var(--shadow); font-size: 1.15rem; }
+
+/* ---------- feelings ---------- */
+.ask { margin: 0 0 10px; font-weight: 800; font-size: 1.05rem; }
+.feelings { display: grid; grid-template-columns: repeat(auto-fit, minmax(136px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.feel { text-align: left; padding: 12px 13px; border-radius: 18px; border: 2px solid transparent; background: var(--paper);
+  box-shadow: var(--shadow); transition: transform .15s var(--ease), box-shadow .25s var(--ease); }
+.feel:hover { transform: translateY(-2px); }
+.feel b { display: block; font-size: .95rem; line-height: 1.25; }
+.feel span { display: block; font-size: .79rem; color: var(--ink-soft); margin-top: 2px; line-height: 1.3; }
+.feel .e { font-size: 1.45rem; line-height: 1; display: block; margin-bottom: 4px; }
+.feel.glow {
+  border-color: color-mix(in srgb, var(--c-spark) 75%, var(--cone));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-spark) 34%, transparent), var(--shadow);
+}
+.feel[aria-pressed="true"] { border-color: var(--ink); background: var(--berry-soft); }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; }
+.tog { padding: 7px 13px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--paper); font-size: .88rem; }
+.tog[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.serve { margin-left: auto; padding: 11px 20px; border: 0; border-radius: 999px; background: var(--berry); color: #fff;
+  font-weight: 800; box-shadow: var(--shadow); }
+.showing { font-size: .85rem; color: var(--ink-soft); margin: -6px 0 14px; }
+.showing button { border: 0; background: none; padding: 0; color: var(--berry); font-weight: 800; text-decoration: underline; }
+.pinned-note {
+  margin: 0 0 16px;
+  padding: 11px 15px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--c-spark) 26%, var(--paper));
+  border: 1.5px solid color-mix(in srgb, var(--c-spark) 70%, var(--line));
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+/* ---------- order ticket ---------- */
+.ticket { position: relative; margin: 0 0 20px; padding: 16px 18px; border-radius: 16px; background: var(--paper); box-shadow: var(--shadow);
+  border-left: 8px solid var(--course, var(--berry)); }
+.ticket .hd { display: flex; align-items: center; gap: 8px; font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+.ticket .hd .sp { flex: 1; }
+.ticket h3 { margin: 6px 0 2px; font-size: 1.25rem; }
+.ticket p { margin: 0; }
+.qbtn { padding: 6px 12px; border-radius: 999px; border: 1.5px solid var(--line); background: transparent; font-size: .82rem; text-transform: none; letter-spacing: 0; }
+
+/* ---------- menu board ---------- */
+.board { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 18px; align-items: start; }
+.course { margin: 0; padding: 16px 18px 12px; border-radius: 20px; background: var(--paper); box-shadow: var(--shadow);
+  border-top: 10px solid var(--course); position: relative; }
+.course h2 { margin: 0; font-family: var(--font-display); font-size: 1.15rem; font-weight: 850; }
+.course .when { margin: 0 0 8px; font-size: .8rem; color: var(--ink-soft); }
+.item { padding: 8px 0; border-top: 1.5px dashed var(--line); }
+.item:first-of-type { border-top: 0; }
+.row { display: flex; align-items: baseline; gap: 6px; }
+.row .name { font-weight: 750; }
+.row .dots { flex: 1; border-bottom: 2px dotted color-mix(in srgb, var(--ink-soft) 55%, transparent); transform: translateY(-4px); min-width: 16px; }
+.row .time { font-size: .82rem; font-weight: 750; white-space: nowrap; color: var(--ink-soft); }
+.desc { margin: 2px 0 0; font-size: .86rem; color: var(--ink-soft); }
+.flags { display: inline-flex; gap: 4px; margin-left: 4px; }
+.flags span { font-size: .8rem; }
+.go { display: inline-block; margin-top: 5px; font-size: .78rem; font-weight: 800; text-decoration: none; color: var(--ink);
+  padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--course) 35%, transparent); }
+.crash { border-top-color: var(--c-crash); background: color-mix(in srgb, var(--c-crash) 18%, var(--paper)); }
+.legend { font-size: .8rem; color: var(--ink-soft); text-align: center; margin-top: 12px; }
+footer { margin-top: 22px; font-size: .78rem; color: var(--ink-soft); text-align: center; }
+footer a { color: inherit; }
+@media (max-width: 560px) { .wrap { padding: 12px 10px 30px; } .serve { margin-left: 0; width: 100%; } .feelings { grid-template-columns: 1fr 1fr; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="plate">
+    <button class="mode-btn" id="modeBtn" type="button" aria-label="Switch to dark mode">🌙</button>
+    <h1>🍨 Dopamine Menu</h1>
+    <p class="sub">Order whatever sounds good. Never a to-do list, no wrong answers, and you can always send it back.</p>
+    <div class="now" id="now"></div>
+  </header>
+
+  <p class="ask">How are you feeling right now?</p>
+  <div class="feelings" id="feelings"></div>
+  <div class="bar">
+    <button class="tog" id="tFree" type="button" aria-pressed="false">☁️ Hands-free only</button>
+    <button class="tog" id="tLie" type="button" aria-pressed="false">🛋️ I'm lying down</button>
+    <button class="serve" id="serve" type="button">🍒 Serve me something</button>
+  </div>
+  <p class="showing" id="showing" hidden></p>
+  <div class="pinned-note" id="pinnedNote" hidden></div>
+
+  <section id="ticket" hidden></section>
+  <section class="board" id="board"></section>
+  <p class="legend">☁️ hands-free / nerve-safe · 🛋️ works lying down (watch for Sleep Sprites 💤)</p>
+  <footer id="foot"></footer>
+</div>
+
+<script>
+const CONFIG = {"updated":"Dec 10, 2026","courses":[{"key":"spark","title":"🥗 Starters · ⚡ Spark","when":"1–5 min · under-stimulated, stuck, or the 12–3 slump","color":"var(--c-spark)","items":[{"n":"Cold fizzy or flavor jolt","t":"1 min","d":"Ice-cold Bubly, cran-grape splash, or sugar-free Liquid IV","f":["free"],"caf":true},{"n":"Crunchy or protein micro-bite","t":"2 min","d":"Harvest Snaps, SunChips, a Fairlife shake, Quest bar, or Sargento pack","f":["free"]},{"n":"2-minute Maggie & Maisie burst","t":"2 min","d":"Chatter back at Maggie, chin scritches for Maisie, or a quick wand wiggle"},{"n":"Play one hype or comfort song","t":"3 min","d":"Just listen, nod, or sway","f":["free","lie"]},{"n":"Patio fresh-air peek","t":"1 min","d":"Three breaths outside, under 80°F and AQI under 100","f":["free"]},{"n":"Grab one fidget","t":"2 min","d":"Tactile clicking or squishing from the fidget box"}]},{"key":"soothe","title":"🥗 Starters · 🧸 Soothe","when":"1–5 min · overstimulated, tense, headachy, or POTS-buzzy","color":"var(--c-soothe)","items":[{"n":"Blankie stim","t":"2–5 min","d":"Curl up and rub your blankie between forefinger and thumb","f":["lie"]},{"n":"Warm Apple Baby or Pepper Baby","t":"1 min","d":"60 seconds in the microwave, then warm weight on chest or lap","f":["free","lie"]},{"n":"Soft sweater or cardigan","t":"1 min","d":"A cozy outer comfort layer"},{"n":"Cool pack on neck or forehead","t":"3 min","d":"For POTS heat or an early headache","f":["free","lie"]},{"n":"Legs-up POTS reset","t":"3–5 min","d":"Cold water or electrolytes nearby; eyes open if dodging a nap","f":["free","lie"]},{"n":"Instant sensory turn-down","t":"1 min","d":"Mute the TV, dim the lights, or put on quiet headphones","f":["free","lie"]}]},{"key":"free","title":"🍲 Mains · ☁️ Hands-Free","when":"20–60+ min · nerve-safe, awake-friendly","color":"var(--c-free)","items":[{"n":"E-reader or tandem reading","t":"30+ min","d":"Page-turner remote, or audiobook + text together","f":["free"],"go":["📖 Reading Menu","reading-menu.html#preset=low-spoon-read"]},{"n":"YouTube rabbit hole","t":"20+ min","d":"Video essay or documentary, with captions","f":["free"]},{"n":"Warm foot soak + a show","t":"20 min","d":"Sitting upright, full-body soothe","f":["free"]},{"n":"Comfort rewatch","t":"30+ min","d":"Something familiar you don't have to follow","f":["free"],"go":["🎬 Watch Menu","watch-menu.html#preset=comfort-rewatch"]},{"n":"Low-spoon show, anime, or movie","t":"30+ min","d":"Background-friendly and gentle","f":["free"],"go":["🎬 Watch Menu","watch-menu.html#preset=low-spoon-watch"]},{"n":"Vape session + music or a show","t":"20+ min","d":"Sativa daytime, indica at night; edibles are evening-only","f":["free"]}]},{"key":"on","title":"🍲 Mains · 🎮 Hands-On","when":"20–60+ min · when hands and forearms feel good","color":"var(--c-on)","items":[{"n":"🌟 Current hyperfixation","t":"any","d":"Rotating wildcard; swap it whenever a new obsession hits"},{"n":"Couch mute-safe game","t":"30+ min","d":"Switch 2, iPad Pro + Razer Kishi XL, or PS5 while the TV is on","go":["🎮 Gaming Menu","gaming-menu.html#preset=tv-on-couch"]},{"n":"Solo sound-on game","t":"45+ min","d":"Headphones or speakers on","go":["🎮 Gaming Menu","gaming-menu.html#preset=headphones-time"]},{"n":"Crochet session","t":"30+ min","d":"Tactile making, paired with TV or YouTube"},{"n":"Artsy journaling or doodling","t":"20+ min","d":"Decorative, no output pressure"},{"n":"Curiosity study session","t":"30+ min","d":"Whatever sounds fun from Peachie Degree or the Bookshelf"}]},{"key":"sides","title":"🍟 Sides · Chore & Shower Wrappers","when":"pair with the boring stuff","color":"var(--c-sides)","items":[{"n":"Gongfu tea with the tea pets","t":"alongside","d":"Keep steeping and sipping infusions through desk, admin, or study work","caf":true},{"n":"The Shower Airlock","t":"prep 5 min","d":"Stage towel and soft clothes first, bring YouTube in, then a warm foot soak after"},{"n":"Focus Town timer race","t":"1 block","d":"One realistic block, easiest → hardest, never leading with the litter box"},{"n":"Press play before standing up","t":"alongside","d":"Familiar music, game OSTs, or a propped captioned video for dishes or folding"},{"n":"Daytime vape pairing","t":"5 min","d":"Sativa symptom support before physical upkeep"},{"n":"Body doubling with Soro","t":"alongside","d":"Folding, pill boxes, or tricky admin while Soro is nearby"},{"n":"Chore-only cold fizzy drink","t":"alongside","d":"A cold Bubly or Liquid IV cracked specifically for that block"}]},{"key":"dessert","title":"🍰 Desserts · Shame-Free","when":"with a natural stopping point built in","color":"var(--c-dessert)","items":[{"n":"YouTube autoplay chain","t":"one plate","d":"While eating or sipping; when the plate is empty, check in if you want a Main","f":["free","lie"]},{"n":"Window-shopping & wishlists","t":"15 min","d":"Park finds on a wishlist or cart instead of instant-buying","f":["lie"]},{"n":"Sweet treat order","t":"sit-down","d":"Dairy Queen or similar; savor unhurriedly as a real treat"}]},{"key":"special","title":"✨ Specials · Higher-Spoon Treats","when":"occasional, when spoons allow","color":"var(--c-special)","items":[{"n":"Movie night","t":"2 hrs","d":"At home or out; a full-focus treat","go":["🎬 Watch Menu","watch-menu.html#preset=movie-night-treat"]},{"n":"Whole Foods + Barnes & Noble","t":"outing","d":"Totem Lake under 80°F and good AQI; counts as the day's heavy"},{"n":"KCLS library browse","t":"outing","d":"Once the card is active"},{"n":"Takeout feast or a hot weekend meal","t":"evening","d":"Zero-cook DoorDash, or an unhurried meal together with Soro"},{"n":"A little treat purchase","t":"any","d":"Tea or teaware, a wishlist game, a book, or a hobby treat"},{"n":"Bounce House VRChat pop-in","t":"Sunday","d":"Optional, only when social spoons are overflowing"}]},{"key":"crash","title":"🛟 Crash / Drop List","when":"negative spoons: zero guilt, zero novelty","color":"var(--c-crash)","items":[{"n":"Sleep Sprite nap with Maggie & Maisie","t":"🐱💤","d":"Curl up and let it happen","f":["free","lie"]},{"n":"Drop today to 🛟 Bare Minimum","t":"now","d":"Stop all novelty, dim the lights, mute the TV, zero guilt","f":["free","lie"]},{"n":"Horizontal POTS + sensory nest","t":"as needed","d":"Legs up, blankie, warm Apple Baby or Pepper Baby, cool pack, fluids + Liquid IV within reach","f":["free","lie"]},{"n":"Hand things off","t":"now","d":"Dixie paper plates or DoorDash; Soro covers cats' 7:30pm dinner and dishes, plus litter & ordering when home all day","f":["free","lie"]}]}],"feelings":[{"key":"spark","e":"⚡","b":"Stuck or under-stimulated","s":"I need a little jolt","courses":["spark","on"]},{"key":"slump","e":"🌤️","b":"Afternoon slump","s":"Fuel first, then a little spark","courses":["spark","sides"],"note":"Protein snack, water, or a lap of the indoor walk first. Tea after, decaf past 2pm.","sparkFirst":["protein","fizzy"],"sidesOnly":"gongfu","glowHours":[12,15]},{"key":"soothe","e":"🧸","b":"Overstimulated or buzzy","s":"I need everything quieter","courses":["soothe","free"]},{"key":"hands","e":"🖐️","b":"My hands hurt","s":"Nerve-safe picks only","courses":["soothe","free","dessert","crash"],"free":true},{"key":"chore","e":"🧺","b":"Facing a chore or shower","s":"Wrap it in something nice","courses":["sides"]},{"key":"treat","e":"🎉","b":"I want a treat","s":"Something fun, no guilt","courses":["dessert","special"]},{"key":"crash","e":"🛟","b":"Running on empty","s":"Just the floor today","courses":["crash"]}]};
+(function () {
+  "use strict";
+  const C = CONFIG, $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const state = { feel: null, free: false, lie: false, ticket: null, recent: [] };
+  const hour = new Date().getHours();
+  const afterTwo = hour >= 14;
+  const inSlumpWindow = hour >= 12 && hour < 15;
+
+  // light / dark
+  const root = document.documentElement;
+  let mode = null;
+  try { mode = localStorage.getItem("peachie-menu-mode"); } catch (e) { mode = null; }
+  if (mode !== "light" && mode !== "dark") mode = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  function applyMode() {
+    root.dataset.mode = mode;
+    $("modeBtn").textContent = mode === "dark" ? "☀️" : "🌙";
+    $("modeBtn").setAttribute("aria-label", mode === "dark" ? "Switch to light mode" : "Switch to dark mode");
+  }
+  $("modeBtn").addEventListener("click", () => {
+    mode = mode === "dark" ? "light" : "dark";
+    try { localStorage.setItem("peachie-menu-mode", mode); } catch (e) {}
+    applyMode();
+  });
+  applyMode();
+
+  // time-aware chip
+  let nowText = afterTwo ? "🫖 After 2pm: decaf drinks only" : "☀️ Morning: Black Jasmine & fizzy jolts are fair game";
+  if (inSlumpWindow) nowText = "🌤️ Slump hours (12–3): fuel first, then a little spark";
+  if (hour >= 21 || hour < 4) nowText = "🌙 Late: Soothe Starters & Hands-Free Mains are on";
+  $("now").textContent = nowText;
+  $("foot").innerHTML = "Edits live on the Notion 🍨 Dopamine Menu page" + (C.updated ? " · updated " + esc(C.updated) : "") + '. 🍑 · <a href="./">All menus</a>';
+
+  function syncHash() {
+    const p = new URLSearchParams();
+    if (state.feel) p.set("feel", state.feel);
+    if (state.free) p.set("free", "1");
+    if (state.lie) p.set("lie", "1");
+    const s = p.toString();
+    try { history.replaceState(null, "", s ? "#" + s : location.pathname + location.search); } catch (e) {}
+  }
+
+  // feelings (nothing auto-selected; Afternoon slump glows 12:00–15:00 local time)
+  C.feelings.forEach((f) => {
+    const b = document.createElement("button");
+    const glow = Array.isArray(f.glowHours) && hour >= f.glowHours[0] && hour < f.glowHours[1];
+    b.type = "button";
+    b.className = "feel" + (glow ? " glow" : "");
+    b.dataset.k = f.key;
+    b.setAttribute("aria-pressed", "false");
+    b.innerHTML = '<span class="e">' + esc(f.e) + "</span><b>" + esc(f.b) + "</b><span>" + esc(f.s) + "</span>";
+    b.addEventListener("click", () => {
+      state.feel = state.feel === f.key ? null : f.key;
+      state.ticket = null;
+      syncHash();
+      render();
+    });
+    $("feelings").appendChild(b);
+  });
+  $("tFree").addEventListener("click", () => { state.free = !state.free; state.ticket = null; syncHash(); render(); });
+  $("tLie").addEventListener("click", () => { state.lie = !state.lie; state.ticket = null; syncHash(); render(); });
+
+  function feel() { return C.feelings.find((f) => f.key === state.feel) || null; }
+  function itemOk(it) {
+    const fl = it.f || [];
+    if ((state.free || (feel() && feel().free)) && !fl.includes("free")) return false;
+    if (state.lie && !fl.includes("lie")) return false;
+    return true;
+  }
+
+  function rankForKeywords(it, keywords) {
+    const hay = (it.n + " " + (it.d || "")).toLowerCase();
+    for (let i = 0; i < keywords.length; i++) {
+      if (hay.includes(keywords[i])) return i;
+    }
+    return keywords.length;
+  }
+
+  function coursesShown() {
+    const f = feel();
+    if (!f) return C.courses;
+    const out = [];
+    f.courses.forEach((ck) => {
+      const base = C.courses.find((c) => c.key === ck);
+      if (!base) return;
+      let items = base.items.slice();
+      if (ck === "spark" && Array.isArray(f.sparkFirst) && f.sparkFirst.length) {
+        items = items.map((it, idx) => ({ it, idx, r: rankForKeywords(it, f.sparkFirst) }))
+          .sort((a, b) => (a.r - b.r) || (a.idx - b.idx))
+          .map((x) => x.it);
+      } else if (ck === "sides" && f.sidesOnly) {
+        const needle = String(f.sidesOnly).toLowerCase();
+        items = items.filter((it) => (it.n + " " + (it.d || "")).toLowerCase().includes(needle));
+      }
+      if (items.length) out.push(Object.assign({}, base, { items }));
+    });
+    return out;
+  }
+
+  function desc(it) {
+    const base = it.d || "";
+    if (!it.caf) return base;
+    const note = afterTwo ? "(decaf now)" : "(caffeine's fine before 2pm)";
+    return base ? (base + " " + note) : note;
+  }
+  function flags(it) {
+    const fl = it.f || [];
+    return (fl.includes("free") ? '<span title="hands-free">☁️</span>' : "") + (fl.includes("lie") ? '<span title="works lying down">🛋️</span>' : "");
+  }
+
+  $("serve").addEventListener("click", () => {
+    const pool = [];
+    coursesShown().forEach((c) => c.items.forEach((it) => { if (itemOk(it)) pool.push([c, it]); }));
+    if (!pool.length) return;
+    const fresh = pool.filter((p) => !state.recent.includes(p[1].n));
+    const from = fresh.length ? fresh : pool;
+    state.ticket = from[Math.floor(Math.random() * from.length)];
+    state.recent.push(state.ticket[1].n);
+    if (state.recent.length > 4) state.recent.shift();
+    render();
+  });
+
+  function render() {
+    document.querySelectorAll(".feel").forEach((b) => b.setAttribute("aria-pressed", b.dataset.k === state.feel ? "true" : "false"));
+    $("tFree").setAttribute("aria-pressed", state.free ? "true" : "false");
+    $("tLie").setAttribute("aria-pressed", state.lie ? "true" : "false");
+    const f = feel();
+    const sh = $("showing");
+    const pn = $("pinnedNote");
+    const shown = coursesShown();
+    if (f) {
+      sh.hidden = false;
+      sh.innerHTML = "Showing " + shown.map((c) => esc(c.title.split("·").pop().trim())).join(" & ") + ' · <button type="button" id="all">see the whole menu</button>';
+      $("all").onclick = () => { state.feel = null; state.ticket = null; syncHash(); render(); };
+    } else {
+      sh.hidden = true;
+    }
+    if (f && f.note) {
+      pn.hidden = false;
+      pn.textContent = "🌤️ " + f.note;
+    } else {
+      pn.hidden = true;
+      pn.textContent = "";
+    }
+
+    const tk = $("ticket");
+    if (state.ticket) {
+      const c = state.ticket[0], it = state.ticket[1];
+      const dText = desc(it);
+      const lineParts = [];
+      if (dText) lineParts.push(esc(dText));
+      if (it.t) lineParts.push("<b>" + esc(it.t) + "</b>");
+      tk.hidden = false;
+      tk.innerHTML = '<div class="ticket" style="--course:' + c.color + '"><div class="hd">🧾 Order up · ' + esc(c.title) + '<span class="sp"></span><button class="qbtn" id="again" type="button">Something else</button><button class="qbtn" id="close" type="button" aria-label="Close">✕</button></div>' +
+        "<h3>" + esc(it.n) + ' <span class="flags">' + flags(it) + "</span></h3>" +
+        (lineParts.length ? "<p>" + lineParts.join(" · ") + "</p>" : "") +
+        (it.go ? '<a class="go" href="' + esc(it.go[1]) + '">Open ' + esc(it.go[0]) + " →</a>" : "") +
+        (state.lie && (it.f || []).includes("lie") ? '<p class="desc">💤 Cozy alert: set a gentle timer if you want to stay awake.</p>' : "") + "</div>";
+      $("again").onclick = () => $("serve").click();
+      $("close").onclick = () => { state.ticket = null; render(); };
+    } else {
+      tk.hidden = true;
+      tk.innerHTML = "";
+    }
+
+    $("board").innerHTML = shown.map((c) => {
+      const items = c.items.filter(itemOk);
+      if (!items.length) return "";
+      return '<article class="course' + (c.key === "crash" ? " crash" : "") + '" style="--course:' + c.color + '"><h2>' + esc(c.title) + '</h2>' +
+        (c.when ? '<p class="when">' + esc(c.when) + "</p>" : "") +
+        items.map((it) => {
+          const dText = desc(it);
+          const timeCols = it.t ? '<span class="dots"></span><span class="time">' + esc(it.t) + "</span>" : "";
+          return '<div class="item"><div class="row"><span class="name">' + esc(it.n) + '<span class="flags">' + flags(it) + "</span></span>" + timeCols + "</div>" +
+            (dText ? '<p class="desc">' + esc(dText) + "</p>" : "") +
+            (it.go ? '<a class="go" href="' + esc(it.go[1]) + '">' + esc(it.go[0]) + " →</a>" : "") + "</div>";
+        }).join("") +
+        "</article>";
+    }).join("");
+  }
+
+  // deep links: #feel=soothe&free=1&lie=1&serve=1
+  const hp = new URLSearchParams(location.hash.slice(1));
+  if (hp.get("feel") && C.feelings.some((f) => f.key === hp.get("feel"))) state.feel = hp.get("feel");
+  state.free = hp.get("free") === "1";
+  state.lie = hp.get("lie") === "1";
+  render();
+  if (hp.get("serve") === "1") $("serve").click();
+})();
+</script>
+</body>
+</html>
