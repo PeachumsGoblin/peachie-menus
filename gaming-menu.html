@@ -331,14 +331,19 @@ a { color: inherit; }
 }
 .stk-low.cozy::before { left: 12px; transform: rotate(14deg); }
 .stk-low.cozy::after { right: 12px; transform: rotate(-14deg); }
+/* a small store hold tag in the lower-left corner (one line, slight tilt), like the shared "saved for later" sticker */
 .stk-low.hold {
   background: var(--butter); color: #3a2c00;
-  font: 900 12px/1.15 var(--font); text-align: left;
-  padding: 4px 7px 4px 9px; border-radius: 2px 6px 6px 2px;
+  font: 900 12px/1 var(--font); letter-spacing: -.01em; white-space: nowrap;
+  padding: 3px 6px 3px 5px; border-radius: 2px 5px 5px 2px;
   box-shadow: 0 1px 2px rgba(0, 0, 0, .3);
-  max-width: 92%;
+  transform: rotate(-6deg); transform-origin: left bottom;
 }
-.stk-low.hold small { display: block; font: 800 12px/1.15 var(--font); }
+.hold-line {
+  display: inline-block; margin: 0 0 12px; padding: 4px 9px; border-radius: 2px 6px 6px 2px;
+  background: var(--butter); color: #3a2c00; font: 900 12px/1.3 var(--font); letter-spacing: .04em;
+  transform: rotate(-1.5deg);
+}
 
 .wall-note { margin: 0 0 6px; color: var(--muted); font-size: 14px; }
 .empty { padding: 26px var(--pad); text-align: center; color: var(--muted); }
@@ -623,7 +628,6 @@ body.ov-open { overflow: hidden; }
   .slot { scroll-snap-align: start; }
   .slot-label { font-size: 12px; }
   .panel h2 { font-size: 20px; }
-  .stk-low.hold small { display: none; }
   .stk-low.star { width: 40px; height: 40px; }
   .stk-low.cozy { width: 50px; height: 50px; }
   .stk-up.new { width: 46px; height: 46px; }
@@ -1392,7 +1396,7 @@ body.ov-open { overflow: hidden; }
     let low = "";
     if (st.lower === "star") low = '<span class="stk-low star" aria-hidden="true"></span>';
     else if (st.lower === "cozy") low = '<span class="stk-low cozy">COZY<br>4EVER</span>';
-    else if (st.lower === "hold") low = '<span class="stk-low hold">📌 ON HOLD<small>SAVED FOR LATER</small></span>';
+    else if (st.lower === "hold") low = '<span class="stk-low hold">📌 HOLD</span>'; // the full hold wording lives on the Back of the Box
     const sr = st.lower === "star" ? " · Finished" : (st.lower === "cozy" ? " · Cozy Forever" : (st.lower === "hold" ? " · On hold" : ""));
     return '<button type="button" class="case cs-' + kind + '" data-case="' + kind + '" data-i="' + it._i + '" aria-label="' +
       esc(it.t + sr + ". Open the back of the box") + '"><span class="ban" aria-hidden="true">' + ban + "</span>" + win + up + low + "</button>";
@@ -1607,6 +1611,7 @@ body.ov-open { overflow: hidden; }
     let h = '<div class="paper">';
     h += '<p class="kicker">📦 Back of the Box · ' + esc(CASE_NAME[kind] || "Steam · PC") + "</p>";
     h += '<h2 class="bt">' + esc(it.t) + "</h2>";
+    if (it.sk === "hold") h += '<p class="hold-line">📌 ON HOLD / SAVED FOR LATER</p>';
     if (it.ss && it.ss.length) {
       const n = Math.min(3, it.ss.length);
       h += '<div class="shots">' + it.ss.slice(0, 3).map((u, i) => '<button type="button" class="shot" data-shot="' + i + '" aria-label="Enlarge screenshot ' + (i + 1) + " of " + n + '">' +
