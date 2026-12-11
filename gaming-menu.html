@@ -213,6 +213,7 @@ a { color: inherit; }
   padding: 12px 16px; border-radius: 999px;
   border: 2px solid var(--panel-line); background: var(--panel); color: var(--text);
 }
+.search-row input::placeholder { color: var(--muted); opacity: 1; }
 .aisles { display: flex; gap: 8px; flex-wrap: wrap; }
 .aisle-label, .h2 {
   font: 900 13px/1.2 var(--font); text-transform: uppercase; letter-spacing: .12em;
@@ -268,7 +269,14 @@ a { color: inherit; }
 .qblock.bonk { animation: bonk .32s var(--ease); }
 @keyframes bonk { 40% { transform: translateY(-18px); } }
 @keyframes hover-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
-.popped { flex: 1 1 100%; width: 100%; }
+.popped { position: relative; flex: 1 1 100%; width: 100%; }
+.popped .pop-x {
+  position: absolute; top: 0; right: 0; z-index: 2;
+  min-width: 44px; min-height: 44px; border-radius: 50%; border: 2px solid var(--ink); cursor: pointer;
+  background: #fff; color: var(--ink); font: 900 17px/1 var(--font);
+  box-shadow: 0 2px 0 var(--ink);
+}
+.popped .pop-x:focus-visible { outline: 3px solid var(--butter); outline-offset: 2px; }
 .popped:empty { display: none; }
 .popped .case { margin: 0 auto; width: 128px; }
 .popped .pop-cap { font-weight: 800; color: var(--sign1); margin: 14px 0 0; font-size: 14px; line-height: 1.35; }
@@ -289,10 +297,10 @@ a { color: inherit; }
 .counter h2 { margin: 0 0 12px; font: 900 22px/1.15 var(--font); transform: skewX(-8deg); color: var(--sign1); }
 [data-mode="dark"] .counter h2 { color: #d9c4ff; }
 .reg { width: 36px; height: auto; vertical-align: -7px; margin-right: 2px; filter: drop-shadow(2px 2px 0 var(--ink)); transform: skewX(8deg); }
-.counter .search-row { margin-top: 12px; }
 .counter-label { margin: 12px 0 0; font: 900 13px/1.2 var(--font); letter-spacing: .1em; text-transform: uppercase; color: #1f7a50; }
 [data-mode="dark"] .counter-label { color: #7ee0a8; }
-.counter-label.call { color: var(--teal); }
+.counter-label.call { color: #1d8a69; }
+[data-mode="dark"] .counter-label.call { color: var(--teal); }
 .counter .shelf { --per: 9; padding: 10px 0 0; margin-bottom: 0; }
 .counter .shelf:empty { display: none; }
 .counter .shelf .slot-label { font-size: 12px; }
@@ -315,7 +323,7 @@ a { color: inherit; }
   background: repeating-linear-gradient(180deg, #2b2142 0 30px, #170f26 30px 32px, #3b2e57 32px 33px);
   box-shadow: inset 0 0 0 3px #3e2f5c, 0 3px 0 rgba(0, 0, 0, .3);
 }
-.wall-panel .shelf { content-visibility: visible; }
+.wall-panel .shelf { padding-bottom: 13px; margin-bottom: 1px; } /* brackets sit inside the box so content-visibility: auto can stay on */
 .wall-top { display: flex; align-items: center; justify-content: space-between; gap: 10px 12px; flex-wrap: wrap; padding: 0 var(--pad) 4px; }
 .wall-top .wall-note { margin: 0; font-weight: 700; }
 /* Each slot is a case + its title; subgrid lines every title in a row up on one ledge that grows to
@@ -349,7 +357,7 @@ a { color: inherit; }
 [data-mode="dark"] .slot-label { background: linear-gradient(#8a7bab 0 2px, #54466f 2px var(--lip), #463a62 var(--lip)); color: #f3ecff; }
 /* little grey brackets under each shelf's ends */
 .wall-panel .shelf::before, .wall-panel .shelf::after {
-  content: ""; position: absolute; bottom: -12px; width: 12px; height: 13px; background: #b9b5c9;
+  content: ""; position: absolute; bottom: 0; width: 12px; height: 13px; background: #b9b5c9;
   left: calc(var(--pad) + 20px); clip-path: polygon(0 0, 100% 0, 0 100%);
 }
 .wall-panel .shelf::after { left: auto; right: calc(var(--pad) + 20px); clip-path: polygon(0 0, 100% 0, 100% 100%); }
@@ -482,7 +490,6 @@ a { color: inherit; }
 .aisles-box > summary:focus-visible { outline: 3px solid var(--butter); outline-offset: -3px; }
 .ab-body { background: #fff; padding: 12px 16px 8px; }
 [data-mode="dark"] .ab-body { background: var(--panel); }
-.ab-body .aisles { flex-wrap: wrap; }
 .ab-body .pill { padding: 8px 13px; font-size: 14px; }
 .ab-body .aisle-label { margin: 4px 0 8px; }
 .ab-body .aisle-label + .aisles + .aisle-label { margin-top: 16px; }
@@ -727,9 +734,18 @@ body.ov-open { overflow: hidden; }
 /* ---------- side layout (page ≥ 900 px): the counter column stays put while the wall scrolls ---------- */
 @media (min-width: 900px) {
   .store { grid-template-columns: 300px minmax(0, 1fr); }
-  .side { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto; scrollbar-width: thin; padding-bottom: 4px; }
+  .side { position: sticky; top: 12px; max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow-y: auto; scrollbar-width: thin; padding-bottom: 4px; }
   .side .counter .shelf { --per: 3; }
-  .side .walls { flex-wrap: wrap; }
+}
+
+/* 601-899 px: stacked but wide, so counter cases read about 6 per row (like the wall), not 9 */
+@media (min-width: 601px) and (max-width: 899px) {
+  .counter .shelf { --per: 6; }
+}
+
+/* touch devices at any width: 44 px tap targets (mouse sizes unchanged) */
+@media (pointer: coarse) {
+  .ab-body .pill, .tab, .chip { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
 }
 
 /* ---------- phone (≤ 600 px): 16 px sides, 14 px panel padding, 18 px between sections, ~3 cases + a peek ---------- */
@@ -749,7 +765,7 @@ body.ov-open { overflow: hidden; }
   .tab { padding: 11px 16px; font-size: 15px; }
   .burst { width: 106px; height: 106px; right: -6px; top: 56px; padding: 10px; font-size: 12px; line-height: 1; letter-spacing: -.02em; hyphens: manual; }
   .sign-btns { top: 0; right: 0; }
-  .walls { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
+  .walls { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
   .walls::-webkit-scrollbar { display: none; }
   .ab-body .pill { display: inline-flex; align-items: center; min-height: 44px; }
   .wall-panel .shelf::before, .wall-panel .shelf::after { display: none; }
@@ -835,12 +851,12 @@ body.ov-open { overflow: hidden; }
 
 <main class="wrap">
   <div class="store">
-    <aside class="side" aria-label="The Counter">
+    <aside class="side" aria-label="Counter and aisles">
       <section class="counter">
         <h2><svg class="reg" viewBox="0 0 48 46" aria-hidden="true"><rect x="27" y="2" width="12" height="13" rx="1" fill="#fff" stroke="#1d1230" stroke-width="2"/><path d="M30 6.5h6M30 10h6" stroke="#c9b6ef" stroke-width="1.6"/><rect x="7" y="5" width="17" height="10" rx="2.5" fill="#140a24" stroke="#1d1230" stroke-width="2"/><rect x="10" y="8" width="11" height="4" rx="1" fill="#7ee0a8"/><path d="M15.5 15v3.5" stroke="#1d1230" stroke-width="2.5"/><path d="M6 18h36l4 15H2z" fill="#f7a3cf" stroke="#1d1230" stroke-width="2.5" stroke-linejoin="round"/><g stroke="#1d1230" stroke-width="1.2"><rect x="10" y="21" width="6" height="3.6" rx="1" fill="#f1e47a"/><rect x="18" y="21" width="6" height="3.6" rx="1" fill="#7ee0a8"/><rect x="26" y="21" width="6" height="3.6" rx="1" fill="#c9b6ef"/><rect x="34" y="21" width="5" height="3.6" rx="1" fill="#fff"/><rect x="9" y="26.5" width="6" height="3.6" rx="1" fill="#c9b6ef"/><rect x="17" y="26.5" width="6" height="3.6" rx="1" fill="#f1e47a"/><rect x="25" y="26.5" width="6" height="3.6" rx="1" fill="#7ee0a8"/><rect x="33" y="26.5" width="7" height="3.6" rx="1" fill="#f07fbf"/></g><rect x="2" y="33" width="44" height="10" rx="2" fill="#c9b6ef" stroke="#1d1230" stroke-width="2.5"/><path d="M19 38h10" stroke="#1d1230" stroke-width="2.5" stroke-linecap="round"/></svg> The Counter</h2>
         <button type="button" class="call-ahead wide" id="searchBtn" aria-expanded="false" aria-controls="searchRow">📞 Call Ahead?</button>
         <div class="search-row" id="searchRow" hidden>
-          <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="📞 Ring ring! Which game are you looking for?" aria-label="Find a title">
+          <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="📞 &quot;Hello, ChumStop?&quot;" aria-label="Find a title">
           <p class="call-answer" id="callAnswer" aria-live="polite" hidden></p>
         </div>
         <div class="call-strip" id="callStrip" hidden>
@@ -1528,7 +1544,7 @@ body.ov-open { overflow: hidden; }
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const reducedMotion = () => Boolean(root.matchMedia && root.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  const ui = { wall: "All", recent: [], per: 0, q: "" }; // ui.q = the Call Ahead words (a lookup, never a filter)
+  const ui = { wall: "All", recent: [], per: 0, q: "", aislesTouched: false }; // ui.q = the Call Ahead words (a lookup, never a filter)
   ChumStop.core = core;
   ChumStop.ui = ui;
   // 📌 holds: this device only; storage may be blocked in the Notion embed (then they last for this visit)
@@ -1813,6 +1829,7 @@ body.ov-open { overflow: hidden; }
   root.addEventListener("hashchange", () => { if (restoreHash()) render(); });
 
   // ---------- mystery pick ----------
+  const POP_X = '<button type="button" class="pop-x" aria-label="Close the Mystery Pick">✕</button>';
   function setWall(w) { ui.wall = w; }
 
   $("qblock").addEventListener("click", () => {
@@ -1821,16 +1838,25 @@ body.ov-open { overflow: hidden; }
     ChumStop.emit("bonk");
     const pick = core.randomPick(ui.recent.slice(-5), Math.random, (it) => wallFilter(it, ui.wall));
     ui.pop = pick;
-    if (!pick) { $("popped").innerHTML = '<p class="pop-cap">Nothing in stock for these filters.</p>'; return; }
+    if (!pick) { $("popped").innerHTML = POP_X + '<p class="pop-cap">Nothing in stock for these filters.</p>'; return; }
     ui.recent.push(pick.t);
     if (ui.recent.length > 20) ui.recent.shift();
     renderPop(!reducedMotion());
+    $("popped").scrollIntoView(reducedMotion() ? { block: "nearest" } : { block: "nearest", behavior: "smooth" }); // she may be scrolled inside the sticky column
   });
+  // ✕ puts the popped game back (Peachie, Dec 11): the box goes back to just the ? block.
+  function closePop() {
+    ui.pop = null;
+    $("popped").innerHTML = "";
+    ChumStop.emit("blip");
+    $("qblock").focus({ preventScroll: true });
+  }
+  $("popped").addEventListener("click", (e) => { if (e.target.closest && e.target.closest(".pop-x")) closePop(); });
   // Re-drawn when the wall changes so a both-platform pick swaps to that wall's box.
   function renderPop(animate) {
     const pick = ui.pop;
     if (!pick) return;
-    $("popped").innerHTML = '<div class="' + (animate ? "pop-in" : "") + '">' + caseHTML(pick) +
+    $("popped").innerHTML = POP_X + '<div class="' + (animate ? "pop-in" : "") + '">' + caseHTML(pick) +
       '<p class="pop-cap">✨ Out pops ' + esc(pick.t) + "!</p></div>";
   }
 
@@ -1958,12 +1984,16 @@ body.ov-open { overflow: hidden; }
         // update in place (no wall rebuild behind the box), and keep the case she opened in the same spot
         // when the shelf above appears or goes away
         const anchor = btn && document.contains(btn) ? btn : null; // the case she tapped (Safari taps don't move focus)
+        const sideCol = anchor && anchor.closest ? anchor.closest(".side") : null; // sticky column on the side layout scrolls itself
         const before = anchor ? anchor.getBoundingClientRect().top : 0;
         renderHeld();
         markHeld(it);
-        if (anchor && document.contains(anchor)) { // a case opened from the held shelf itself was just redrawn: nothing to keep in place
+        if (anchor && document.contains(anchor)) { // a case opened from the held strip on the counter itself was just redrawn: nothing to keep in place
           const moved = anchor.getBoundingClientRect().top - before;
-          if (moved) root.scrollBy(0, moved);
+          if (moved) {
+            if (sideCol && isSideLayout(root.innerWidth || 1024)) sideCol.scrollTop += moved;
+            else root.scrollBy(0, moved);
+          }
         }
         return;
       }
@@ -2296,6 +2326,9 @@ body.ov-open { overflow: hidden; }
   // ---------- ↑ Aisles: narrow screens only (the counter sits beside the wall on wide ones), once Browse the Aisles is scrolled away ----------
   const toAisles = $("toAisles");
   const directory = $("directory");
+  // Her own tap on the summary (click covers mouse, touch and Enter/Space) pins the box; our programmatic .open never fires a click.
+  directory.querySelector("summary").addEventListener("click", () => { ui.aislesTouched = true; });
+  let wasSide = isSideLayout(root.innerWidth || 1024);
   let dirVisible = true, dirAbove = false;
   function paintToAisles() {
     if (toAisles) toAisles.hidden = isSideLayout(root.innerWidth || 1024) || dirVisible || !dirAbove;
@@ -2325,6 +2358,11 @@ body.ov-open { overflow: hidden; }
   root.addEventListener("resize", () => {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
+      const side = isSideLayout(root.innerWidth || 1024);
+      if (side !== wasSide) {
+        wasSide = side;
+        if (!ui.aislesTouched) $("directory").open = side; // follows the layout until she opens/folds it herself
+      }
       if (perShelf(root.innerWidth || 1024, wallWidth()) !== ui.per) renderWall();
       paintToAisles();
     }, 150);
