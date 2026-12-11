@@ -61,8 +61,29 @@ a.menu b { display: block; font-size: 1.15rem; font-weight: 800; }
 a.menu span { display: block; color: inherit; opacity: .82; font-size: .91rem; line-height: 1.35; margin-top: 2px; }
 a.menu.dopa { background: linear-gradient(155deg, #fff1e4, #ffb9ce); color: #4b2e36; border: 1.5px solid rgba(239, 127, 159, .35); }
 a.menu.read { background: linear-gradient(160deg, #ffd7c4, #ffb8a3); color: #4a2b3a; }
-a.menu.game { background: linear-gradient(135deg, #2b2340, #5b45a0); color: #ffffff; }
-a.menu.game span { opacity: .88; }
+/* 🛑 ChumStop: a tiny copy of the store sign */
+a.menu.game {
+  position: relative; overflow: hidden; display: block; padding: 18px 20px 0;
+  background: radial-gradient(circle, rgba(255, 255, 255, .12) 1.2px, transparent 1.3px) 0 0 / 10px 10px, linear-gradient(#5b2d9e, #3d1d75);
+  color: #ffffff;
+}
+a.menu.game .cs-logo {
+  display: inline-block; margin: 0; font: 900 2.15rem/1 "Nunito", ui-rounded, system-ui, sans-serif;
+  letter-spacing: -1px; transform: skewX(-10deg); transform-origin: left bottom; text-shadow: 3px 3px 0 #1d1230;
+}
+a.menu.game .cs-logo i { font-style: normal; color: #7ee0a8; }
+a.menu.game .cs-logo em { font-style: normal; color: #f07fbf; }
+a.menu.game .cs-line { display: block; margin: 6px 0 12px; font-size: .95rem; font-weight: 700; opacity: 1; }
+a.menu.game .cs-stripe {
+  display: block; margin: 0 -20px; padding: 6px 20px; background: #f07fbf; color: #fff;
+  font: 900 .78rem/1.2 "Nunito", system-ui, sans-serif; letter-spacing: .14em; opacity: 1;
+}
+a.menu.game .cs-burst {
+  position: absolute; right: 10px; top: 8px; width: 92px; height: 92px; margin: 0; opacity: 1;
+  background: #f1e47a; color: #3d1d75; display: grid; place-items: center; text-align: center; padding: 14px;
+  font: 900 .75rem/1.05 "Nunito", system-ui, sans-serif; transform: rotate(10deg);
+  clip-path: polygon(50% 0, 61% 18%, 82% 8%, 80% 30%, 100% 34%, 86% 50%, 100% 66%, 80% 70%, 82% 92%, 61% 82%, 50% 100%, 39% 82%, 18% 92%, 20% 70%, 0 66%, 14% 50%, 0 34%, 20% 30%, 18% 8%, 39% 18%);
+}
 a.menu.watch { background: linear-gradient(145deg, #ffe1a8, #f7a8b8); color: #3b2233; }
 @media (max-width: 560px) {
   .menus { grid-template-columns: 1fr; }
@@ -79,7 +100,7 @@ a.menu.watch { background: linear-gradient(145deg, #ffe1a8, #f7a8b8); color: #3b
   <div class="menus">
     <a class="menu dopa" href="dopamine-menu.html"><span class="e">🍨</span><div><b>Dopamine Menu</b><span>Spark, soothe &amp; treats for right now</span></div></a>
     <a class="menu read" href="reading-menu.html"><span class="e">📖</span><div><b>Reading Menu</b><span>Covers, moods, tropes &amp; spoons</span></div></a>
-    <a class="menu game" href="gaming-menu.html"><span class="e">🎮</span><div><b>Gaming Menu</b><span>Mute-safe, cozy, hands-light &amp; more</span></div></a>
+    <a class="menu game" href="gaming-menu.html" aria-label="ChumStop: games on Switch and PC"><span class="cs-burst" aria-hidden="true">525 GAMES IN STOCK!</span><b class="cs-logo"><i>CHUM</i><em>STOP</em></b><span class="cs-line">🎮 Games · Switch &amp; PC</span><span class="cs-stripe">POWER TO THE PEACHUMS</span></a>
     <a class="menu watch" href="watch-menu.html"><span class="e">🎬</span><div><b>Watch Menu</b><span>Movies, series, anime &amp; low-spoon picks</span></div></a>
   </div>
 </main>
