@@ -925,9 +925,10 @@ body.ov-open { overflow: hidden; }
       return true;
     }
 
-    function dealSpecials(n, rand) {
+    // extraFilter (optional) narrows the deal, e.g. ChumStop's wall tab; with fewer matches than n it deals what there is
+    function dealSpecials(n, rand, extraFilter) {
       const r = rand || Math.random;
-      const eligible = items.filter((it) => !it.nr);
+      const eligible = items.filter((it) => !it.nr && (!extraFilter || extraFilter(it)));
       const prev = new Set(lastSpecials);
       let pool = eligible.filter((it) => !prev.has(it._i));
       if (pool.length < n) pool = eligible.slice();
@@ -1140,6 +1141,11 @@ body.ov-open { overflow: hidden; }
     return plats.includes(wall);
   }
 
+  // ★ Staff Picks follow the wall tab (Peachie, Dec 11): only games on the chosen wall, never Soft DNF / Finished.
+  function staffPicks(core, wall, rand) {
+    return core.dealSpecials(6, rand || Math.random, (it) => wallFilter(it, wall));
+  }
+
   // Which box a game shows: its console's box on that console's wall, the Steam box everywhere else
   // when it has a Steam copy, and a single-platform game always shows its own box.
   function caseFor(item, wall) {
@@ -1321,7 +1327,7 @@ body.ov-open { overflow: hidden; }
     return out;
   }
 
-  const logic = { statsLine, CASE_BANNER, CASE_NAME, activeCount, clearAllLabel, vibeLines, soundChecklistLine, platformsLine, steamLine, lightboxList, wrapIndex, shotCounter, CONSOLES, caseFor, platformsOf, backdropCloses, starburstText, wallFilter, stickers, buttonFor, hoursLabel, isPortrait, artSources, perShelf, chunk, features, heads,
+  const logic = { staffPicks, statsLine, CASE_BANNER, CASE_NAME, activeCount, clearAllLabel, vibeLines, soundChecklistLine, platformsLine, steamLine, lightboxList, wrapIndex, shotCounter, CONSOLES, caseFor, platformsOf, backdropCloses, starburstText, wallFilter, stickers, buttonFor, hoursLabel, isPortrait, artSources, perShelf, chunk, features, heads,
     controlsSearchUrl, createRoundTimer, formatClock, saveNote, copySaveNote, saveOutcome, localDate };
   // 🎀 Story Mix: which sound plays at which moment (recipes live in shared/sound.js).
   const SOUND_MAP = {
@@ -1376,7 +1382,7 @@ body.ov-open { overflow: hidden; }
   (C.walls || ["All", "Steam", "Switch"]).forEach((w) => {
     const b = document.createElement("button");
     b.type = "button"; b.className = "tab"; b.dataset.wall = w; b.textContent = w;
-    b.addEventListener("click", () => { ui.wall = w; ChumStop.emit("blip"); render(); renderPicks(); renderPop(false); });
+    b.addEventListener("click", () => { ChumStop.emit("blip"); setWall(w); render(); renderPop(false); });
     $("walls").appendChild(b);
   });
 
@@ -1481,7 +1487,7 @@ body.ov-open { overflow: hidden; }
       ? shelves.map((row) => '<div class="shelf" style="--per:' + ui.per + '">' + row.map(slotHTML).join("") + "</div>").join("")
       : '<div class="empty">Nothing on this wall matches yet. Try another aisle or wall, or <button type="button" class="btn" id="clearEmpty">clear the filters</button>.</div>';
     const ce = $("clearEmpty");
-    if (ce) ce.addEventListener("click", () => { core.clear(); ui.wall = "All"; changed(); });
+    if (ce) ce.addEventListener("click", () => { core.clear(); setWall("All"); changed(); });
     const word = list.length === 1 ? " game" : " games";
     $("wallNote").textContent = list.length + word + " on " + (ui.wall === "All" ? "every wall" : "the " + ui.wall + " wall") + ".";
   }
@@ -1548,10 +1554,9 @@ body.ov-open { overflow: hidden; }
   function clearEverything() {
     core.clear();
     $("q").value = "";
-    ui.wall = "All";
+    setWall("All");
     ChumStop.emit("blip");
     changed();
-    renderPicks();
     renderPop(false);
   }
   document.addEventListener("click", (e) => {
@@ -1571,7 +1576,13 @@ body.ov-open { overflow: hidden; }
   root.addEventListener("hashchange", () => { if (restoreHash()) render(); });
 
   // ---------- staff picks + mystery pick ----------
-  function restock() { ui.picks = core.dealSpecials(6, Math.random); renderPicks(); }
+  function restock() { ui.picks = staffPicks(core, ui.wall, Math.random); renderPicks(); }
+  // Changing walls re-deals the Staff Picks for that wall; staying on the same wall keeps the current deal.
+  function setWall(w) {
+    const moved = ui.wall !== w;
+    ui.wall = w;
+    if (moved) restock(); else renderPicks();
+  }
   $("restock").addEventListener("click", () => { ChumStop.emit("blip"); restock(); });
 
   $("qblock").addEventListener("click", () => {
